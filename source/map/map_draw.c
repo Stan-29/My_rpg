@@ -39,11 +39,14 @@ static void map_draw_floor_tile(map_t *map, sfRenderWindow *window,
 
 void map_draw_floor(map_t *map, sfRenderWindow *window)
 {
+    single_map_t *current_map = NULL;
+
     if (map == NULL || window == NULL)
         return;
+    current_map = &map->maps[map->current_map];
     sfRenderWindow_setView(window, map->camera);
-    for (int row = 0; row < MAP_SIZE; row++)
-        for (int col = 0; col < MAP_SIZE; col++)
+    for (unsigned int row = 0; row < current_map->nb_row; row++)
+        for (unsigned int col = 0; col < current_map->nb_col; col++)
             map_draw_floor_tile(map, window, row, col);
 }
 
@@ -80,6 +83,7 @@ static void map_draw_object(map_t *map, sfRenderWindow *window,
 void map_draw_objects(map_t *map, sfRenderWindow *window,
     float feet_y, bool front)
 {
+    single_map_t *current_map = NULL;
     sfVector2f base = {0};
     bool in_front = false;
     int row = 0;
@@ -87,9 +91,11 @@ void map_draw_objects(map_t *map, sfRenderWindow *window,
 
     if (map == NULL || window == NULL)
         return;
-    for (int i = 0; i < MAP_SIZE * MAP_SIZE; i++) {
-        row = i / MAP_SIZE;
-        col = i % MAP_SIZE;
+    current_map = &map->maps[map->current_map];
+    for (unsigned int i = 0;
+        i < current_map->nb_col * current_map->nb_row; i++) {
+        row = i / current_map->nb_row;
+        col = i % current_map->nb_col;
         base = map_get_object_base(col, row);
         in_front = base.y >= feet_y;
         if (in_front == front)

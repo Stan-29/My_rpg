@@ -8,9 +8,9 @@
 
 const map_tab_t map_tab[] = {
     [MAP_BEACH] = {"./ressource/maps/beach_floor.data",
-        "./ressource/maps/beach_object.data"},
+        "./ressource/maps/beach_object.data", 50, 50},
     [MAP_VILLAGE] = {"./ressource/maps/village_floor.data",
-        "./ressource/maps/village_object.data"},
+        "./ressource/maps/village_object.data", 50, 50},
     [MAP_FOREST] = {"./ressource/maps/forest_floor.data",
-        "./ressource/maps/forest_object.data"},
+        "./ressource/maps/forest_object.data", 50, 50},
 };

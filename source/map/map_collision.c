@@ -29,8 +29,8 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos)
     sfVector2i tile = get_tab_pos_from_screen(feet_pos);
     single_map_t *current_map = &map->maps[map->current_map];
 
-    if (tile.x < 0 || tile.x >= MAP_SIZE || tile.y < 0 ||
-        tile.y >= MAP_SIZE)
+    if (tile.x < 0 || tile.x >= (int)current_map->nb_col ||
+        tile.y < 0 || tile.y >= (int)current_map->nb_row)
         return true;
     if (current_map->map_objects[tile.y][tile.x] < 0)
         map->current_map = current_map->map_objects[tile.y][tile.x] * -1;

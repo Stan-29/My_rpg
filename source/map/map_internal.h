@@ -16,7 +16,7 @@
     #define CAMERA_LOOKAHEAD 300
     #define CAMERA_SMOOTH 2
 
-    #define MAP_SIZE 50
+    #define STARTING_MAP 1
 
 typedef enum map_id_e {
     MAP_NONE = 0,
@@ -29,6 +29,8 @@ typedef enum map_id_e {
 typedef struct map_tab_s {
     const char *floor_filepath;
     const char *object_filepath;
+    unsigned int nb_row;
+    unsigned int nb_col;
 } map_tab_t;
 
 extern const map_tab_t map_tab[];
@@ -73,8 +75,10 @@ typedef struct object_tab_s {
 extern const object_tab_t object_tab[];
 
 typedef struct single_map_s {
-    int map_floors[MAP_SIZE][MAP_SIZE];
-    int map_objects[MAP_SIZE][MAP_SIZE];
+    int **map_floors;
+    int **map_objects;
+    unsigned int nb_row;
+    unsigned int nb_col;
 } single_map_t;
 
 struct map_s {
