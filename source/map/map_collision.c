@@ -32,7 +32,5 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos)
     if (tile.x < 0 || tile.x >= (int)current_map->nb_col ||
         tile.y < 0 || tile.y >= (int)current_map->nb_row)
         return true;
-    if (current_map->map_objects[tile.y][tile.x] < 0)
-        map->current_map = current_map->map_objects[tile.y][tile.x] * -1;
     return object_tab[current_map->map_objects[tile.y][tile.x]].solid;
 }

@@ -17,12 +17,14 @@ static map_t *map = NULL;
 
 static void setup_map(void)
 {
+    single_map_t *current = NULL;
+
     map = map_create();
     cr_assert(map != NULL);
-    for (int row = 0; row < MAP_SIZE; row++)
-        for (int col = 0; col < MAP_SIZE; col++)
-            map->maps[map->current_map].map_objects[row][col] =
-                OBJECT_NONE;
+    current = &map->maps[map->current_map];
+    for (unsigned int row = 0; row < current->nb_row; row++)
+        for (unsigned int col = 0; col < current->nb_col; col++)
+            current->map_objects[row][col] = OBJECT_NONE;
 }
 
 static void destroy_map(void)

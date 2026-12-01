@@ -68,7 +68,7 @@ static void map_draw_object(map_t *map, sfRenderWindow *window,
     sfVector2f pos = map_get_object_base(col, row);
     float scale = 0;
 
-    if (id == OBJECT_NONE || id < 0)
+    if (id == OBJECT_NONE)
         return;
     texture = map->object_textures[id];
     size = sfTexture_getSize(texture);
@@ -94,7 +94,7 @@ void map_draw_objects(map_t *map, sfRenderWindow *window,
     current_map = &map->maps[map->current_map];
     for (unsigned int i = 0;
         i < current_map->nb_col * current_map->nb_row; i++) {
-        row = i / current_map->nb_row;
+        row = i / current_map->nb_col;
         col = i % current_map->nb_col;
         base = map_get_object_base(col, row);
         in_front = base.y >= feet_y;

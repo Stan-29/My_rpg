@@ -15,13 +15,15 @@ static map_t *map = NULL;
 
 static void setup_map(void)
 {
+    single_map_t *beach = NULL;
+
     map = map_create();
     cr_assert(map != NULL);
+    beach = &map->maps[MAP_BEACH];
     map->current_map = MAP_BEACH;
-    map->maps[MAP_BEACH].map_objects[0][0] = OBJECT_NONE;
-    map->maps[MAP_BEACH].map_objects[2][2] = OBJECT_TREE;
-    map->maps[MAP_BEACH].map_objects[MAP_SIZE - 1][MAP_SIZE - 1] =
-        OBJECT_NONE;
+    beach->map_objects[0][0] = OBJECT_NONE;
+    beach->map_objects[2][2] = OBJECT_TREE;
+    beach->map_objects[beach->nb_row - 1][beach->nb_col - 1] = OBJECT_NONE;
     map->maps[MAP_VILLAGE].map_objects[2][2] = OBJECT_NONE;
 }
 
@@ -61,7 +63,8 @@ Test(map_collides, outside_map_collides)
 
 Test(map_collides, last_tile_is_inside_map)
 {
-    sfVector2f pos = tile_center(MAP_SIZE - 1, MAP_SIZE - 1);
+    single_map_t *beach = &map->maps[MAP_BEACH];
+    sfVector2f pos = tile_center(beach->nb_col - 1, beach->nb_row - 1);
 
     cr_assert_not(map_collides(map, &pos));
 }
@@ -72,4 +75,18 @@ Test(map_collides, collision_follows_current_map)
 
     map->current_map = MAP_VILLAGE;
     cr_assert_not(map_collides(map, &pos));
+}
+
+Test(map_collides, not_square_map_limits)
+{
+    single_map_t *beach = &map->maps[MAP_BEACH];
+    sfVector2f inside = tile_center(15, 5);
+    sfVector2f outside = tile_center(5, 15);
+
+    beach->map_objects[5][15] = OBJECT_NONE;
+    beach->map_objects[15][5] = OBJECT_NONE;
+    beach->nb_row = 10;
+    beach->nb_col = 20;
+    cr_assert_not(map_collides(map, &inside));
+    cr_assert(map_collides(map, &outside));
 }

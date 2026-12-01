@@ -16,8 +16,6 @@
     #define CAMERA_LOOKAHEAD 300
     #define CAMERA_SMOOTH 2
 
-    #define STARTING_MAP 1
-
 typedef enum map_id_e {
     MAP_NONE = 0,
     MAP_BEACH,
@@ -89,5 +87,9 @@ struct map_s {
     sfSprite *sprite;
     sfView *camera;
 };
+
+    #define STARTING_MAP MAP_BEACH
+
+unsigned int map_load(single_map_t *map, unsigned int map_id);
 
 #endif

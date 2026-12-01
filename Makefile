@@ -29,6 +29,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/map/map_basics.c                                		\
 	source/map/map_collision.c                             		\
 	source/map/map_draw.c                                  		\
+	source/map/map_load.c                                  		\
 	source/map/map_update.c                                		\
 	source/music/music_basics.c                            		\
 	source/player/player_basics.c                          		\
