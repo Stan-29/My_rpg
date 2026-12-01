@@ -11,11 +11,18 @@
     #include <SFML/Graphics/Rect.h>
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
+    #include <SFML/Graphics/Color.h>
 
     #include <stdbool.h>
 
     #define CAMERA_LOOKAHEAD 300
     #define CAMERA_SMOOTH 2
+
+    #define MINI_MAP_X 0.78f
+    #define MINI_MAP_Y 0.03f
+    #define MINI_MAP_W 0.2f
+    #define MINI_MAP_H 0.1778f
+    #define MINI_MAP_PLAYER_RADIUS 120.0f
 
 typedef enum map_id_e {
     MAP_NONE = 0,
@@ -47,6 +54,7 @@ typedef enum floor_id_e {
 
 typedef struct floor_tab_s {
     const char *filepath;
+    sfColor color;
 } floor_tab_t;
 
 extern const floor_tab_t floor_tab[];
@@ -87,6 +95,8 @@ typedef struct single_map_s {
     int **map_objects;
     unsigned int nb_row;
     unsigned int nb_col;
+    sfVertexArray *mini_map_tiles;
+    sfView *mini_map_view;
 } single_map_t;
 
 struct map_s {
@@ -96,11 +106,17 @@ struct map_s {
     single_map_t maps[MAP_COUNT];
     sfSprite *sprite;
     sfView *camera;
+    sfCircleShape *player_shape;
 };
 
     #define STARTING_MAP MAP_BEACH
 
 unsigned int map_load(single_map_t *map, unsigned int map_id);
+
+unsigned int mini_map_create(single_map_t *map);
+void mini_map_destroy(single_map_t *map);
+sfCircleShape *mini_map_create_player(void);
+
 sfVector2i get_tab_pos_from_screen(const sfVector2f *pos);
 
 #endif

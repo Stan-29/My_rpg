@@ -16,6 +16,8 @@
 #include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Graphics/CircleShape.h>
+#include <SFML/Graphics/VertexArray.h>
 
 static unsigned int map_create_textures(map_t *map)
 {
@@ -48,12 +50,14 @@ map_t *map_create(void)
     map->sprite = NULL;
     map->camera = sfView_createFromRect((sfFloatRect){0, 0,
             FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT});
-    if (!map->camera)
+    map->player_shape = mini_map_create_player();
+    if (!map->camera || !map->player_shape)
         return map_destroy(map);
     if (map_create_textures(map) == ERROR)
         return map_destroy(map);
     for (unsigned int map_id = MAP_NONE + 1; map_id < MAP_COUNT; map_id++) {
-        if (map_load(&map->maps[map_id], map_id) == ERROR)
+        if (map_load(&map->maps[map_id], map_id) == ERROR ||
+            mini_map_create(&map->maps[map_id]) == ERROR)
             return map_destroy(map);
     }
     map->current_map = STARTING_MAP;
@@ -70,6 +74,7 @@ static void free_map(single_map_t *single_map)
     }
     garbage_collector_free(single_map->map_floors);
     garbage_collector_free(single_map->map_objects);
+    mini_map_destroy(single_map);
 }
 
 static void destroy_textures(map_t *map)
@@ -90,6 +95,8 @@ void *map_destroy(map_t *map)
         sfSprite_destroy(map->sprite);
     if (map->camera)
         sfView_destroy(map->camera);
+    if (map->player_shape)
+        sfCircleShape_destroy(map->player_shape);
     destroy_textures(map);
     for (unsigned int map_id = MAP_NONE + 1; map_id < MAP_COUNT; map_id++) {
         if (map->maps[map_id].map_objects || map->maps[map_id].map_floors)

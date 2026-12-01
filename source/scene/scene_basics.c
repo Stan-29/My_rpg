@@ -173,13 +173,14 @@ scene_t *scene_create(unsigned int id)
 
 static void draw_game(scene_t *scene, sfRenderWindow *window)
 {
-    float feet_y = 0;
+    sfVector2f pos = player_get_pos(scene->player);
+    float feet_y = pos.y;
 
-    feet_y = player_get_pos(scene->player).y;
     map_draw_floor(scene->map, window);
     map_draw_objects(scene->map, window, feet_y, false);
     player_draw(scene->player, window);
     map_draw_objects(scene->map, window, feet_y, true);
+    map_draw_mini_map(scene->map, window, &pos);
 }
 
 void scene_draw(scene_t *scene, sfRenderWindow *window)
