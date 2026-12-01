@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** My_rpg
 ** File description:
-** map_collision
+** map_checks
 */
 #include "map/map.h"
 #include "map/map_internal.h" // IWYU pragma: keep
@@ -13,7 +13,7 @@
 #include <stddef.h>
 #include <math.h>
 
-static sfVector2i get_tab_pos_from_screen(const sfVector2f *pos)
+sfVector2i get_tab_pos_from_screen(const sfVector2f *pos)
 {
     sfVector2i tile = {0};
     float a = (pos->x - MAP_OFFSET_X) / HALF_TILE_W;

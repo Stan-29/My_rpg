@@ -10,6 +10,7 @@
 
     #include <SFML/Graphics/Rect.h>
     #include <SFML/Graphics/Types.h>
+    #include <SFML/System/Vector2.h>
 
     #include <stdbool.h>
 
@@ -72,6 +73,15 @@ typedef struct object_tab_s {
 
 extern const object_tab_t object_tab[];
 
+typedef struct tp_infos_s {
+    map_id_t original_map;
+    sfVector2i original_pos;
+    map_id_t new_map;
+    sfVector2i new_pos;
+} tp_infos_t;
+
+extern const tp_infos_t tp_infos[];
+
 typedef struct single_map_s {
     int **map_floors;
     int **map_objects;
@@ -91,5 +101,6 @@ struct map_s {
     #define STARTING_MAP MAP_BEACH
 
 unsigned int map_load(single_map_t *map, unsigned int map_id);
+sfVector2i get_tab_pos_from_screen(const sfVector2f *pos);
 
 #endif

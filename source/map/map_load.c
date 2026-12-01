@@ -81,10 +81,8 @@ static unsigned int fill_map_with_path(int **map, unsigned int map_id,
     return return_func(line, file, OK);
 }
 
-unsigned int map_load(single_map_t *map, unsigned int map_id)
+static unsigned int alloc_map(single_map_t *map)
 {
-    map->nb_col = map_tab[map_id].nb_col;
-    map->nb_row = map_tab[map_id].nb_row;
     map->map_floors = garbage_collector_malloc(sizeof(int *) * map->nb_row);
     map->map_objects = garbage_collector_malloc(sizeof(int *) * map->nb_row);
     if (!map->map_floors || !map->map_objects)
@@ -97,6 +95,15 @@ unsigned int map_load(single_map_t *map, unsigned int map_id)
         if (!map->map_floors[row] || !map->map_objects[row])
             return ERROR;
     }
+    return OK;
+}
+
+unsigned int map_load(single_map_t *map, unsigned int map_id)
+{
+    map->nb_col = map_tab[map_id].nb_col;
+    map->nb_row = map_tab[map_id].nb_row;
+    if (alloc_map(map) == ERROR)
+        return ERROR;
     if (fill_map_with_path(map->map_floors, map_id,
             map_tab[map_id].floor_filepath) == ERROR
         || fill_map_with_path(map->map_objects, map_id,

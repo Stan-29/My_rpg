@@ -29,6 +29,10 @@ void scene_update(scene_t *scene, float dt)
     pos = player_get_pos(scene->player);
     dir = player_get_movement(scene->player);
     map_update_view(scene->map, &pos, &dir, dt);
+    if (map_teleport(scene->map, &pos)) {
+        player_update_pos(scene->player, &pos);
+        map_set_center(scene->map, &pos);
+    }
     player_reset_inputs(scene->player);
 }
 

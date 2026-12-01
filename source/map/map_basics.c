@@ -60,16 +60,26 @@ map_t *map_create(void)
     return map;
 }
 
-static void free_map(single_map_t *map)
+static void free_map(single_map_t *single_map)
 {
-    for (unsigned int row = 0; row < map->nb_row; row++) {
-        if (map->map_floors && map->map_floors[row])
-            garbage_collector_free(map->map_floors[row]);
-        if (map->map_objects && map->map_objects[row])
-            garbage_collector_free(map->map_objects[row]);
+    for (unsigned int row = 0; row < single_map->nb_row; row++) {
+        if (single_map->map_floors && single_map->map_floors[row])
+            garbage_collector_free(single_map->map_floors[row]);
+        if (single_map->map_objects && single_map->map_objects[row])
+            garbage_collector_free(single_map->map_objects[row]);
     }
-    garbage_collector_free(map->map_floors);
-    garbage_collector_free(map->map_objects);
+    garbage_collector_free(single_map->map_floors);
+    garbage_collector_free(single_map->map_objects);
+}
+
+static void destroy_textures(map_t *map)
+{
+    for (unsigned int index = 0; index < FLOOR_COUNT; index++)
+        if (map->floor_textures[index])
+            sfTexture_destroy(map->floor_textures[index]);
+    for (unsigned int index = 0; index < OBJECT_COUNT; index++)
+        if (map->object_textures[index])
+            sfTexture_destroy(map->object_textures[index]);
 }
 
 void *map_destroy(map_t *map)
@@ -80,12 +90,7 @@ void *map_destroy(map_t *map)
         sfSprite_destroy(map->sprite);
     if (map->camera)
         sfView_destroy(map->camera);
-    for (unsigned int index = 0; index < FLOOR_COUNT; index++)
-        if (map->floor_textures[index])
-            sfTexture_destroy(map->floor_textures[index]);
-    for (unsigned int index = 0; index < OBJECT_COUNT; index++)
-        if (map->object_textures[index])
-            sfTexture_destroy(map->object_textures[index]);
+    destroy_textures(map);
     for (unsigned int map_id = MAP_NONE + 1; map_id < MAP_COUNT; map_id++) {
         if (map->maps[map_id].map_objects || map->maps[map_id].map_floors)
             free_map(&map->maps[map_id]);

@@ -26,8 +26,9 @@ SRC = source/engine/engine_basics.c                            	\
 	source/map/tabs/floor_tab.c                                 \
 	source/map/tabs/map_tab.c                                 	\
 	source/map/tabs/object_tab.c                                \
+	source/map/tabs/tp_tab.c                                	\
 	source/map/map_basics.c                                		\
-	source/map/map_collision.c                             		\
+	source/map/map_check.c                             			\
 	source/map/map_draw.c                                  		\
 	source/map/map_load.c                                  		\
 	source/map/map_update.c                                		\
@@ -38,17 +39,17 @@ SRC = source/engine/engine_basics.c                            	\
 	source/player/skin_tab.c                               		\
 	source/player/state_tab.c                              		\
 	source/save/save_tab.c                                 		\
-	source/scene/image_tab.c                               		\
-	source/scene/music_tab.c                               		\
+	source/scene/tabs/image_tab.c                               \
+	source/scene/tabs/music_tab.c                             	\
+	source/scene/tabs/scene_tab.c                          		\
+	source/scene/tabs/sound_tab.c                               \
+	source/scene/tabs/text_tab.c                                \
 	source/scene/scene_basics.c                            		\
 	source/scene/scene_drag.c                              		\
 	source/scene/scene_get.c                               		\
 	source/scene/scene_handle.c                            		\
 	source/scene/scene_manage.c                            		\
-	source/scene/scene_tab.c                               		\
 	source/scene/scene_update.c                            		\
-	source/scene/sound_tab.c                               		\
-	source/scene/text_tab.c                                		\
 	source/scene_manager/scene_manager_basics.c            		\
 	source/scene_manager/scene_manager_get.c               		\
 	source/scene_manager/scene_manager_manage.c            		\

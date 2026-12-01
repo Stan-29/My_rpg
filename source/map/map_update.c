@@ -35,3 +35,34 @@ void map_set_center(map_t *map, const sfVector2f *pos)
         return;
     sfView_setCenter(map->camera, *pos);
 }
+
+static int map_get_tp_id(map_t *map, const sfVector2f *feet_pos)
+{
+    sfVector2i tile = get_tab_pos_from_screen(feet_pos);
+
+    for (unsigned int id = 0; tp_infos[id].original_map != MAP_NONE; id++) {
+        if (tp_infos[id].original_map != map->current_map)
+            continue;
+        if (tp_infos[id].original_pos.x == tile.x &&
+            tp_infos[id].original_pos.y == tile.y)
+            return id;
+    }
+    return -1;
+}
+
+bool map_teleport(map_t *map, sfVector2f *feet_pos)
+{
+    int tp_id = -1;
+    sfVector2i tile = {0};
+
+    if (!map || !feet_pos)
+        return false;
+    tp_id = map_get_tp_id(map, feet_pos);
+    if (tp_id == -1)
+        return false;
+    map->current_map = tp_infos[tp_id].new_map;
+    tile = tp_infos[tp_id].new_pos;
+    feet_pos->x = TILE_TO_WORLD_X(tile.x, tile.y);
+    feet_pos->y = TILE_TO_WORLD_Y(tile.x, tile.y) + HALF_TILE_H;
+    return true;
+}

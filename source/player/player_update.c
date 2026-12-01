@@ -36,7 +36,7 @@ void player_reset_inputs(player_t *player)
     player->state.run = false;
 }
 
-static void player_update_pos(player_t *player, map_t *map, float dt)
+static void player_update_movement(player_t *player, map_t *map, float dt)
 {
     float len = 0;
     sfVector2f next = {0};
@@ -120,6 +120,15 @@ void player_update(player_t *player, map_t *map, float dt)
     player_update_state(player);
     player_update_facing(player);
     player_update_change_of_state(player);
-    player_update_pos(player, map, dt);
+    player_update_movement(player, map, dt);
     player_update_anim(player, dt);
+}
+
+void player_update_pos(player_t *player, sfVector2f *new_pos)
+{
+    if (!player || !new_pos)
+        return;
+    player->move.pos.x = new_pos->x;
+    player->move.pos.y = new_pos->y;
+    sfSprite_setPosition(player->anim.sprite, *new_pos);
 }
