@@ -11,9 +11,12 @@
     #include <SFML/Audio/Sound.h>
     #include <SFML/Audio/SoundBuffer.h>
 
+    #include <stdbool.h>
+
 struct sound_s {
     unsigned int id;
     float base_volume;
+    bool resetable;
     sfSound *sound;
     sfSoundBuffer *sound_buffer;
 };

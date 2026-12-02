@@ -21,26 +21,9 @@ void player_update_dir(player_t *player, sfVector2f *dir)
     player->move.movement.y += dir->y;
 }
 
-void player_set_run(player_t *player, bool running_state)
-{
-    if (!player)
-        return;
-    player->state.run = running_state;
-}
-
-void player_reset_inputs(player_t *player)
-{
-    if (!player)
-        return;
-    player->move.movement = (sfVector2f){0, 0};
-    player->state.run = false;
-}
-
-static void player_update_movement(player_t *player, map_t *map, float dt)
+static void player_get_next_pos(player_t *player)
 {
     float len = 0;
-    sfVector2f next = {0};
-    state_id_t state = player->state.state;
 
     len = sqrtf(player->move.movement.x * player->move.movement.x
         + player->move.movement.y * player->move.movement.y);
@@ -48,12 +31,21 @@ static void player_update_movement(player_t *player, map_t *map, float dt)
         player->move.movement.x /= len;
         player->move.movement.y /= len;
     }
+}
+
+static void player_update_movement(player_t *player, map_t *map, float dt)
+{
+    sfVector2f next = {0};
+    state_id_t state = player->state.state;
+    float floor_speed = map_get_floor_speed(map, &player->move.pos);
+
+    player_get_next_pos(player);
     next = (sfVector2f){player->move.pos.x + player->move.movement.x *
-        state_tab[state].speed * dt, player->move.pos.y};
+        state_tab[state].speed * dt * floor_speed, player->move.pos.y};
     if (!map_collides(map, &next))
         player->move.pos.x = next.x;
     next = (sfVector2f){player->move.pos.x, player->move.pos.y +
-        player->move.movement.y * state_tab[state].speed * dt};
+        player->move.movement.y * state_tab[state].speed * dt * floor_speed};
     if (!map_collides(map, &next))
         player->move.pos.y = next.y;
     sfSprite_setPosition(player->anim.sprite, player->move.pos);

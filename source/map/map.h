@@ -9,6 +9,7 @@
     #define MAP_H_
 
     #include "engine/engine.h"
+    #include "sound/sound.h"
 
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
@@ -43,5 +44,8 @@ void map_set_center(map_t *map, const sfVector2f *pos);
 bool map_teleport(map_t *map, sfVector2f *feet_pos);
 
 bool map_collides(map_t *map, const sfVector2f *feet_pos);
+
+float map_get_floor_speed(map_t *map, const sfVector2f *player_pos);
+sound_id_t map_get_floor_sound(map_t *map, const sfVector2f *player_pos);
 
 #endif

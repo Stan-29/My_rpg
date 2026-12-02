@@ -11,6 +11,10 @@
 #include "scene/scene.h"
 #include "scene/scene_internal.h" // IWYU pragma: keep
 #include "player/player_internal.h" // IWYU pragma: keep
+#include "map/map_internal.h" // IWYU pragma: keep
+#include "sound/sound_internal.h" // IWYU pragma: keep
+#include "linked_list/linked_list.h"
+#include "save/save.h"
 
 Test(scene_update_player_dir, basic_update_player_dir)
 {
@@ -53,6 +57,34 @@ Test(scene_update, update_without_map)
 
     scene_update(scene, 1);
     cr_assert(scene->map == NULL);
+    scene_destroy(scene);
+}
+
+Test(scene_update, moving_on_grass_plays_grass_step)
+{
+    scene_t *scene = scene_create(SCENE_GAME);
+    sound_t *grass_step = linked_list_get_data(
+        linked_list_get_next(scene->lists->ll_sounds));
+
+    scene->map->maps[scene->map->current_map].map_floors
+        [PLAYER_SPAWN_ROW][PLAYER_SPAWN_COL] = FLOOR_GRASS;
+    scene_update_player_dir(scene, &(sfVector2f){0, 1});
+    scene_update(scene, 0.01f);
+    cr_assert(sound_get_id(grass_step) == SOUND_STEP_GRASS);
+    cr_assert(sfSound_getStatus(grass_step->sound) == sfPlaying);
+    scene_destroy(scene);
+}
+
+Test(scene_update, idle_plays_no_step)
+{
+    scene_t *scene = scene_create(SCENE_GAME);
+    sound_t *grass_step = linked_list_get_data(
+        linked_list_get_next(scene->lists->ll_sounds));
+
+    scene->map->maps[scene->map->current_map].map_floors
+        [PLAYER_SPAWN_ROW][PLAYER_SPAWN_COL] = FLOOR_GRASS;
+    scene_update(scene, 0.01f);
+    cr_assert(sfSound_getStatus(grass_step->sound) != sfPlaying);
     scene_destroy(scene);
 }
 

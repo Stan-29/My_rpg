@@ -32,5 +32,8 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos)
     if (tile.x < 0 || tile.x >= (int)current_map->nb_col ||
         tile.y < 0 || tile.y >= (int)current_map->nb_row)
         return true;
-    return object_tab[current_map->map_objects[tile.y][tile.x]].solid;
+    if (object_tab[current_map->map_objects[tile.y][tile.x]].solid == true ||
+        floor_tab[current_map->map_floors[tile.y][tile.x]].walkable == false)
+        return true;
+    return false;
 }

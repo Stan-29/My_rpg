@@ -30,12 +30,14 @@ SRC = source/engine/engine_basics.c                            	\
 	source/map/map_basics.c                                		\
 	source/map/map_check.c                             			\
 	source/map/map_draw.c                                  		\
+	source/map/map_get.c                                  		\
 	source/map/map_load.c                                  		\
 	source/map/map_mini_map.c									\
 	source/map/map_update.c                                		\
 	source/music/music_basics.c                            		\
 	source/player/player_basics.c                          		\
 	source/player/player_get.c                             		\
+	source/player/player_handle.c                          		\
 	source/player/player_update.c                          		\
 	source/player/skin_tab.c                               		\
 	source/player/state_tab.c                              		\

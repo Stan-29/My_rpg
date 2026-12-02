@@ -90,3 +90,27 @@ Test(map_collides, not_square_map_limits)
     cr_assert_not(map_collides(map, &inside));
     cr_assert(map_collides(map, &outside));
 }
+
+Test(map_collides, water_floor_collides)
+{
+    sfVector2f pos = tile_center(0, 0);
+
+    map->maps[MAP_BEACH].map_floors[0][0] = FLOOR_WATER;
+    cr_assert(map_collides(map, &pos));
+}
+
+Test(map_collides, grass_floor_does_not_collide)
+{
+    sfVector2f pos = tile_center(0, 0);
+
+    map->maps[MAP_BEACH].map_floors[0][0] = FLOOR_GRASS;
+    cr_assert_not(map_collides(map, &pos));
+}
+
+Test(map_collides, tree_on_grass_collides)
+{
+    sfVector2f pos = tile_center(2, 2);
+
+    map->maps[MAP_BEACH].map_floors[2][2] = FLOOR_GRASS;
+    cr_assert(map_collides(map, &pos));
+}

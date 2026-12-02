@@ -20,18 +20,24 @@ void scene_update_player_dir(scene_t *scene, sfVector2f *dir)
 
 void scene_update(scene_t *scene, float dt)
 {
+    sfVector2f prev_pos = {0};
     sfVector2f pos = {0};
     sfVector2f dir = {0};
 
     if (!scene || !scene->map || !scene->player)
         return;
+    prev_pos = player_get_pos(scene->player);
     player_update(scene->player, scene->map, dt);
     pos = player_get_pos(scene->player);
     dir = player_get_movement(scene->player);
     map_update_view(scene->map, &pos, &dir, dt);
+    if (prev_pos.x != pos.x || prev_pos.y != pos.y)
+        scene_play_sound(scene,
+            map_get_floor_sound(scene->map, &pos));
     if (map_teleport(scene->map, &pos)) {
         player_update_pos(scene->player, &pos);
         map_set_center(scene->map, &pos);
+        scene_play_sound(scene, SOUND_TP);
     }
     player_reset_inputs(scene->player);
 }

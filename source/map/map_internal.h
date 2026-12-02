@@ -8,6 +8,8 @@
 #ifndef MAP_INTERNAL_H_
     #define MAP_INTERNAL_H_
 
+    #include "sound/sound.h"
+
     #include <SFML/Graphics/Rect.h>
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
@@ -55,6 +57,9 @@ typedef enum floor_id_e {
 typedef struct floor_tab_s {
     const char *filepath;
     sfColor color;
+    sound_id_t sound_id;
+    float speed_modifier;
+    bool walkable;
 } floor_tab_t;
 
 extern const floor_tab_t floor_tab[];

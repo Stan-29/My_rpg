@@ -10,6 +10,7 @@
 #include "sound/sound.h"
 #include "sound/sound_internal.h" // IWYU pragma: keep
 
+#include <SFML/Audio/Sound.h>
 #include <SFML/Audio/Types.h>
 
 sound_t *sound_create(const sound_tab_t *sound_infos)
@@ -20,6 +21,7 @@ sound_t *sound_create(const sound_tab_t *sound_infos)
         return sound_destroy(sound);
     sound->id = sound_infos->id_sound;
     sound->base_volume = sound_infos->base_volume;
+    sound->resetable = sound_infos->resetable;
     sound->sound_buffer = sfSoundBuffer_createFromFile(sound_infos->filepath);
     if (!sound->sound_buffer)
         return sound_destroy(sound);
@@ -47,7 +49,9 @@ void sound_play(sound_t *sound)
 {
     if (!sound)
         return;
-    sfSound_play(sound->sound);
+    if (sfSound_getStatus(sound->sound) != sfPlaying ||
+        sound->resetable == true)
+        sfSound_play(sound->sound);
     return;
 }
 
