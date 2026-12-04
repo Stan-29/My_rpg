@@ -13,11 +13,11 @@ const image_tab_t image_menu_tab[] = {
     {"./ressource/images/Background Menu.PNG", {0, 0, 0, 0},
         {0, 0}, {1.15, 1.15}, {0, 0, 0, 0}, NULL},
     {"./ressource/images/start button.png", {0, 0, 0, 0},
-        {1150, 450}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_save},
+        {1450, 550}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_save},
     {"./ressource/images/settings button.png", {0, 0, 0, 0},
-        {1150, 600}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_settings},
+        {1450, 700}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_settings},
     {"./ressource/images/exit button.png", {0, 0, 0, 0},
-        {1150, 750}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_exit_game},
+        {1450, 850}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_exit_game},
     {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
 };
 
@@ -62,8 +62,6 @@ const image_tab_t image_settings_tab[] = {
 };
 
 const image_tab_t image_game_tab[] = {
-    {"./ressource/images/button.png", {0, 0, 0, 0},
-        {1550, 900}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_pause},
     {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
 };
 

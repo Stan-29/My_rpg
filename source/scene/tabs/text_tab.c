@@ -11,8 +11,6 @@
 #include <stddef.h>
 
 const text_tab_t text_menu_tab[] = {
-    {"ressource/fonts/vel/vel.ttf",
-        "--ANANAS--", 100, &sfBlack, {700, 100}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
 
