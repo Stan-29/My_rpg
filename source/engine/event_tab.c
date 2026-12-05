@@ -12,10 +12,11 @@
 #include <stddef.h>
 
 const event_tab_t event_tab[] = {
-    {sfKeyS, &event_func_move_down},
-    {sfKeyZ, &event_func_move_up},
-    {sfKeyQ, &event_func_move_left},
-    {sfKeyD, &event_func_move_right},
-    {sfKeyLShift, &event_func_run},
-    {-1, NULL}
+    {sfKeyS, false, &event_func_move_down},
+    {sfKeyZ, false, &event_func_move_up},
+    {sfKeyQ, false, &event_func_move_left},
+    {sfKeyD, false, &event_func_move_right},
+    {sfKeyLShift, false, &event_func_run},
+    {sfKeyEscape, true, &event_func_exit},
+    {-1, false, NULL}
 };

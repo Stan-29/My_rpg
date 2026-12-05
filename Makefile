@@ -11,6 +11,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/engine/event_tab.c                              		\
 	source/event_func/event_func_move_player.c             		\
 	source/event_func/event_func_player_handling.c         		\
+	source/event_func/event_func_window_handling.c         		\
 	source/garbage_collector/garbage_collector_basics.c    		\
 	source/image/image_basics.c                            		\
 	source/image/image_change.c                            		\

@@ -41,6 +41,8 @@ static unsigned int manage_click(sfEvent event, engine_t *engine,
     image_t *image =
         scene_find_image_by_pos(scene, &pos);
 
+    if (event.mouseButton.button != sfMouseLeft)
+        return OK;
     if (manage_held_image(event, engine, scene_manager, scene) == ERROR)
         return ERROR;
     if (!image)
@@ -55,14 +57,20 @@ static unsigned int manage_click(sfEvent event, engine_t *engine,
 }
 
 static unsigned int manage_keyboard(engine_t *engine,
-    scene_manager_t *scene_manager, scene_t *scene)
+    scene_manager_t *scene_manager, scene_t *scene, sfEvent *event)
 {
-    unsigned int return_value = OK;
+    bool one_time = event != NULL;
+    bool key_used = false;
 
     for (unsigned int index = 0; event_tab[index].key_id != -1; index++) {
-        if (sfKeyboard_isKeyPressed(event_tab[index].key_id))
-            return_value = event_tab[index].func(scene_manager, scene, engine);
-        if (return_value == ERROR)
+        if (event_tab[index].one_time != one_time)
+            continue;
+        if (event)
+            key_used = (event->key.code == event_tab[index].key_id);
+        else
+            key_used = sfKeyboard_isKeyPressed(event_tab[index].key_id);
+        if (key_used &&
+            event_tab[index].func(scene_manager, scene, engine) == ERROR)
             return ERROR;
     }
     return OK;
@@ -73,20 +81,21 @@ unsigned int engine_events_handler(engine_t *engine,
 {
     sfEvent event = {0};
     scene_t *scene = NULL;
+    unsigned int return_value = OK;
 
     while (sfRenderWindow_pollEvent(engine->window, &event)) {
         scene = scene_manager_get_current(scene_manager);
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(engine->window);
-        if (sfKeyboard_isKeyPressed(sfKeyEscape))
-            scene_manager_exit_sub(scene_manager);
         if ((event.type == sfEvtMouseButtonReleased ||
-                event.type == sfEvtMouseButtonPressed) &&
-            event.mouseButton.button == sfMouseLeft &&
-            manage_click(event, engine, scene_manager, scene) == ERROR)
+                event.type == sfEvtMouseButtonPressed))
+            return_value = manage_click(event, engine, scene_manager, scene);
+        if (event.type == sfEvtKeyPressed)
+            return_value =
+                manage_keyboard(engine, scene_manager, scene, &event);
+        if (return_value == ERROR)
             return ERROR;
     }
-    manage_keyboard(engine, scene_manager,
-        scene_manager_get_current(scene_manager));
-    return OK;
+    return manage_keyboard(engine, scene_manager,
+        scene_manager_get_current(scene_manager), NULL);
 }

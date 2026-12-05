@@ -22,6 +22,7 @@
 
 typedef struct event_tab_s {
     int key_id;
+    bool one_time;
     unsigned int (* func)(scene_manager_t *, scene_t *, engine_t *);
 } event_tab_t;
 

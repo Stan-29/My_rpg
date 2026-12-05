@@ -16,9 +16,9 @@ const text_tab_t text_menu_tab[] = {
 
 const text_tab_t text_save_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
-        "--Choose a save--", 80, &sfBlack, {725, 260}},
+        "--Choose a save--", 80, &sfBlack, {725, 220}},
     {"ressource/fonts/vel/vel.ttf",
-        "Save 1", 65, &sfBlack, {540, 390}},
+        "Save 1", 65, &sfBlack, {520, 390}},
     {"ressource/fonts/vel/vel.ttf",
         "Chapter : 0", 40, &sfBlack, {500, 480}},
     {"ressource/fonts/vel/vel.ttf",
@@ -28,7 +28,7 @@ const text_tab_t text_save_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
         "Time : 0h", 40, &sfBlack, {500, 690}},
     {"ressource/fonts/vel/vel.ttf",
-        "Save 2", 65, &sfBlack, {890, 390}},
+        "Save 2", 65, &sfBlack, {870, 390}},
     {"ressource/fonts/vel/vel.ttf",
         "Chapter : 0", 40, &sfBlack, {850, 480}},
     {"ressource/fonts/vel/vel.ttf",
@@ -38,7 +38,7 @@ const text_tab_t text_save_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
         "Time : 0h", 40, &sfBlack, {850, 690}},
     {"ressource/fonts/vel/vel.ttf",
-        "Save 3", 65, &sfBlack, {1240, 390}},
+        "Save 3", 65, &sfBlack, {1220, 390}},
     {"ressource/fonts/vel/vel.ttf",
         "Chapter : 0", 40, &sfBlack, {1200, 480}},
     {"ressource/fonts/vel/vel.ttf",
@@ -52,15 +52,15 @@ const text_tab_t text_save_tab[] = {
 
 const text_tab_t text_settings_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
-        "--Settings--", 80, &sfBlack, {775, 270}},
+        "--Settings--", 80, &sfBlack, {775, 220}},
     {"ressource/fonts/vel/vel.ttf",
-        "Windowed", 50, &sfBlack, {710, 420}},
+        "Windowed", 50, &sfBlack, {660, 400}},
     {"ressource/fonts/vel/vel.ttf",
-        "Full screen", 50, &sfBlack, {1010, 420}},
+        "Full screen", 50, &sfBlack, {1100, 400}},
     {"ressource/fonts/vel/vel.ttf",
         "Music volume", 40, &sfBlack, {850, 530}},
     {"ressource/fonts/vel/vel.ttf",
-        "Sounds volume", 40, &sfBlack, {850, 650}},
+        "Sounds volume", 40, &sfBlack, {850, 670}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
 
@@ -70,10 +70,10 @@ const text_tab_t text_game_tab[] = {
 
 const text_tab_t text_pause_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
-        "Pause Menu", 80, &sfBlack, {750, 260}},
+        "Pause Menu", 80, &sfBlack, {780, 220}},
     {"ressource/fonts/vel/vel.ttf",
-        "Exit", 50, &sfBlack, {730, 420}},
+        "Exit", 50, &sfBlack, {700, 400}},
     {"ressource/fonts/vel/vel.ttf",
-        "Settings", 50, &sfBlack, {1020, 420}},
+        "Settings", 50, &sfBlack, {1140, 400}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
