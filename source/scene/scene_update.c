@@ -42,9 +42,16 @@ void scene_update(scene_t *scene, float dt)
     player_reset_inputs(scene->player);
 }
 
-void scene_set_player_run(scene_t *scene, bool running_state)
+void scene_set_player_run(scene_t *scene)
 {
     if (!scene || !scene->player)
         return;
-    player_set_run(scene->player, running_state);
+    player_set_run(scene->player);
+}
+
+void scene_set_player_attack(scene_t *scene)
+{
+    if (!scene || !scene->player)
+        return;
+    player_set_attack(scene->player);
 }

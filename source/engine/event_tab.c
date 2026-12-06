@@ -17,6 +17,7 @@ const event_tab_t event_tab[] = {
     {sfKeyQ, false, &event_func_move_left},
     {sfKeyD, false, &event_func_move_right},
     {sfKeyLShift, false, &event_func_run},
+    {sfKeySpace, true, &event_func_attack},
     {sfKeyEscape, true, &event_func_exit},
     {-1, false, NULL}
 };

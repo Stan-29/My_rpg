@@ -40,6 +40,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/player/player_get.c                             		\
 	source/player/player_handle.c                          		\
 	source/player/player_update.c                          		\
+	source/player/player_update_frame.c                    		\
 	source/player/skin_tab.c                               		\
 	source/player/state_tab.c                              		\
 	source/save/save_tab.c                                 		\

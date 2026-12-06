@@ -9,11 +9,25 @@
 
 #include <SFML/System/Vector2.h>
 
-void player_set_run(player_t *player, bool running_state)
+static void player_request_state(player_t *player, state_id_t state)
+{
+    if (state_tab[player->state.requested].needs_finishing)
+        return;
+    player->state.requested = state;
+}
+
+void player_set_run(player_t *player)
 {
     if (!player)
         return;
-    player->state.run = running_state;
+    player_request_state(player, STATE_RUNNING);
+}
+
+void player_set_attack(player_t *player)
+{
+    if (!player)
+        return;
+    player_request_state(player, STATE_ATTACKING);
 }
 
 void player_reset_inputs(player_t *player)
@@ -21,5 +35,5 @@ void player_reset_inputs(player_t *player)
     if (!player)
         return;
     player->move.movement = (sfVector2f){0, 0};
-    player->state.run = false;
+    player->state.requested = STATE_IDLE;
 }

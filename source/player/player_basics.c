@@ -45,7 +45,8 @@ static unsigned int player_fill_anim(player_anim_t *anim, sfTexture *texture,
     sfSprite_setTexture(anim->sprite, texture, sfFalse);
     anim->rect = (sfIntRect){0, 0, FRAME_W, FRAME_H};
     sfSprite_setTextureRect(anim->sprite, anim->rect);
-    sfSprite_setOrigin(anim->sprite, (sfVector2f){FRAME_W / 2.0f, FRAME_H});
+    sfSprite_setOrigin(anim->sprite,
+        (sfVector2f){FRAME_W / 2.0f, FRAME_FEET_Y});
     sfSprite_setScale(anim->sprite, (sfVector2f){PLAYER_SCALE, PLAYER_SCALE});
     sfSprite_setPosition(anim->sprite, *pos);
     return OK;

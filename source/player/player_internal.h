@@ -18,9 +18,16 @@
 
     #define PLAYER_SPEED 300
 
-    #define FRAME_W 48
-    #define FRAME_H 64
-    #define PLAYER_SCALE 2
+    #define FRAME_W 128
+    #define FRAME_H 128
+    #define FRAME_FEET_Y (FRAME_H * 0.95f)
+    #define PLAYER_SCALE 1.0f
+
+    #define ANIM_DELAY_IDLE 0.2f
+    #define ANIM_DELAY_WALK 0.12f
+    #define ANIM_DELAY_RUN 0.08f
+    #define ANIM_DELAY_ATTACK 0.07f
+
     #define PLAYER_HITBOX_W 36
     #define PLAYER_HITBOX_H 12
     #define MAX_DELTA 0.05f
@@ -52,6 +59,8 @@ typedef struct state_tab_s {
     unsigned int frame_count;
     float delay;
     float speed;
+    bool needs_finishing;
+    state_id_t next_state;
 } state_tab_t;
 
 extern const state_tab_t state_tab[];
@@ -77,8 +86,8 @@ typedef struct player_move_s {
 
 typedef struct player_state_s {
     state_id_t state;
-    state_id_t prev_state;
-    bool run;
+    state_id_t anim_state;
+    state_id_t requested;
 } player_state_t;
 
 struct player_s {

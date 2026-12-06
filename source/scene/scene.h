@@ -57,7 +57,8 @@ void scene_change_sound_volume(scene_t *scene, float ratio);
 
 void scene_update_player_dir(scene_t *scene, sfVector2f *dir);
 void scene_update(scene_t *scene, float dt);
-void scene_set_player_run(scene_t *scene, bool running_state);
+void scene_set_player_run(scene_t *scene);
+void scene_set_player_attack(scene_t *scene);
 
 void scene_grab(scene_t *scene, image_t *image, sfVector2f *mouse_pos);
 void scene_release(scene_t *scene);

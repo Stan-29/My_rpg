@@ -10,6 +10,6 @@
 #include <stddef.h>
 
 const skin_tab_t skin_tab[] = {
-    [SKIN_BOY] = {"./ressource/images/player.png"},
+    [SKIN_BOY] = {"./ressource/images/player_sheet.png"},
     [SKIN_GIRL] = {NULL},
 };
