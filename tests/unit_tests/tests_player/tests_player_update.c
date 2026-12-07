@@ -74,11 +74,24 @@ Test(player_update, moves_at_walking_speed)
     sfVector2f start = player->move.pos;
 
     player_update_dir(player, &(sfVector2f){0, 1});
-    player_update(player, map, 1);
+    player_update(player, map, MAX_DELTA);
     cr_assert_float_eq(player->move.pos.y, start.y +
-        state_tab[STATE_WALKING].speed * map_get_floor_speed(map, &start),
-        0.01);
+        state_tab[STATE_WALKING].speed * map_get_floor_speed(map, &start)
+        * MAX_DELTA, 0.01);
     cr_assert_float_eq(player->move.pos.x, start.x, 0.01);
+    player_destroy(player);
+}
+
+Test(player_update, huge_delta_is_capped)
+{
+    player_t *player = player_create(&default_save.player);
+    sfVector2f start = player->move.pos;
+
+    player_update_dir(player, &(sfVector2f){0, 1});
+    player_update(player, map, 10);
+    cr_assert_float_eq(player->move.pos.y, start.y +
+        state_tab[STATE_WALKING].speed * map_get_floor_speed(map, &start)
+        * MAX_DELTA, 0.01);
     player_destroy(player);
 }
 
@@ -87,11 +100,11 @@ Test(player_update, diagonal_is_normalized)
     player_t *player = player_create(&default_save.player);
     sfVector2f start = player->move.pos;
     float speed = state_tab[STATE_WALKING].speed *
-        map_get_floor_speed(map, &start);
+        map_get_floor_speed(map, &start) * MAX_DELTA;
 
     player_update_dir(player, &(sfVector2f){1, 0});
     player_update_dir(player, &(sfVector2f){0, -1});
-    player_update(player, map, 1);
+    player_update(player, map, MAX_DELTA);
     cr_assert_float_eq(player->move.pos.x, start.x + speed * 0.7071f, 0.1);
     cr_assert_float_eq(player->move.pos.y, start.y - speed * 0.7071f, 0.1);
     player_destroy(player);
@@ -175,11 +188,11 @@ Test(player_update, input_and_run_is_running)
 
     player_update_dir(player, &(sfVector2f){1, 0});
     player_set_run(player);
-    player_update(player, map, 1);
+    player_update(player, map, MAX_DELTA);
     cr_assert(player->state.state == STATE_RUNNING);
     cr_assert_float_eq(player->move.pos.x, start.x +
-        state_tab[STATE_RUNNING].speed * map_get_floor_speed(map, &start),
-        0.01);
+        state_tab[STATE_RUNNING].speed * map_get_floor_speed(map, &start)
+        * MAX_DELTA, 0.01);
     player_destroy(player);
 }
 
@@ -191,10 +204,10 @@ Test(player_update, sand_is_slower_than_grass)
 
     map->maps[map->current_map].map_floors[tile.y][tile.x] = FLOOR_SAND;
     player_update_dir(player, &(sfVector2f){0, 1});
-    player_update(player, map, 1);
+    player_update(player, map, MAX_DELTA);
     cr_assert_float_eq(player->move.pos.y, start.y +
-        state_tab[STATE_WALKING].speed * floor_tab[FLOOR_SAND].speed_modifier,
-        0.01);
+        state_tab[STATE_WALKING].speed * floor_tab[FLOOR_SAND].speed_modifier
+        * MAX_DELTA, 0.01);
     player_destroy(player);
 }
 

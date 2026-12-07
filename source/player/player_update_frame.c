@@ -31,6 +31,8 @@ static void player_update_movement(player_t *player, map_t *map, float dt)
     state_id_t state = player->state.state;
     float floor_speed = map_get_floor_speed(map, &player->move.pos);
 
+    if (dt > MAX_DELTA)
+        dt = MAX_DELTA;
     player_get_next_pos(player);
     next = (sfVector2f){player->move.pos.x + player->move.movement.x *
         state_tab[state].speed * dt * floor_speed, player->move.pos.y};

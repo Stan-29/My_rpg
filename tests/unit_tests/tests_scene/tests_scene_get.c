@@ -35,12 +35,13 @@ Test(scene_get_view, get_view_on_null)
 
 Test(scene_find_image_by_pos, basic_find_by_pos)
 {
-    scene_t *scene = scene_create(SCENE_MENU);
-    image_t *image = scene_find_image_by_pos(scene, &(sfVector2f){760, 410});
+    scene_t *scene = scene_create(SCENE_SETTINGS);
+    image_t *image = scene_find_image_by_pos(scene, &(sfVector2f){700, 400});
     sfFloatRect image_bounds = {0};
 
+    cr_assert(image != NULL);
     image_bounds = sfSprite_getGlobalBounds(image->sprite);
-    cr_assert(sfFloatRect_contains(&image_bounds, 760, 410) == true);
+    cr_assert(sfFloatRect_contains(&image_bounds, 700, 400) == true);
     scene_destroy(scene);
 }
 
@@ -82,7 +83,7 @@ Test(scene_get_held, get_held_on_null)
 
 Test(scene_get_texts, basic_get_texts)
 {
-    scene_t *scene = scene_create(SCENE_MENU);
+    scene_t *scene = scene_create(SCENE_SAVE);
     linked_list_t *list = scene_get_texts(scene);
 
     cr_assert(list != NULL);

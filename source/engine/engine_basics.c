@@ -26,6 +26,7 @@ engine_t *engine_create(void)
         return NULL;
     engine->window = sfRenderWindow_create(mode, "My RPG", sfClose, NULL);
     engine->clock = sfClock_create();
+    engine->is_full_screen = false;
     if (!engine->window || !engine->clock) {
         engine_destroy(engine);
         return NULL;
@@ -79,13 +80,20 @@ void engine_destroy(engine_t *engine)
 void engine_resize_window(engine_t *engine, bool is_full_screen)
 {
     sfVideoMode windowed = {WINDOWED_WIDTH, WINDOWED_HEIGHT, 32};
+    sfRenderWindow *new_window = NULL;
 
-    sfRenderWindow_destroy(engine->window);
+    if (!engine || engine->is_full_screen == is_full_screen)
+        return;
     if (is_full_screen)
-        engine->window = sfRenderWindow_create(sfVideoMode_getDesktopMode(),
+        new_window = sfRenderWindow_create(sfVideoMode_getDesktopMode(),
             "My RPG", sfFullscreen, NULL);
     else
-        engine->window = sfRenderWindow_create(windowed, "My RPG",
+        new_window = sfRenderWindow_create(windowed, "My RPG",
             sfClose, NULL);
+    if (!new_window)
+        return;
+    sfRenderWindow_destroy(engine->window);
+    engine->window = new_window;
+    engine->is_full_screen = is_full_screen;
     sfRenderWindow_setFramerateLimit(engine->window, FPS);
 }

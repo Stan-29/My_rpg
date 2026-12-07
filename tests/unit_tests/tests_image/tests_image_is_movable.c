@@ -22,7 +22,7 @@ Test(image_is_movable, image_not_clickable)
 
 Test(image_is_movable, image_clickable)
 {
-    image_t *temp = image_create(&image_settings_tab[6], 6);
+    image_t *temp = image_create(&image_settings_tab[5], 5);
 
     cr_assert(image_is_movable(temp) == true);
     image_destroy(temp);

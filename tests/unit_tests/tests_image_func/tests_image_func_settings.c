@@ -69,7 +69,7 @@ Test(image_func_music_volume, change_music_volume_to_min)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 5);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left, scene->held->base_pos.y};
     image_func_music_volume(scene_manager, scene, engine);
@@ -90,7 +90,7 @@ Test(image_func_music_volume, basic_change_music_volume)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 5);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left + scene->held->movable_zone.width / 2,
             scene->held->base_pos.y};
@@ -113,7 +113,7 @@ Test(image_func_music_volume, change_music_volume_to_max)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 5);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left + scene->held->movable_zone.width,
             scene->held->base_pos.y};
@@ -136,7 +136,7 @@ Test(image_func_music_volume, change_music_volume_to_0)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 5);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left - 100, scene->held->base_pos.y};
     image_func_music_volume(scene_manager, scene, engine);
@@ -162,7 +162,7 @@ Test(image_func_sound_volume, change_sound_volume_to_min)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 7);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left, scene->held->base_pos.y};
     image_func_sound_volume(scene_manager, scene, engine);
@@ -183,7 +183,7 @@ Test(image_func_sound_volume, basic_change_sound_volume)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 7);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left + scene->held->movable_zone.width / 2,
             scene->held->base_pos.y};
@@ -206,7 +206,7 @@ Test(image_func_sound_volume, change_sound_volume_to_max)
 
     scene_manager->sub_scene = SCENE_SETTINGS;
     scene = scene_manager_get_current(scene_manager);
-    add_held_with_id(scene, 6);
+    add_held_with_id(scene, 7);
     scene->held->base_pos = (sfVector2f)
         {scene->held->movable_zone.left + scene->held->movable_zone.width,
             scene->held->base_pos.y};

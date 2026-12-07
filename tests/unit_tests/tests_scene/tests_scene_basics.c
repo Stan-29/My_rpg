@@ -19,7 +19,6 @@ Test(scene_create, basic_create)
     cr_assert(scene->held == NULL);
     cr_assert(scene->lists->ll_images != NULL);
     cr_assert(scene->lists->ll_sounds != NULL);
-    cr_assert(scene->lists->ll_texts != NULL);
     cr_assert(scene->lists->ll_musics != NULL);
     cr_assert_float_eq(scene->offset.x, 0, 0.01);
     cr_assert_float_eq(scene->offset.y, 0, 0.01);

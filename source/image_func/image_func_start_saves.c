@@ -9,6 +9,7 @@
 #include "types.h"
 
 #include "scene_manager/scene_manager.h"
+#include "image_func/image_func.h"
 #include "linked_list/linked_list.h"
 #include "engine/engine.h"
 #include "text/text.h"
@@ -20,27 +21,36 @@
 #include <stdlib.h>
 #include <fcntl.h>
 
-static char *get_new_str(char *buffer, unsigned int index,
+static unsigned int get_buffer_ind(char *buffer, unsigned int index,
     char separator)
 {
-    char *new_str = garbage_collector_malloc(sizeof(char) * 128);
     unsigned int separator_count = 0;
-    unsigned int index_buffer = 0;
+    unsigned int buffer_ind = 0;
 
-    while (buffer[index_buffer] != '\0') {
-        if (buffer[index_buffer] == separator)
+    while (buffer[buffer_ind] != '\0') {
+        if (buffer[buffer_ind] == separator)
             separator_count++;
         if (separator_count == index)
             break;
-        index_buffer += 1;
+        buffer_ind += 1;
     }
-    if (buffer[index_buffer] == separator)
-        index_buffer += 1;
-    for (unsigned int index_new = 0; buffer[index_buffer] != '\0' &&
-        buffer[index_buffer] != separator; index_new++) {
-        new_str[index_new] = buffer[index_buffer];
-        new_str[index_new + 1] = '\0';
-        index_buffer += 1;
+    if (buffer[buffer_ind] == separator)
+        buffer_ind += 1;
+    return buffer_ind;
+}
+
+static char *get_new_str(char *buffer, unsigned int index,
+    char separator)
+{
+    char *new_str = garbage_collector_malloc(sizeof(char) * NEW_STR_SIZE);
+    unsigned int buffer_ind = get_buffer_ind(buffer, index, separator);
+
+    for (unsigned int new_ind = 0; buffer[buffer_ind] != '\0' &&
+        buffer[buffer_ind] != separator && new_ind < NEW_STR_SIZE - 1;
+        new_ind++) {
+        new_str[new_ind] = buffer[buffer_ind];
+        new_str[new_ind + 1] = '\0';
+        buffer_ind += 1;
     }
     return new_str;
 }
@@ -82,13 +92,20 @@ static void update_save_infos(scene_t *scene, char *buffer,
 static void manage_save_infos(scene_t *scene, const char *save_path,
     unsigned int index_save)
 {
-    char *buffer = garbage_collector_malloc(sizeof(char) * 1028);
+    char *buffer = garbage_collector_malloc(sizeof(char) * SAVE_BUFFER_SIZE);
     int file_descriptor = open(save_path, O_RDONLY);
     int bytes_read = 0;
 
-    if (file_descriptor == -1)
+    if (file_descriptor == -1) {
+        garbage_collector_free(buffer);
         return;
-    bytes_read = read(file_descriptor, buffer, 500);
+    }
+    bytes_read = read(file_descriptor, buffer, SAVE_BUFFER_SIZE - 1);
+    if (bytes_read <= 0) {
+        close(file_descriptor);
+        garbage_collector_free(buffer);
+        return;
+    }
     buffer[bytes_read] = '\0';
     update_save_infos(scene, buffer, index_save);
     close(file_descriptor);

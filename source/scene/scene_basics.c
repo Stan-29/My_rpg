@@ -100,7 +100,7 @@ static unsigned int scene_init_musics(linked_list_t **ll_musics,
     if (!music_tab)
         return OK;
     for (unsigned int index = 0; music_tab[index].filepath != NULL; index++) {
-        new_elem = music_create(music_tab);
+        new_elem = music_create(&music_tab[index]);
         if (!new_elem)
             return ERROR;
         new_node = linked_list_create_node(new_elem, index);

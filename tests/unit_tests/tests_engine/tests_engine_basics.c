@@ -26,3 +26,21 @@ Test(engine_destroy, destroy_on_null)
     engine_destroy(NULL);
     cr_assert(engine_get_window(NULL) == NULL);
 }
+
+Test(engine_resize_window, resize_on_null)
+{
+    engine_resize_window(NULL, true);
+    engine_resize_window(NULL, false);
+}
+
+Test(engine_resize_window, same_mode_keeps_window)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+
+    cr_assert(engine != NULL);
+    engine->is_full_screen = false;
+    engine_resize_window(engine, false);
+    cr_assert(engine->window == NULL);
+    cr_assert(engine->is_full_screen == false);
+    garbage_collector_free(engine);
+}

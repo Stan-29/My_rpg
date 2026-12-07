@@ -18,6 +18,10 @@
 
 #include "image_func/image_func.h"
 
+#include <stdio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
 Test(image_func_go_to_save, basic_change_in_scene)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
@@ -92,3 +96,27 @@ Test(image_func_start_save3, null_params)
 {
     cr_assert(image_func_start_save3(NULL, NULL, NULL) == ERROR);
 }
+
+Test(image_func_go_to_save, broken_save_files)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = scene_manager_get_current(scene_manager);
+    FILE *file = NULL;
+
+    cr_assert(mkdir("./saves/save2.data", 0755) == 0);
+    cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
+    rmdir("./saves/save2.data");
+    file = fopen("./saves/save2.data", "wx");
+    cr_assert(file != NULL);
+    fclose(file);
+    cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
+    file = fopen("./saves/save2.data", "w");
+    fprintf(file, "%0300d", 0);
+    fclose(file);
+    cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
+    unlink("./saves/save2.data");
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
