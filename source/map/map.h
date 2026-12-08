@@ -27,6 +27,16 @@
     #define TILE_TO_WORLD_X(c, r) (((c) - (r)) * HALF_TILE_W + MAP_OFFSET_X)
     #define TILE_TO_WORLD_Y(c, r) (((c) + (r)) * HALF_TILE_H + MAP_OFFSET_Y)
 
+typedef enum map_id_e {
+    MAP_NONE = 0,
+    MAP_BEACH,
+    MAP_VILLAGE,
+    MAP_FOREST,
+    MAP_COUNT
+} map_id_t;
+
+    #define STARTING_MAP MAP_BEACH
+
 typedef struct map_s map_t;
 
 map_t *map_create(void);
@@ -47,5 +57,7 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos);
 
 float map_get_floor_speed(map_t *map, const sfVector2f *player_pos);
 sound_id_t map_get_floor_sound(map_t *map, const sfVector2f *player_pos);
+unsigned int map_get_current(map_t *map);
+void map_set_current(map_t *map, unsigned int map_id);
 
 #endif

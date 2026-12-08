@@ -36,6 +36,13 @@ void map_set_center(map_t *map, const sfVector2f *pos)
     sfView_setCenter(map->camera, *pos);
 }
 
+void map_set_current(map_t *map, unsigned int map_id)
+{
+    if (!map || map_id == MAP_NONE || map_id >= MAP_COUNT)
+        return;
+    map->current_map = map_id;
+}
+
 static int map_get_tp_id(map_t *map, const sfVector2f *feet_pos)
 {
     sfVector2i tile = get_tab_pos_from_screen(feet_pos);

@@ -8,6 +8,7 @@
 #ifndef MAP_INTERNAL_H_
     #define MAP_INTERNAL_H_
 
+    #include "map/map.h"
     #include "sound/sound.h"
 
     #include <SFML/Graphics/Rect.h>
@@ -25,14 +26,6 @@
     #define MINI_MAP_W 0.2f
     #define MINI_MAP_H 0.1778f
     #define MINI_MAP_PLAYER_RADIUS 120.0f
-
-typedef enum map_id_e {
-    MAP_NONE = 0,
-    MAP_BEACH,
-    MAP_VILLAGE,
-    MAP_FOREST,
-    MAP_COUNT
-} map_id_t;
 
 typedef struct map_tab_s {
     const char *floor_filepath;
@@ -113,8 +106,6 @@ struct map_s {
     sfView *camera;
     sfCircleShape *player_shape;
 };
-
-    #define STARTING_MAP MAP_BEACH
 
 unsigned int map_load(single_map_t *map, unsigned int map_id);
 

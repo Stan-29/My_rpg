@@ -38,3 +38,10 @@ sound_id_t map_get_floor_sound(map_t *map, const sfVector2f *player_pos)
     sound_id = floor_tab[floor_id].sound_id;
     return sound_id;
 }
+
+unsigned int map_get_current(map_t *map)
+{
+    if (!map)
+        return MAP_NONE;
+    return map->current_map;
+}

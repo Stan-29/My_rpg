@@ -21,6 +21,7 @@
 
 typedef struct save_s {
     player_save_t player;
+    unsigned int map;
 } save_t;
 
 extern const save_t default_save;
@@ -30,7 +31,7 @@ extern const char *const save_preview_keys[];
 
 const char *save_find_line(const char *buffer, const char *key);
 char *save_read_file(const char *save_path);
-void save_load_stats(int stats[], const char *buffer);
-unsigned int save_write(unsigned int slot, player_t *player);
+void save_load(save_t *save, const char *buffer);
+unsigned int save_write(unsigned int slot, const save_t *save);
 
 #endif

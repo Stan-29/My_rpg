@@ -32,8 +32,17 @@ typedef enum stat_id_e {
     STAT_COUNT
 } stat_id_t;
 
+typedef enum dir_id_e {
+    DIR_DOWN = 0,
+    DIR_LEFT,
+    DIR_RIGHT,
+    DIR_UP,
+    DIR_COUNT
+} dir_id_t;
+
 typedef struct player_save_s {
     sfVector2f pos;
+    unsigned int facing;
     skin_id_t skin;
     int stats[STAT_COUNT];
 } player_save_t;
@@ -44,9 +53,10 @@ player_t *player_create(const player_save_t *data);
 void *player_destroy(player_t *player);
 void player_draw(player_t *player, sfRenderWindow *window);
 
+void player_fill_save(player_t *player, player_save_t *data);
+void player_load_save(player_t *player, const player_save_t *data);
+
 void player_stats_set_base(int player_stats[]);
-void player_set_stats(player_t *player, const int stats[]);
-const char *player_get_stat_name(stat_id_t stat);
 
 void player_update(player_t *player, map_t *map, float dt);
 void player_update_pos(player_t *player, sfVector2f *new_pos);

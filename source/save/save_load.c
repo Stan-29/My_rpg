@@ -4,9 +4,12 @@
 ** File description:
 ** save_load
 */
+#include "defines.h"
+
 #include "garbage_collector/garbage_collector.h"
 #include "player/player.h"
 #include "save/save.h"
+#include "save/save_internal.h" // IWYU pragma: keep
 
 #include <stddef.h>
 #include <unistd.h>
@@ -41,27 +44,46 @@ static unsigned int get_value_index(const char *line)
     return index + 2;
 }
 
-static void load_stat_value(int *stat, const char *line)
+unsigned int save_read_number(int *number, const char *str)
 {
-    unsigned int index = get_value_index(line);
+    unsigned int index = 0;
+    int sign = 1;
 
-    if (line[index] < '0' || line[index] > '9')
-        return;
-    *stat = 0;
-    while (line[index] >= '0' && line[index] <= '9') {
-        *stat = *stat * 10 + line[index] - '0';
+    if (str[index] == '-') {
+        sign = -1;
         index += 1;
+    }
+    if (str[index] < '0' || str[index] > '9')
+        return ERROR;
+    *number = 0;
+    while (str[index] >= '0' && str[index] <= '9') {
+        *number = *number * 10 + str[index] - '0';
+        index += 1;
+    }
+    *number *= sign;
+    return OK;
+}
+
+static void load_fields(save_t *save, const char *buffer)
+{
+    const save_field_t *field = NULL;
+    const char *line = NULL;
+
+    for (unsigned int field_id = 0; save_field_tab[field_id].key != NULL;
+        field_id++) {
+        field = &save_field_tab[field_id];
+        line = save_find_line(buffer, field->key);
+        if (line != NULL)
+            save_type_tab[field->type].load((char *)save + field->offset,
+                &line[get_value_index(line)]);
     }
 }
 
-void save_load_stats(int stats[], const char *buffer)
+void save_load(save_t *save, const char *buffer)
 {
-    const char *line = NULL;
-
-    player_stats_set_base(stats);
-    for (unsigned int stat_id = 0; stat_id < STAT_COUNT; stat_id++) {
-        line = save_find_line(buffer, player_get_stat_name(stat_id));
-        if (line != NULL)
-            load_stat_value(&stats[stat_id], line);
-    }
+    if (!save)
+        return;
+    *save = default_save;
+    player_stats_set_base(save->player.stats);
+    load_fields(save, buffer);
 }

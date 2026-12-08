@@ -40,14 +40,6 @@ typedef enum state_id_e {
     STATE_COUNT
 } state_id_t;
 
-typedef enum dir_id_e {
-    DIR_DOWN = 0,
-    DIR_LEFT,
-    DIR_RIGHT,
-    DIR_UP,
-    DIR_COUNT
-} dir_id_t;
-
 typedef struct skin_tab_s {
     const char *filepath;
 } skin_tab_t;
@@ -66,7 +58,6 @@ typedef struct state_tab_s {
 extern const state_tab_t state_tab[];
 
 typedef struct stat_tab_s {
-    const char *name;
     int base;
 } stat_tab_t;
 

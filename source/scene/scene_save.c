@@ -5,6 +5,7 @@
 ** scene_save
 */
 #include "garbage_collector/garbage_collector.h"
+#include "map/map.h"
 #include "player/player.h"
 #include "save/save.h"
 #include "scene/scene.h"
@@ -14,21 +15,27 @@
 
 void scene_load_save(scene_t *scene, unsigned int slot)
 {
-    int stats[STAT_COUNT] = {0};
+    save_t save = {0};
     char *buffer = NULL;
 
     if (!scene || !scene->player || slot >= SAVE_COUNT)
         return;
     scene->save_slot = slot;
     buffer = save_read_file(save_path_tab[slot]);
-    save_load_stats(stats, buffer);
-    player_set_stats(scene->player, stats);
+    save_load(&save, buffer);
     garbage_collector_free(buffer);
+    player_load_save(scene->player, &save.player);
+    map_set_current(scene->map, save.map);
+    map_set_center(scene->map, &save.player.pos);
 }
 
 void scene_save(scene_t *scene)
 {
+    save_t save = {0};
+
     if (!scene || !scene->player)
         return;
-    save_write(scene->save_slot, scene->player);
+    player_fill_save(scene->player, &save.player);
+    save.map = map_get_current(scene->map);
+    save_write(scene->save_slot, &save);
 }
