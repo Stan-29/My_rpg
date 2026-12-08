@@ -16,10 +16,20 @@
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
 
+void player_stats_set_base(int player_stats[])
+{
+    for (unsigned int stat_id = 0; stat_id < STAT_COUNT; stat_id++) {
+        player_stats[stat_id] = stat_tab[stat_id].base;
+    }
+}
+
 static void player_fill_saved_infos(player_t *player, const player_save_t *data)
 {
     player->move.pos = data->pos;
     player->skin.current_skin = data->skin;
+    for (unsigned int stat_id = 0; stat_id < STAT_COUNT; stat_id++) {
+        player->stats.values[stat_id] = data->stats[stat_id];
+    }
 }
 
 static unsigned int player_fill_skin(player_skin_t *skin)

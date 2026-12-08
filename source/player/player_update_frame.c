@@ -30,16 +30,19 @@ static void player_update_movement(player_t *player, map_t *map, float dt)
     sfVector2f next = {0};
     state_id_t state = player->state.state;
     float floor_speed = map_get_floor_speed(map, &player->move.pos);
+    float speed = state_tab[state].speed_factor * floor_speed
+        * player_get_stat(player, STAT_SPEED);
 
     if (dt > MAX_DELTA)
         dt = MAX_DELTA;
+    speed *= dt;
     player_get_next_pos(player);
-    next = (sfVector2f){player->move.pos.x + player->move.movement.x *
-        state_tab[state].speed * dt * floor_speed, player->move.pos.y};
+    next = (sfVector2f){player->move.pos.x + player->move.movement.x * speed,
+        player->move.pos.y};
     if (!map_collides(map, &next))
         player->move.pos.x = next.x;
-    next = (sfVector2f){player->move.pos.x, player->move.pos.y +
-        player->move.movement.y * state_tab[state].speed * dt * floor_speed};
+    next = (sfVector2f){player->move.pos.x,
+        player->move.pos.y + player->move.movement.y * speed};
     if (!map_collides(map, &next))
         player->move.pos.y = next.y;
     sfSprite_setPosition(player->anim.sprite, player->move.pos);

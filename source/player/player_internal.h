@@ -58,12 +58,19 @@ typedef struct state_tab_s {
     unsigned int first_row;
     unsigned int frame_count;
     float delay;
-    float speed;
+    float speed_factor;
     bool needs_finishing;
     state_id_t next_state;
 } state_tab_t;
 
 extern const state_tab_t state_tab[];
+
+typedef struct stat_tab_s {
+    const char *name;
+    int base;
+} stat_tab_t;
+
+extern const stat_tab_t stat_tab[];
 
 typedef struct player_skin_s {
     sfTexture *textures[SKIN_COUNT];
@@ -90,11 +97,16 @@ typedef struct player_state_s {
     state_id_t requested;
 } player_state_t;
 
+typedef struct player_stats_s {
+    int values[STAT_COUNT];
+} player_stats_t;
+
 struct player_s {
     player_skin_t skin;
     player_anim_t anim;
     player_move_t move;
     player_state_t state;
+    player_stats_t stats;
 };
 
 #endif

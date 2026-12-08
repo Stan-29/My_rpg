@@ -136,10 +136,12 @@ static unsigned int scene_init_lists(scene_t *scene, unsigned int id)
 static unsigned int handle_game(scene_t *scene, unsigned int id)
 {
     sfVector2f pos = {0};
+    player_save_t new_save_player = default_save.player;
 
     if (id == SCENE_GAME) {
         scene->map = map_create();
-        scene->player = player_create(&default_save.player);
+        player_stats_set_base(new_save_player.stats);
+        scene->player = player_create(&new_save_player);
         if (!scene->map || !scene->player)
             return ERROR;
         pos = player_get_pos(scene->player);

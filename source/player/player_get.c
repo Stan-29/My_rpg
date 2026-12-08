@@ -22,3 +22,10 @@ sfVector2f player_get_movement(player_t *player)
         return (sfVector2f){0, 0};
     return player->move.movement;
 }
+
+int player_get_stat(player_t *player, stat_id_t stat)
+{
+    if (!player || stat >= STAT_COUNT)
+        return 0;
+    return player->stats.values[stat];
+}

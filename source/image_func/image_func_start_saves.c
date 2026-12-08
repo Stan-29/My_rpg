@@ -21,37 +21,32 @@
 #include <stdlib.h>
 #include <fcntl.h>
 
-static unsigned int get_buffer_ind(char *buffer, unsigned int index,
-    char separator)
+static unsigned int append_str(char *new_str, unsigned int new_ind,
+    const char *src)
 {
-    unsigned int separator_count = 0;
-    unsigned int buffer_ind = 0;
-
-    while (buffer[buffer_ind] != '\0') {
-        if (buffer[buffer_ind] == separator)
-            separator_count++;
-        if (separator_count == index)
-            break;
-        buffer_ind += 1;
+    for (unsigned int src_ind = 0; src[src_ind] != '\0' &&
+        src[src_ind] != '\n' && new_ind < NEW_STR_SIZE - 1; src_ind++) {
+        new_str[new_ind] = src[src_ind];
+        new_ind += 1;
     }
-    if (buffer[buffer_ind] == separator)
-        buffer_ind += 1;
-    return buffer_ind;
+    new_str[new_ind] = '\0';
+    return new_ind;
 }
 
-static char *get_new_str(char *buffer, unsigned int index,
-    char separator)
+static char *get_preview_str(const char *buffer, const char *key)
 {
     char *new_str = garbage_collector_malloc(sizeof(char) * NEW_STR_SIZE);
-    unsigned int buffer_ind = get_buffer_ind(buffer, index, separator);
+    const char *line = save_find_line(buffer, key);
+    unsigned int new_ind = 0;
 
-    for (unsigned int new_ind = 0; buffer[buffer_ind] != '\0' &&
-        buffer[buffer_ind] != separator && new_ind < NEW_STR_SIZE - 1;
-        new_ind++) {
-        new_str[new_ind] = buffer[buffer_ind];
-        new_str[new_ind + 1] = '\0';
-        buffer_ind += 1;
+    if (!new_str)
+        return NULL;
+    if (line != NULL) {
+        append_str(new_str, 0, line);
+        return new_str;
     }
+    new_ind = append_str(new_str, 0, key);
+    append_str(new_str, new_ind, SAVE_MISSING_VALUE);
     return new_str;
 }
 
@@ -61,7 +56,7 @@ static void set_new_str(linked_list_t *temp, char *buffer)
     char *new_str = NULL;
 
     for (unsigned int index = 0; index < MAX_SAVE_INFOS; index++) {
-        new_str = get_new_str(buffer, index, '\n');
+        new_str = get_preview_str(buffer, save_preview_keys[index]);
         data = linked_list_get_data(temp);
         text_change_str(data, new_str);
         garbage_collector_free(new_str);
