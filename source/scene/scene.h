@@ -60,6 +60,9 @@ void scene_update(scene_t *scene, float dt);
 void scene_set_player_run(scene_t *scene);
 void scene_set_player_attack(scene_t *scene);
 
+void scene_load_save(scene_t *scene, unsigned int slot);
+void scene_save(scene_t *scene);
+
 void scene_grab(scene_t *scene, image_t *image, sfVector2f *mouse_pos);
 void scene_release(scene_t *scene);
 void scene_handle_drag(scene_t *scene, sfRenderWindow *window);

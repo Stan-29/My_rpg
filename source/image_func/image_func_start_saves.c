@@ -17,9 +17,7 @@
 #include "save/save.h"
 #include "sound/sound.h"
 
-#include <unistd.h>
 #include <stdlib.h>
-#include <fcntl.h>
 
 static unsigned int append_str(char *new_str, unsigned int new_ind,
     const char *src)
@@ -87,24 +85,24 @@ static void update_save_infos(scene_t *scene, char *buffer,
 static void manage_save_infos(scene_t *scene, const char *save_path,
     unsigned int index_save)
 {
-    char *buffer = garbage_collector_malloc(sizeof(char) * SAVE_BUFFER_SIZE);
-    int file_descriptor = open(save_path, O_RDONLY);
-    int bytes_read = 0;
+    char *buffer = save_read_file(save_path);
 
-    if (file_descriptor == -1) {
-        garbage_collector_free(buffer);
+    if (buffer == NULL)
         return;
-    }
-    bytes_read = read(file_descriptor, buffer, SAVE_BUFFER_SIZE - 1);
-    if (bytes_read <= 0) {
-        close(file_descriptor);
-        garbage_collector_free(buffer);
-        return;
-    }
-    buffer[bytes_read] = '\0';
     update_save_infos(scene, buffer, index_save);
-    close(file_descriptor);
     garbage_collector_free(buffer);
+}
+
+static unsigned int start_save(scene_manager_t *scene_manager,
+    scene_t *scene, engine_t *engine, unsigned int slot)
+{
+    if (!scene_manager || !scene || !engine)
+        return ERROR;
+    scene_play_sound(scene, SOUND_CLICK);
+    scene_manager_exit_sub(scene_manager);
+    scene_manager_set_scene(scene_manager, SCENE_GAME);
+    scene_load_save(scene_manager_get_current(scene_manager), slot);
+    return OK;
 }
 
 unsigned int image_func_go_to_save(scene_manager_t *scene_manager,
@@ -124,32 +122,17 @@ unsigned int image_func_go_to_save(scene_manager_t *scene_manager,
 unsigned int image_func_start_save1(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {
-    if (!scene_manager || !scene || !engine)
-        return ERROR;
-    scene_play_sound(scene, SOUND_CLICK);
-    scene_manager_exit_sub(scene_manager);
-    scene_manager_set_scene(scene_manager, SCENE_GAME);
-    return OK;
+    return start_save(scene_manager, scene, engine, 0);
 }
 
 unsigned int image_func_start_save2(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {
-    if (!scene_manager || !scene || !engine)
-        return ERROR;
-    scene_play_sound(scene, SOUND_CLICK);
-    scene_manager_exit_sub(scene_manager);
-    scene_manager_set_scene(scene_manager, SCENE_GAME);
-    return OK;
+    return start_save(scene_manager, scene, engine, 1);
 }
 
 unsigned int image_func_start_save3(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {
-    if (!scene_manager || !scene || !engine)
-        return ERROR;
-    scene_play_sound(scene, SOUND_CLICK);
-    scene_manager_exit_sub(scene_manager);
-    scene_manager_set_scene(scene_manager, SCENE_GAME);
-    return OK;
+    return start_save(scene_manager, scene, engine, 2);
 }

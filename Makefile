@@ -39,13 +39,16 @@ SRC = source/engine/engine_basics.c                            	\
 	source/player/player_basics.c                          		\
 	source/player/player_get.c                             		\
 	source/player/player_handle.c                          		\
+	source/player/player_stats.c                           		\
 	source/player/player_update.c                          		\
 	source/player/player_update_frame.c                    		\
 	source/player/skin_tab.c                               		\
 	source/player/stat_tab.c                               		\
 	source/player/state_tab.c                              		\
 	source/save/save_get.c                                 		\
+	source/save/save_load.c                                		\
 	source/save/save_tab.c                                 		\
+	source/save/save_write.c                               		\
 	source/scene/tabs/image_tab.c                               \
 	source/scene/tabs/music_tab.c                             	\
 	source/scene/tabs/scene_tab.c                          		\
@@ -56,6 +59,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/scene/scene_get.c                               		\
 	source/scene/scene_handle.c                            		\
 	source/scene/scene_manage.c                            		\
+	source/scene/scene_save.c                              		\
 	source/scene/scene_update.c                            		\
 	source/scene_manager/scene_manager_basics.c            		\
 	source/scene_manager/scene_manager_get.c               		\

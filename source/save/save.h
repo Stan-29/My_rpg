@@ -12,6 +12,8 @@
 
     #define SAVE_COUNT 3
     #define MAX_SAVE_INFOS 4
+    #define SAVE_BUFFER_SIZE 1024
+    #define SAVE_SEPARATOR " : "
     #define SAVE_MISSING_VALUE " : -"
 
     #define PLAYER_SPAWN_COL 12
@@ -27,5 +29,8 @@ extern const char *save_path_tab[];
 extern const char *const save_preview_keys[];
 
 const char *save_find_line(const char *buffer, const char *key);
+char *save_read_file(const char *save_path);
+void save_load_stats(int stats[], const char *buffer);
+unsigned int save_write(unsigned int slot, player_t *player);
 
 #endif

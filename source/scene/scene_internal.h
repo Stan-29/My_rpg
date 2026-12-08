@@ -64,6 +64,7 @@ struct scene_s {
     sfVector2f offset;
     map_t *map;
     player_t *player;
+    unsigned int save_slot;
     scene_list_t *lists;
 };
 

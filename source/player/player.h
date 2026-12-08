@@ -43,7 +43,10 @@ typedef struct player_s player_t;
 player_t *player_create(const player_save_t *data);
 void *player_destroy(player_t *player);
 void player_draw(player_t *player, sfRenderWindow *window);
+
 void player_stats_set_base(int player_stats[]);
+void player_set_stats(player_t *player, const int stats[]);
+const char *player_get_stat_name(stat_id_t stat);
 
 void player_update(player_t *player, map_t *map, float dt);
 void player_update_pos(player_t *player, sfVector2f *new_pos);

@@ -31,6 +31,7 @@ void scene_stop(scene_t *scene)
     if (!scene)
         return;
     music_stop(linked_list_get_data(scene->lists->ll_musics));
+    scene_save(scene);
 }
 
 void scene_change_sound_volume(scene_t *scene, float ratio)

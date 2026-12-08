@@ -10,7 +10,6 @@
 
     #include "types.h"
 
-    #define SAVE_BUFFER_SIZE 1024
     #define NEW_STR_SIZE 128
 
 unsigned int image_func_go_to_pause(scene_manager_t *,

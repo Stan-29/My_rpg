@@ -34,6 +34,7 @@ void *scene_manager_destroy(scene_manager_t *scene_manager)
 {
     if (!scene_manager)
         return NULL;
+    scene_stop(scene_manager->scene[scene_manager->main_scene]);
     for (unsigned int scene_id = SCENE_NONE + 1; scene_id < SCENE_COUNT;
         scene_id++)
         scene_destroy(scene_manager->scene[scene_id]);
