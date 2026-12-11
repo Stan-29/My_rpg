@@ -97,3 +97,12 @@ Test(scene_get_texts, get_texts_on_null)
 
     cr_assert(list == NULL);
 }
+
+Test(scene_find_image_by_pos, null_params)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+
+    cr_assert(scene_find_image_by_pos(NULL, &(sfVector2f){0, 0}) == NULL);
+    cr_assert(scene_find_image_by_pos(scene, NULL) == NULL);
+    scene_destroy(scene);
+}

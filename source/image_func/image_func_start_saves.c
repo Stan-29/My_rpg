@@ -101,7 +101,11 @@ static unsigned int start_save(scene_manager_t *scene_manager,
     scene_play_sound(scene, SOUND_CLICK);
     scene_manager_exit_sub(scene_manager);
     scene_manager_set_scene(scene_manager, SCENE_GAME);
-    scene_load_save(scene_manager_get_current(scene_manager), slot);
+    if (scene_load_save(scene_manager_get_current(scene_manager), slot)
+        == ERROR) {
+        scene_manager_set_scene(scene_manager, SCENE_MENU);
+        scene_manager_set_scene(scene_manager, SCENE_SAVE);
+    }
     return OK;
 }
 

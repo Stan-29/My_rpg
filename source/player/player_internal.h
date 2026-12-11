@@ -59,6 +59,8 @@ extern const state_tab_t state_tab[];
 
 typedef struct stat_tab_s {
     int base;
+    int min;
+    int max;
 } stat_tab_t;
 
 extern const stat_tab_t stat_tab[];

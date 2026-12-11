@@ -10,6 +10,8 @@
 
     #include <stddef.h>
 
+    #define SAVE_MAX_DIGITS 9
+
 typedef enum save_type_e {
     SAVE_TYPE_UINT = 0,
     SAVE_TYPE_INT,

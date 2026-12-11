@@ -52,9 +52,12 @@ player_t *player_create(const player_save_t *data)
 
     if (!player || !data)
         return NULL;
-    player->skin.current_skin = data->skin;
     if (player_fill_skin(&player->skin) == ERROR)
         return player_destroy(player);
+    player->skin.current_skin = data->skin;
+    if ((unsigned int)data->skin >= SKIN_COUNT ||
+        player->skin.textures[data->skin] == NULL)
+        player->skin.current_skin = SKIN_BOY;
     if (player->skin.textures[player->skin.current_skin] == NULL)
         return player_destroy(player);
     if (player_fill_anim(&player->anim,

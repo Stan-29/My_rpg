@@ -91,3 +91,27 @@ Test(map_get_floor_sound, outside_map)
         SOUND_NONE);
     map_destroy(map);
 }
+
+Test(map_get_floor_speed, null_params)
+{
+    map_t *map = map_create();
+
+    cr_assert_float_eq(map_get_floor_speed(NULL, &(sfVector2f){0, 0}),
+        0, 0.01);
+    cr_assert_float_eq(map_get_floor_speed(map, NULL), 0, 0.01);
+    map_destroy(map);
+}
+
+Test(map_get_floor_sound, null_params)
+{
+    map_t *map = map_create();
+
+    cr_assert_eq(map_get_floor_sound(NULL, &(sfVector2f){0, 0}), 0);
+    cr_assert_eq(map_get_floor_sound(map, NULL), 0);
+    map_destroy(map);
+}
+
+Test(map_get_current, null_map)
+{
+    cr_assert_eq(map_get_current(NULL), MAP_NONE);
+}

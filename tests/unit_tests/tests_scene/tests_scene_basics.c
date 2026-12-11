@@ -32,3 +32,18 @@ Test(scene_destroy, basic_destroy)
 
     cr_assert(scene_destroy(scene) == NULL);
 }
+
+Test(scene_game_draw, null_params)
+{
+    scene_t *scene = scene_create(SCENE_GAME);
+
+    scene_game_draw(NULL, NULL);
+    scene_game_draw(scene->game, NULL);
+    cr_assert(scene->game != NULL);
+    scene_destroy(scene);
+}
+
+Test(scene_game_destroy, null_game)
+{
+    cr_assert(scene_game_destroy(NULL) == NULL);
+}

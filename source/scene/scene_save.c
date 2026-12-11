@@ -4,6 +4,7 @@
 ** File description:
 ** scene_save
 */
+#include "defines.h"
 #include "garbage_collector/garbage_collector.h"
 #include "map/map.h"
 #include "player/player.h"
@@ -13,29 +14,42 @@
 
 #include <stddef.h>
 
-void scene_load_save(scene_t *scene, unsigned int slot)
+static void scene_fix_save_position(scene_game_t *game, save_t *save)
+{
+    if (save->map == MAP_NONE || save->map >= MAP_COUNT)
+        save->map = default_save.map;
+    map_set_current(game->map, save->map);
+    if (map_collides(game->map, &save->player.pos))
+        save->player.pos = default_save.player.pos;
+}
+
+unsigned int scene_load_save(scene_t *scene, unsigned int slot)
 {
     save_t save = {0};
     char *buffer = NULL;
 
     if (!scene || !scene->game || slot >= SAVE_COUNT)
-        return;
+        return ERROR;
     scene->game->save_slot = slot;
     buffer = save_read_file(save_path_tab[slot]);
     save_load(&save, buffer);
-    garbage_collector_free(buffer);
+    if (buffer != NULL)
+        garbage_collector_free(buffer);
+    scene_fix_save_position(scene->game, &save);
     player_load_save(scene->game->player, &save.player);
-    map_set_current(scene->game->map, save.map);
     map_set_center(scene->game->map, &save.player.pos);
+    return OK;
 }
 
-void scene_save(scene_t *scene)
+unsigned int scene_save(scene_t *scene)
 {
     save_t save = {0};
 
-    if (!scene || !scene->game || scene->game->save_slot >= SAVE_COUNT)
-        return;
+    if (!scene || !scene->game)
+        return ERROR;
+    if (scene->game->save_slot >= SAVE_COUNT)
+        return OK;
     player_fill_save(scene->game->player, &save.player);
     save.map = map_get_current(scene->game->map);
-    save_write(scene->game->save_slot, &save);
+    return save_write(scene->game->save_slot, &save);
 }

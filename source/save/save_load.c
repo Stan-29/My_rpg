@@ -44,6 +44,22 @@ static unsigned int get_value_index(const char *line)
     return index + 2;
 }
 
+static unsigned int read_digits(int *number, const char *str)
+{
+    unsigned int index = 0;
+
+    *number = 0;
+    while (str[index] >= '0' && str[index] <= '9') {
+        if (index == SAVE_MAX_DIGITS)
+            return ERROR;
+        *number = *number * 10 + str[index] - '0';
+        index += 1;
+    }
+    if (str[index] != '\n' && str[index] != '\0')
+        return ERROR;
+    return OK;
+}
+
 unsigned int save_read_number(int *number, const char *str)
 {
     unsigned int index = 0;
@@ -55,11 +71,8 @@ unsigned int save_read_number(int *number, const char *str)
     }
     if (str[index] < '0' || str[index] > '9')
         return ERROR;
-    *number = 0;
-    while (str[index] >= '0' && str[index] <= '9') {
-        *number = *number * 10 + str[index] - '0';
-        index += 1;
-    }
+    if (read_digits(number, &str[index]) == ERROR)
+        return ERROR;
     *number *= sign;
     return OK;
 }
@@ -85,5 +98,6 @@ void save_load(save_t *save, const char *buffer)
         return;
     *save = default_save;
     player_stats_set_base(save->player.stats);
-    load_fields(save, buffer);
+    if (buffer != NULL)
+        load_fields(save, buffer);
 }

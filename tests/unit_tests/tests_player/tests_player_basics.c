@@ -41,3 +41,32 @@ Test(player_draw, draw_null_player)
 {
     player_draw(NULL, NULL);
 }
+
+Test(player_create, null_data)
+{
+    cr_assert(player_create(NULL) == NULL);
+}
+
+Test(player_create, skin_without_texture_falls_back_to_boy)
+{
+    player_save_t data = default_save.player;
+    player_t *player = NULL;
+
+    data.skin = SKIN_GIRL;
+    player = player_create(&data);
+    cr_assert(player != NULL);
+    cr_assert_eq(player->skin.current_skin, SKIN_BOY);
+    player_destroy(player);
+}
+
+Test(player_create, skin_out_of_bounds_falls_back_to_boy)
+{
+    player_save_t data = default_save.player;
+    player_t *player = NULL;
+
+    data.skin = (skin_id_t)42;
+    player = player_create(&data);
+    cr_assert(player != NULL);
+    cr_assert_eq(player->skin.current_skin, SKIN_BOY);
+    player_destroy(player);
+}

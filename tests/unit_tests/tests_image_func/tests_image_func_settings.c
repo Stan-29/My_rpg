@@ -148,6 +148,63 @@ Test(image_func_music_volume, change_music_volume_to_0)
     engine_destroy(engine);
 }
 
+Test(image_func_music_volume, change_music_volume_above_max)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = NULL;
+    music_t *music = NULL;
+
+    scene_manager->sub_scene = SCENE_SETTINGS;
+    scene = scene_manager_get_current(scene_manager);
+    add_held_with_id(scene, 5);
+    scene->held->base_pos = (sfVector2f){scene->held->movable_zone.left +
+        scene->held->movable_zone.width + 100, scene->held->base_pos.y};
+    image_func_music_volume(scene_manager, scene, engine);
+    scene_manager->sub_scene = SCENE_NONE;
+    scene = scene_manager_get_current(scene_manager);
+    music = linked_list_get_data(scene->lists->ll_musics);
+    cr_assert_float_eq(sfMusic_getVolume(music->music),
+        music->base_volume, 0.01);
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
+Test(image_func_music_volume, no_held_image)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = scene_manager_get_current(scene_manager);
+    music_t *music = linked_list_get_data(scene->lists->ll_musics);
+    float volume = sfMusic_getVolume(music->music);
+
+    scene_manager->sub_scene = SCENE_SETTINGS;
+    scene = scene_manager_get_current(scene_manager);
+    scene->held = NULL;
+    cr_assert(image_func_music_volume(scene_manager, scene, engine) == OK);
+    cr_assert_float_eq(sfMusic_getVolume(music->music), volume, 0.01);
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
+Test(image_func_music_volume, zero_width_zone)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = scene_manager_get_current(scene_manager);
+    music_t *music = linked_list_get_data(scene->lists->ll_musics);
+    float volume = sfMusic_getVolume(music->music);
+
+    scene_manager->sub_scene = SCENE_SETTINGS;
+    scene = scene_manager_get_current(scene_manager);
+    add_held_with_id(scene, 5);
+    scene->held->movable_zone.width = 0;
+    cr_assert(image_func_music_volume(scene_manager, scene, engine) == OK);
+    cr_assert_float_eq(sfMusic_getVolume(music->music), volume, 0.01);
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
 Test(image_func_music_volume, null_params)
 {
     cr_assert(image_func_music_volume(NULL, NULL, NULL) == ERROR);

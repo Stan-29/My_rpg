@@ -185,3 +185,21 @@ Test(linked_list_delete_id, delete_on_empty_list)
     linked_list_delete_id(&list, 1);
     cr_assert(list == NULL);
 }
+
+Test(linked_list_add_start, null_params)
+{
+    linked_list_t *list = NULL;
+
+    linked_list_add_start(NULL, NULL);
+    linked_list_add_start(&list, NULL);
+    cr_assert(list == NULL);
+}
+
+Test(linked_list_add_end, null_params)
+{
+    linked_list_t *list = NULL;
+
+    linked_list_add_end(NULL, NULL);
+    linked_list_add_end(&list, NULL);
+    cr_assert(list == NULL);
+}

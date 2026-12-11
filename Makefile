@@ -110,6 +110,7 @@ TEST_SRC = tests/unit_tests/tests_engine/*.c \
 	tests/unit_tests/tests_map/*.c \
 	tests/unit_tests/tests_music/*.c \
 	tests/unit_tests/tests_player/*.c	\
+	tests/unit_tests/tests_save/*.c \
 	tests/unit_tests/tests_scene/*.c \
 	tests/unit_tests/tests_scene_manager/*.c \
 	tests/unit_tests/tests_sound/*.c \

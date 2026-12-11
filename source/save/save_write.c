@@ -14,11 +14,13 @@
 
 static unsigned int write_str(int file_descriptor, const char *str)
 {
-    unsigned int len = 0;
+    size_t len = 0;
+    ssize_t ret = 0;
 
     while (str[len] != '\0')
         len += 1;
-    if (write(file_descriptor, str, len) != len)
+    ret = write(file_descriptor, str, len);
+    if (ret < 0 || (size_t)ret != len)
         return ERROR;
     return OK;
 }

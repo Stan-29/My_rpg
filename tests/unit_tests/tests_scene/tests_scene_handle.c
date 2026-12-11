@@ -57,3 +57,13 @@ Test(scene_play_sound, sound_play_no_button)
     cr_assert(scene != NULL);
     scene_destroy(scene);
 }
+
+Test(scene_handle_hover, null_scene)
+{
+    scene_handle_hover(NULL, NULL);
+}
+
+Test(scene_play_sound, null_scene)
+{
+    scene_play_sound(NULL, SOUND_CLICK);
+}

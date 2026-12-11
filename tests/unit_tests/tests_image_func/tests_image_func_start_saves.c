@@ -8,6 +8,7 @@
 
 #include "defines.h"
 #include "scene/scene.h"
+#include "scene/scene_internal.h" // IWYU pragma: keep
 #include "types.h"
 
 #include "scene_manager/scene_manager.h"
@@ -118,6 +119,22 @@ Test(image_func_go_to_save, broken_save_files)
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
     unlink("./saves/save2.data");
     rename("./saves/save2.data.bak", "./saves/save2.data");
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
+Test(image_func_start_save1, load_failure_goes_back_to_saves)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = scene_manager_get_current(scene_manager);
+
+    scene_game_destroy(scene_manager->scene[SCENE_GAME]->game);
+    scene_manager->scene[SCENE_GAME]->game = NULL;
+    scene_manager->sub_scene = SCENE_SAVE;
+    cr_assert(image_func_start_save1(scene_manager, scene, engine) == OK);
+    cr_assert(scene_manager->main_scene == SCENE_MENU);
+    cr_assert(scene_manager->sub_scene == SCENE_SAVE);
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }
