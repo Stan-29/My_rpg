@@ -44,23 +44,34 @@ static void engine_scenes_handler(engine_t *engine,
         engine->window);
 }
 
+static unsigned int engine_run_frame(engine_t *engine,
+    scene_manager_t *scene_manager)
+{
+    sfRenderWindow_clear(engine->window, sfBlack);
+    engine->delta = sfTime_asSeconds(sfClock_restart(engine->clock));
+    if (engine_events_handler(engine, scene_manager) == ERROR)
+        return ERROR;
+    engine_scenes_handler(engine, scene_manager);
+    scene_update(scene_manager_get_current(scene_manager), engine->delta);
+    scene_manager_draw(scene_manager, engine->window);
+    sfRenderWindow_display(engine->window);
+    return OK;
+}
+
 unsigned int engine_run(engine_t *engine)
 {
-    scene_manager_t *scene_manager = scene_manager_create();
+    scene_manager_t *scene_manager = NULL;
 
+    if (!engine)
+        return ERROR;
+    scene_manager = scene_manager_create();
     if (!scene_manager)
         return ERROR;
     while (sfRenderWindow_isOpen(engine->window)) {
-        sfRenderWindow_clear(engine->window, sfBlack);
-        engine->delta = sfTime_asSeconds(sfClock_restart(engine->clock));
-        if (engine_events_handler(engine, scene_manager) == ERROR) {
+        if (engine_run_frame(engine, scene_manager) == ERROR) {
             scene_manager_destroy(scene_manager);
             return ERROR;
         }
-        engine_scenes_handler(engine, scene_manager);
-        scene_update(scene_manager_get_current(scene_manager), engine->delta);
-        scene_manager_draw(scene_manager, engine->window);
-        sfRenderWindow_display(engine->window);
     }
     scene_manager_destroy(scene_manager);
     return OK;

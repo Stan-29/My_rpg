@@ -67,7 +67,7 @@ bool map_teleport(map_t *map, sfVector2f *feet_pos)
     tp_id = map_get_tp_id(map, feet_pos);
     if (tp_id == -1)
         return false;
-    map->current_map = tp_infos[tp_id].new_map;
+    map_set_current(map, tp_infos[tp_id].new_map);
     tile = tp_infos[tp_id].new_pos;
     feet_pos->x = TILE_TO_WORLD_X(tile.x, tile.y);
     feet_pos->y = TILE_TO_WORLD_Y(tile.x, tile.y) + HALF_TILE_H;

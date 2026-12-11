@@ -27,7 +27,7 @@ Test(event_func_run, basic_run)
     scene_manager_set_scene(scene_manager, SCENE_GAME);
     scene = scene_manager_get_current(scene_manager);
     event_func_run(scene_manager, scene, engine);
-    cr_assert(scene->player->state.requested == STATE_RUNNING);
+    cr_assert(scene->game->player->state.requested == STATE_RUNNING);
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }
@@ -37,7 +37,7 @@ Test(scene_set_player_run, set_run_without_player)
     scene_t *scene = scene_create(SCENE_MENU);
 
     scene_set_player_run(scene);
-    cr_assert(scene->player == NULL);
+    cr_assert(scene->game == NULL);
     scene_destroy(scene);
 }
 
@@ -55,7 +55,7 @@ Test(event_func_attack, basic_attack)
     scene_manager_set_scene(scene_manager, SCENE_GAME);
     scene = scene_manager_get_current(scene_manager);
     event_func_attack(scene_manager, scene, engine);
-    cr_assert(scene->player->state.requested == STATE_ATTACKING);
+    cr_assert(scene->game->player->state.requested == STATE_ATTACKING);
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }

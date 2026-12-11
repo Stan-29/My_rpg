@@ -24,7 +24,7 @@ bool text_contains(text_t *text, char *str)
 {
     const char *actual_str = NULL;
 
-    if (!text)
+    if (!text || !str)
         return false;
     actual_str = sfText_getString(text->text);
     for (unsigned int index = 0; actual_str[index] != '\0'; index++) {

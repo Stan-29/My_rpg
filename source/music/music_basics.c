@@ -17,7 +17,7 @@ music_t *music_create(const music_tab_t *music_infos)
 {
     music_t *music = garbage_collector_malloc(sizeof(music_t));
 
-    if (!music || music_infos->filepath == NULL)
+    if (!music || !music_infos || music_infos->filepath == NULL)
         return music_destroy(music);
     music->id = music_infos->id;
     music->music = sfMusic_createFromFile(music_infos->filepath);
@@ -35,7 +35,8 @@ void *music_destroy(void *data)
 
     if (!music)
         return NULL;
-    sfMusic_destroy(music->music);
+    if (music->music)
+        sfMusic_destroy(music->music);
     garbage_collector_free(music);
     return NULL;
 }

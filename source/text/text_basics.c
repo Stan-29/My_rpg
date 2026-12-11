@@ -16,7 +16,8 @@ text_t *text_create(const text_tab_t *text_infos, unsigned int id)
 {
     text_t *text = garbage_collector_malloc(sizeof(text_t));
 
-    if (!text || text_infos == NULL)
+    if (!text || !text_infos || !text_infos->filepath ||
+        !text_infos->str || !text_infos->color)
         return text_destroy(text);
     text->id = id;
     text->font = sfFont_createFromFile(text_infos->filepath);
@@ -49,6 +50,8 @@ void *text_destroy(void *data)
 
 void text_draw(text_t *text, sfRenderWindow *window)
 {
+    if (!text || !window)
+        return;
     sfRenderWindow_drawText(window, text->text, NULL);
 }
 

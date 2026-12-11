@@ -104,6 +104,7 @@ Test(image_func_go_to_save, broken_save_files)
     scene_t *scene = scene_manager_get_current(scene_manager);
     FILE *file = NULL;
 
+    rename("./saves/save2.data", "./saves/save2.data.bak");
     cr_assert(mkdir("./saves/save2.data", 0755) == 0);
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
     rmdir("./saves/save2.data");
@@ -116,6 +117,7 @@ Test(image_func_go_to_save, broken_save_files)
     fclose(file);
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
     unlink("./saves/save2.data");
+    rename("./saves/save2.data.bak", "./saves/save2.data");
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }

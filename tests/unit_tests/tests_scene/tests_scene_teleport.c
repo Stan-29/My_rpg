@@ -26,9 +26,9 @@ static void setup_scene(void)
 
     scene = scene_create(SCENE_GAME);
     cr_assert(scene != NULL);
-    scene->map->current_map = MAP_BEACH;
-    player_update_pos(scene->player, &pos);
-    map_set_center(scene->map, &pos);
+    scene->game->map->current_map = MAP_BEACH;
+    player_update_pos(scene->game->player, &pos);
+    map_set_center(scene->game->map, &pos);
 }
 
 static void destroy_scene(void)
@@ -43,8 +43,8 @@ Test(scene_teleport, player_and_map_change)
     sfVector2f pos = {0};
 
     scene_update(scene, 0);
-    pos = player_get_pos(scene->player);
-    cr_assert_eq(scene->map->current_map, MAP_VILLAGE);
+    pos = player_get_pos(scene->game->player);
+    cr_assert_eq(scene->game->map->current_map, MAP_VILLAGE);
     cr_assert_float_eq(pos.x, TILE_TO_WORLD_X(12, 46), 0.01);
     cr_assert_float_eq(pos.y, TILE_TO_WORLD_Y(12, 46) + HALF_TILE_H, 0.01);
 }
@@ -55,8 +55,8 @@ Test(scene_teleport, camera_follows_the_player)
     sfVector2f center = {0};
 
     scene_update(scene, 0);
-    pos = player_get_pos(scene->player);
-    center = sfView_getCenter(scene->map->camera);
+    pos = player_get_pos(scene->game->player);
+    center = sfView_getCenter(scene->game->map->camera);
     cr_assert_float_eq(center.x, pos.x, 0.01);
     cr_assert_float_eq(center.y, pos.y, 0.01);
 }
@@ -65,5 +65,5 @@ Test(scene_teleport, does_not_teleport_back)
 {
     scene_update(scene, 0);
     scene_update(scene, 0);
-    cr_assert_eq(scene->map->current_map, MAP_VILLAGE);
+    cr_assert_eq(scene->game->map->current_map, MAP_VILLAGE);
 }

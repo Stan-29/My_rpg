@@ -39,8 +39,10 @@ void *sound_destroy(void *data)
 
     if (!sound)
         return NULL;
-    sfSound_destroy(sound->sound);
-    sfSoundBuffer_destroy(sound->sound_buffer);
+    if (sound->sound)
+        sfSound_destroy(sound->sound);
+    if (sound->sound_buffer)
+        sfSoundBuffer_destroy(sound->sound_buffer);
     garbage_collector_free(sound);
     return NULL;
 }

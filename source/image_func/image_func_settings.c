@@ -43,27 +43,30 @@ unsigned int image_func_full_screen(scene_manager_t *scene_manager,
     return OK;
 }
 
-static float get_ratio_slider(scene_t *scene)
+static unsigned int get_ratio_slider(scene_t *scene, float *ratio)
 {
     image_t *held = scene_get_held(scene);
-    float ratio = (image_get_pos(held).x -
-        image_get_movable_zone(held).left) /
-        image_get_movable_zone(held).width;
+    sfFloatRect zone = image_get_movable_zone(held);
 
-    if (ratio < 0)
-        ratio = 0;
-    if (ratio > 1)
-        ratio = 1;
-    return ratio;
+    if (!held || zone.width == 0)
+        return ERROR;
+    *ratio = (image_get_pos(held).x - zone.left) / zone.width;
+    if (*ratio < 0)
+        *ratio = 0;
+    if (*ratio > 1)
+        *ratio = 1;
+    return OK;
 }
 
 unsigned int image_func_music_volume(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {
+    float ratio = 0;
+
     if (!scene_manager || !scene || !engine)
         return ERROR;
-    scene_manager_change_music_volume(scene_manager,
-        get_ratio_slider(scene));
+    if (get_ratio_slider(scene, &ratio) == OK)
+        scene_manager_change_music_volume(scene_manager, ratio);
     scene_play_sound(scene, SOUND_CLICK);
     return OK;
 }
@@ -71,10 +74,12 @@ unsigned int image_func_music_volume(scene_manager_t *scene_manager,
 unsigned int image_func_sound_volume(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {
+    float ratio = 0;
+
     if (!scene_manager || !scene || !engine)
         return ERROR;
-    scene_manager_change_sound_volume(scene_manager,
-        get_ratio_slider(scene));
+    if (get_ratio_slider(scene, &ratio) == OK)
+        scene_manager_change_sound_volume(scene_manager, ratio);
     scene_play_sound(scene, SOUND_CLICK);
     return OK;
 }

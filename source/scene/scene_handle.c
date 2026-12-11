@@ -55,17 +55,26 @@ static void manage_image_state(image_t *data, sfVector2f *pos,
         get_new_pos_and_scale(data, new_scale, new_pos, 2);
 }
 
+static sfVector2f get_mouse_pos(scene_t *scene, sfRenderWindow *window)
+{
+    if (!window)
+        return (sfVector2f){0, 0};
+    return sfRenderWindow_mapPixelToCoords(window,
+        sfMouse_getPositionRenderWindow(window), scene->view);
+}
+
 void scene_handle_hover(scene_t *scene, sfRenderWindow *window)
 {
-    linked_list_t *temp = scene->lists->ll_images;
+    linked_list_t *temp = NULL;
     image_t *data = NULL;
     sfVector2f pos = {0};
     sfVector2f new_scale = {1, 1};
     sfVector2f new_pos = {1, 1};
 
-    if (window != NULL)
-        pos = sfRenderWindow_mapPixelToCoords(window,
-            sfMouse_getPositionRenderWindow(window), scene->view);
+    if (!scene || !scene->lists)
+        return;
+    temp = scene->lists->ll_images;
+    pos = get_mouse_pos(scene, window);
     while (linked_list_get_next(temp) != NULL)
         temp = linked_list_get_next(temp);
     while (temp != NULL) {
@@ -80,9 +89,12 @@ void scene_handle_hover(scene_t *scene, sfRenderWindow *window)
 
 void scene_play_sound(scene_t *scene, unsigned int sound_id)
 {
-    linked_list_t *temp = scene->lists->ll_sounds;
+    linked_list_t *temp = NULL;
     sound_t *data = NULL;
 
+    if (!scene || !scene->lists)
+        return;
+    temp = scene->lists->ll_sounds;
     while (temp != NULL) {
         data = linked_list_get_data(temp);
         if (sound_get_id(data) == sound_id)

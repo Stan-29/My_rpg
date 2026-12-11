@@ -21,7 +21,7 @@ Test(scene_update_player_dir, basic_update_player_dir)
     scene_t *scene = scene_create(SCENE_GAME);
 
     scene_update_player_dir(scene, &(sfVector2f){0, 1});
-    cr_assert_float_eq(scene->player->move.movement.y, 1, 0.01);
+    cr_assert_float_eq(scene->game->player->move.movement.y, 1, 0.01);
     scene_destroy(scene);
 }
 
@@ -30,7 +30,7 @@ Test(scene_update_player_dir, update_player_dir_without_player)
     scene_t *scene = scene_create(SCENE_MENU);
 
     scene_update_player_dir(scene, &(sfVector2f){0, 1});
-    cr_assert(scene->player == NULL);
+    cr_assert(scene->game == NULL);
     scene_destroy(scene);
 }
 
@@ -42,12 +42,12 @@ Test(scene_update_player_dir, update_player_dir_on_null)
 Test(scene_update, player_moves_and_inputs_reset)
 {
     scene_t *scene = scene_create(SCENE_GAME);
-    sfVector2f start = scene->player->move.pos;
+    sfVector2f start = scene->game->player->move.pos;
 
     scene_update_player_dir(scene, &(sfVector2f){0, 1});
     scene_update(scene, 1);
-    cr_assert(scene->player->move.pos.y > start.y);
-    cr_assert_float_eq(scene->player->move.movement.y, 0, 0.01);
+    cr_assert(scene->game->player->move.pos.y > start.y);
+    cr_assert_float_eq(scene->game->player->move.movement.y, 0, 0.01);
     scene_destroy(scene);
 }
 
@@ -56,7 +56,7 @@ Test(scene_update, update_without_map)
     scene_t *scene = scene_create(SCENE_MENU);
 
     scene_update(scene, 1);
-    cr_assert(scene->map == NULL);
+    cr_assert(scene->game == NULL);
     scene_destroy(scene);
 }
 
@@ -66,7 +66,7 @@ Test(scene_update, moving_on_grass_plays_grass_step)
     sound_t *grass_step = linked_list_get_data(
         linked_list_get_next(scene->lists->ll_sounds));
 
-    scene->map->maps[scene->map->current_map].map_floors
+    scene->game->map->maps[scene->game->map->current_map].map_floors
         [PLAYER_SPAWN_ROW][PLAYER_SPAWN_COL] = FLOOR_GRASS;
     scene_update_player_dir(scene, &(sfVector2f){0, 1});
     scene_update(scene, 0.01f);
@@ -81,7 +81,7 @@ Test(scene_update, idle_plays_no_step)
     sound_t *grass_step = linked_list_get_data(
         linked_list_get_next(scene->lists->ll_sounds));
 
-    scene->map->maps[scene->map->current_map].map_floors
+    scene->game->map->maps[scene->game->map->current_map].map_floors
         [PLAYER_SPAWN_ROW][PLAYER_SPAWN_COL] = FLOOR_GRASS;
     scene_update(scene, 0.01f);
     cr_assert(sfSound_getStatus(grass_step->sound) != sfPlaying);

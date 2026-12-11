@@ -110,7 +110,8 @@ Test(player_anim, row_is_state_times_four_plus_dir)
 
 Test(player_anim, run_is_faster_than_walk)
 {
-    cr_assert(state_tab[STATE_RUNNING].speed > state_tab[STATE_WALKING].speed);
+    cr_assert(state_tab[STATE_RUNNING].speed_factor >
+        state_tab[STATE_WALKING].speed_factor);
 }
 
 Test(player_anim, reset_clears_attack)

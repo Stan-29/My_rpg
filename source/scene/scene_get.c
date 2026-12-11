@@ -24,10 +24,13 @@ sfView *scene_get_view(scene_t *scene)
 
 image_t *scene_find_image_by_pos(scene_t *scene, sfVector2f *pos)
 {
-    linked_list_t *temp = scene->lists->ll_images;
+    linked_list_t *temp = NULL;
     image_t *data = NULL;
     sfFloatRect image_bounds = {0};
 
+    if (!scene || !scene->lists || !pos)
+        return NULL;
+    temp = scene->lists->ll_images;
     while (linked_list_get_next(temp) != NULL)
         temp = linked_list_get_next(temp);
     while (temp != NULL) {
@@ -51,7 +54,7 @@ image_t *scene_get_held(scene_t *scene)
 
 linked_list_t *scene_get_texts(scene_t *scene)
 {
-    if (!scene)
+    if (!scene || !scene->lists)
         return NULL;
     return scene->lists->ll_texts;
 }

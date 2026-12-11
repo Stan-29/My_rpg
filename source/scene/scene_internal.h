@@ -57,15 +57,23 @@ typedef struct scene_list_s {
     linked_list_t *ll_musics;
 } scene_list_t;
 
+typedef struct scene_game_s {
+    map_t *map;
+    player_t *player;
+    unsigned int save_slot;
+} scene_game_t;
+
 struct scene_s {
     unsigned int id;
     sfView *view;
     image_t *held;
     sfVector2f offset;
-    map_t *map;
-    player_t *player;
-    unsigned int save_slot;
+    scene_game_t *game;
     scene_list_t *lists;
 };
+
+scene_game_t *scene_game_create(void);
+void scene_game_draw(scene_game_t *game, sfRenderWindow *window);
+void *scene_game_destroy(scene_game_t *game);
 
 #endif

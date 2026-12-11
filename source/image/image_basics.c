@@ -29,7 +29,7 @@ image_t *image_create(const image_tab_t *image_infos, unsigned int id)
 {
     image_t *image = garbage_collector_malloc(sizeof(image_t));
 
-    if (!image || image_infos->filepath == NULL)
+    if (!image || !image_infos || image_infos->filepath == NULL)
         return image_destroy(image);
     image_fill_struct(image, image_infos, id);
     image->texture = sfTexture_createFromFile(image_infos->filepath, NULL);

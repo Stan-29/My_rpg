@@ -21,14 +21,14 @@
 
 void scene_start(scene_t *scene)
 {
-    if (!scene)
+    if (!scene || !scene->lists)
         return;
     music_play(linked_list_get_data(scene->lists->ll_musics));
 }
 
 void scene_stop(scene_t *scene)
 {
-    if (!scene)
+    if (!scene || !scene->lists)
         return;
     music_stop(linked_list_get_data(scene->lists->ll_musics));
     scene_save(scene);
@@ -39,7 +39,7 @@ void scene_change_sound_volume(scene_t *scene, float ratio)
     linked_list_t *temp = NULL;
     sound_t *data = NULL;
 
-    if (!scene)
+    if (!scene || !scene->lists)
         return;
     temp = scene->lists->ll_sounds;
     while (temp != NULL) {
@@ -54,7 +54,7 @@ void scene_change_music_volume(scene_t *scene, float ratio)
     linked_list_t *temp = NULL;
     music_t *data = NULL;
 
-    if (!scene)
+    if (!scene || !scene->lists)
         return;
     temp = scene->lists->ll_musics;
     while (temp != NULL) {

@@ -59,6 +59,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/scene/tabs/text_tab.c                                \
 	source/scene/scene_basics.c                            		\
 	source/scene/scene_drag.c                              		\
+	source/scene/scene_game.c                              		\
 	source/scene/scene_get.c                               		\
 	source/scene/scene_handle.c                            		\
 	source/scene/scene_manage.c                            		\
@@ -141,12 +142,12 @@ re:
 tests_run:
 	rm -f *.gcno
 	rm -f *.gcda
-	$(TEST_CC) -o $(TEST_NAME) --coverage -lcriterion \
-	$(TEST_SRC) $(SRC) $(INCLUDES) $(CSFML_LIB)
+	$(TEST_CC) -o $(TEST_NAME) --coverage \
+	$(TEST_SRC) $(SRC) $(INCLUDES) $(CSFML_LIB) -lcriterion
+	./$(TEST_NAME)
 
 gcovrex:	all
 	$(MAKE) tests_run
-	./$(TEST_NAME)
 	gcovr --gcov-executable "llvm-cov gcov" \
 		--exclude "tests/.*"
 	gcovr --txt-metric branch --gcov-executable "llvm-cov gcov" \

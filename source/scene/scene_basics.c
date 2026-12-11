@@ -9,15 +9,12 @@
 
 #include "garbage_collector/garbage_collector.h"
 #include "image/image.h"
-#include "map/map.h"
 #include "scene/scene.h"
 #include "scene/scene_internal.h" // IWYU pragma: keep
 #include "text/text.h"
 #include "sound/sound.h"
 #include "music/music.h"
-#include "save/save.h"
 #include "linked_list/linked_list.h"
-#include "player/player.h"
 #include "types.h"
 
 #include <SFML/Audio/Music.h>
@@ -133,26 +130,6 @@ static unsigned int scene_init_lists(scene_t *scene, unsigned int id)
     return OK;
 }
 
-static unsigned int handle_game(scene_t *scene, unsigned int id)
-{
-    sfVector2f pos = {0};
-    player_save_t new_save_player = default_save.player;
-
-    if (id == SCENE_GAME) {
-        scene->map = map_create();
-        player_stats_set_base(new_save_player.stats);
-        scene->player = player_create(&new_save_player);
-        if (!scene->map || !scene->player)
-            return ERROR;
-        pos = player_get_pos(scene->player);
-        map_set_center(scene->map, &pos);
-    } else {
-        scene->map = NULL;
-        scene->player = NULL;
-    }
-    return OK;
-}
-
 scene_t *scene_create(unsigned int id)
 {
     sfFloatRect rect = {0, 0, FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT};
@@ -168,30 +145,22 @@ scene_t *scene_create(unsigned int id)
         return scene_destroy(scene);
     if (scene_init_lists(scene, id) == ERROR)
         return scene_destroy(scene);
-    if (handle_game(scene, id) == ERROR)
+    if (id != SCENE_GAME)
+        return scene;
+    scene->game = scene_game_create();
+    if (!scene->game)
         return scene_destroy(scene);
     return scene;
-}
-
-static void draw_game(scene_t *scene, sfRenderWindow *window)
-{
-    sfVector2f pos = player_get_pos(scene->player);
-    float feet_y = pos.y;
-
-    map_draw_floor(scene->map, window);
-    map_draw_objects(scene->map, window, feet_y, false);
-    player_draw(scene->player, window);
-    map_draw_objects(scene->map, window, feet_y, true);
-    map_draw_mini_map(scene->map, window, &pos);
 }
 
 void scene_draw(scene_t *scene, sfRenderWindow *window)
 {
     linked_list_t *temp = NULL;
 
-    if (!scene)
+    if (!scene || !scene->lists)
         return;
-    draw_game(scene, window);
+    if (scene->id == SCENE_GAME)
+        scene_game_draw(scene->game, window);
     sfRenderWindow_setView(window, scene->view);
     temp = scene->lists->ll_images;
     while (temp != NULL) {
@@ -219,8 +188,7 @@ void *scene_destroy(scene_t *scene)
         linked_list_destroy(&scene->lists->ll_texts, &text_destroy);
         garbage_collector_free(scene->lists);
     }
-    map_destroy(scene->map);
-    player_destroy(scene->player);
+    scene_game_destroy(scene->game);
     garbage_collector_free(scene);
     return NULL;
 }
