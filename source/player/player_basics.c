@@ -46,19 +46,28 @@ static unsigned int player_fill_anim(player_anim_t *anim, sfTexture *texture,
     return OK;
 }
 
+static unsigned int player_select_skin(player_skin_t *skin,
+    skin_id_t wanted)
+{
+    skin->current_skin = wanted;
+    if ((unsigned int)wanted >= SKIN_COUNT || skin->textures[wanted] == NULL)
+        skin->current_skin = SKIN_BOY;
+    if (skin->textures[skin->current_skin] == NULL)
+        return ERROR;
+    return OK;
+}
+
 player_t *player_create(const player_save_t *data)
 {
-    player_t *player = garbage_collector_malloc(sizeof(player_t));
+    player_t *player = NULL;
 
-    if (!player || !data)
+    if (!data)
         return NULL;
-    if (player_fill_skin(&player->skin) == ERROR)
-        return player_destroy(player);
-    player->skin.current_skin = data->skin;
-    if ((unsigned int)data->skin >= SKIN_COUNT ||
-        player->skin.textures[data->skin] == NULL)
-        player->skin.current_skin = SKIN_BOY;
-    if (player->skin.textures[player->skin.current_skin] == NULL)
+    player = garbage_collector_malloc(sizeof(player_t));
+    if (!player)
+        return NULL;
+    if (player_fill_skin(&player->skin) == ERROR ||
+        player_select_skin(&player->skin, data->skin) == ERROR)
         return player_destroy(player);
     if (player_fill_anim(&player->anim,
             player->skin.textures[player->skin.current_skin],

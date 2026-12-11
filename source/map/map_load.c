@@ -9,6 +9,7 @@
 #include "garbage_collector/garbage_collector.h"
 #include "map/map_internal.h" // IWYU pragma: keep
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -25,6 +26,15 @@ static unsigned int check_map(single_map_t *map)
             return ERROR;
     }
     return OK;
+}
+
+static bool is_line_end(const char *str)
+{
+    unsigned int index = 0;
+
+    while (str[index] == ' ' || str[index] == '\t')
+        index += 1;
+    return str[index] == '\n' || str[index] == '\0';
 }
 
 static unsigned int fill_row(int **map,
@@ -44,7 +54,7 @@ static unsigned int fill_row(int **map,
         col += 1;
         nb = strtol(ptr, &end, 10);
     }
-    if (col != map_tab[map_id].nb_col)
+    if (col != map_tab[map_id].nb_col || !is_line_end(ptr))
         return ERROR;
     return OK;
 }

@@ -24,9 +24,10 @@ engine_t *engine_create(void)
 
     if (!engine)
         return NULL;
-    engine->window = sfRenderWindow_create(mode, "My RPG", sfClose, NULL);
-    engine->clock = sfClock_create();
     engine->is_full_screen = false;
+    engine->window = sfRenderWindow_create(mode, "My RPG", sfClose, NULL);
+    if (engine->window)
+        engine->clock = sfClock_create();
     if (!engine->window || !engine->clock) {
         engine_destroy(engine);
         return NULL;

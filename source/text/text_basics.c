@@ -62,9 +62,9 @@ unsigned int text_get_id(text_t *text)
     return text->id;
 }
 
-void text_change_str(text_t *text, char *new_str)
+void text_change_str(text_t *text, const char *new_str)
 {
-    if (!text)
+    if (!text || !new_str)
         return;
     sfText_setString(text->text, new_str);
 }

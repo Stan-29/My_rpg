@@ -56,7 +56,10 @@ static void set_new_str(linked_list_t *temp, char *buffer)
     for (unsigned int index = 0; index < MAX_SAVE_INFOS; index++) {
         new_str = get_preview_str(buffer, save_preview_keys[index]);
         data = linked_list_get_data(temp);
-        text_change_str(data, new_str);
+        if (new_str != NULL)
+            text_change_str(data, new_str);
+        else
+            text_change_str(data, save_preview_keys[index]);
         garbage_collector_free(new_str);
         temp = linked_list_get_next(temp);
     }
@@ -87,10 +90,9 @@ static void manage_save_infos(scene_t *scene, const char *save_path,
 {
     char *buffer = save_read_file(save_path);
 
-    if (buffer == NULL)
-        return;
     update_save_infos(scene, buffer, index_save);
-    garbage_collector_free(buffer);
+    if (buffer != NULL)
+        garbage_collector_free(buffer);
 }
 
 static unsigned int start_save(scene_manager_t *scene_manager,

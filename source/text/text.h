@@ -29,6 +29,6 @@ void *text_destroy(void *data);
 void text_draw(text_t *text, sfRenderWindow *window);
 unsigned int text_get_id(text_t *text);
 bool text_contains(text_t *text, char *str);
-void text_change_str(text_t *text, char *new_str);
+void text_change_str(text_t *text, const char *new_str);
 
 #endif
