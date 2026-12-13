@@ -46,17 +46,6 @@ static unsigned int player_fill_anim(player_anim_t *anim, sfTexture *texture,
     return OK;
 }
 
-static unsigned int player_select_skin(player_skin_t *skin,
-    skin_id_t wanted)
-{
-    skin->current_skin = wanted;
-    if ((unsigned int)wanted >= SKIN_COUNT || skin->textures[wanted] == NULL)
-        skin->current_skin = SKIN_BOY;
-    if (skin->textures[skin->current_skin] == NULL)
-        return ERROR;
-    return OK;
-}
-
 player_t *player_create(const player_save_t *data)
 {
     player_t *player = NULL;

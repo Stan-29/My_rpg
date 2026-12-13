@@ -45,3 +45,7 @@ const sound_tab_t sound_pause_tab[] = {
     {SOUND_CLICK, "ressource/sounds/click.wav", 50, true},
     {SOUND_NONE, NULL, 0, false}
 };
+
+const sound_tab_t sound_inventory_tab[] = {
+    {SOUND_NONE, NULL, 0, false}
+};

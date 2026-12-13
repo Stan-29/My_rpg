@@ -78,6 +78,18 @@ Test(linked_list_get_prev, basic_get_prev)
     linked_list_destroy(&list, NULL);
 }
 
+Test(linked_list_get_prev, get_prev_of_head)
+{
+    linked_list_t *new_node1 = linked_list_create_node(NULL, 1);
+    linked_list_t *new_node2 = linked_list_create_node(NULL, 2);
+    linked_list_t *list = NULL;
+
+    linked_list_add_end(&list, new_node1);
+    linked_list_add_end(&list, new_node2);
+    cr_assert(linked_list_get_prev(list) == NULL);
+    linked_list_destroy(&list, NULL);
+}
+
 Test(linked_list_get_prev, get_prev_on_null)
 {
     linked_list_t *list = NULL;

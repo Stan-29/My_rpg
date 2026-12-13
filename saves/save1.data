@@ -1,7 +1,11 @@
 Map : 2
-Pos x : 139
-Pos y : 1736
-Facing : 2
+Chapter : 1
+Time : 10
+Pos x : 731
+Pos y : 1472
+Facing : 0
+Skin : 1
+Coins : 0
 Hp : 100
 Hp max : 100
 Xp : 0

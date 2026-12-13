@@ -94,12 +94,19 @@ typedef struct player_stats_s {
     int values[STAT_COUNT];
 } player_stats_t;
 
+typedef struct player_inventory_s {
+    unsigned int coins;
+} player_inventory_t;
+
 struct player_s {
     player_skin_t skin;
     player_anim_t anim;
     player_move_t move;
     player_state_t state;
     player_stats_t stats;
+    player_inventory_t inventory;
 };
+
+unsigned int player_select_skin(player_skin_t *skin, skin_id_t wanted);
 
 #endif

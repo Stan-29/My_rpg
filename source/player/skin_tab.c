@@ -11,5 +11,5 @@
 
 const skin_tab_t skin_tab[] = {
     [SKIN_BOY] = {"./ressource/images/player_sheet.png"},
-    [SKIN_GIRL] = {NULL},
+    [SKIN_GIRL] = {"./ressource/images/player_sheet.png"},
 };

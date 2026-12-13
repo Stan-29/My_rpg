@@ -18,9 +18,16 @@
 
     #define PLAYER_SPAWN_COL 12
     #define PLAYER_SPAWN_ROW 12
+    #define STARTING_CHAPTER 1
+
+typedef struct progress_save_s {
+    unsigned int chapter;
+    unsigned int play_time;
+} progress_save_t;
 
 typedef struct save_s {
     player_save_t player;
+    progress_save_t progress;
     unsigned int map;
 } save_t;
 

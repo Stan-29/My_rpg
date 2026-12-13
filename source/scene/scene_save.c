@@ -31,12 +31,14 @@ unsigned int scene_load_save(scene_t *scene, unsigned int slot)
     if (!scene || !scene->game || slot >= SAVE_COUNT)
         return ERROR;
     scene->game->save_slot = slot;
+    scene->game->play_timer = 0;
     buffer = save_read_file(save_path_tab[slot]);
     save_load(&save, buffer);
     if (buffer != NULL)
         garbage_collector_free(buffer);
     scene_fix_save_position(scene->game, &save);
     player_load_save(scene->game->player, &save.player);
+    scene->game->progress = save.progress;
     map_set_center(scene->game->map, &save.player.pos);
     return OK;
 }
@@ -51,5 +53,6 @@ unsigned int scene_save(scene_t *scene)
         return OK;
     player_fill_save(scene->game->player, &save.player);
     save.map = map_get_current(scene->game->map);
+    save.progress = scene->game->progress;
     return save_write(scene->game->save_slot, &save);
 }

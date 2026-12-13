@@ -21,5 +21,6 @@ const scene_tab_t scene_tab[SCENE_COUNT] = {
         music_game_tab, sound_game_tab},
     [SCENE_PAUSE] = {SCENE_PAUSE, false, image_pause_tab, text_pause_tab,
         music_pause_tab, sound_pause_tab},
-    [SCENE_INVENTORY] = {SCENE_INVENTORY, false, NULL, NULL, NULL, NULL},
+    [SCENE_INVENTORY] = {SCENE_INVENTORY, false, image_inventory_tab,
+        text_inventory_tab, music_inventory_tab, sound_inventory_tab},
 };

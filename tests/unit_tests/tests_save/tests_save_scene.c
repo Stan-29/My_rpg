@@ -11,6 +11,7 @@
 
 #include "map/map.h"
 #include "player/player.h"
+#include "player/player_internal.h" // IWYU pragma: keep
 #include "save/save.h"
 #include "scene/scene.h"
 #include "scene/scene_internal.h" // IWYU pragma: keep
@@ -90,6 +91,30 @@ Test(scene_load_save, basic_load)
     cr_assert_eq(player_get_stat(scene->game->player, STAT_HP), 42);
     cr_assert_eq(player_get_stat(scene->game->player, STAT_ATTACK), 20);
     scene_destroy(scene);
+}
+
+Test(scene_load_save, progress_skin_and_coins_round_trip)
+{
+    scene_t *saved = scene_create(SCENE_GAME);
+    scene_t *loaded = scene_create(SCENE_GAME);
+
+    save_path_tab[2] = "./saves/tests_round_trip.data";
+    saved->game->save_slot = 2;
+    saved->game->progress.chapter = 4;
+    saved->game->progress.play_time = 125;
+    saved->game->player->inventory.coins = 77;
+    player_set_skin(saved->game->player, SKIN_GIRL);
+    cr_assert(scene_save(saved) == OK);
+    loaded->game->play_timer = 0.5f;
+    cr_assert(scene_load_save(loaded, 2) == OK);
+    unlink(save_path_tab[2]);
+    cr_assert_eq(loaded->game->progress.chapter, 4);
+    cr_assert_eq(loaded->game->progress.play_time, 125);
+    cr_assert_float_eq(loaded->game->play_timer, 0, 0.001);
+    cr_assert_eq(loaded->game->player->inventory.coins, 77);
+    cr_assert_eq(loaded->game->player->skin.current_skin, SKIN_GIRL);
+    scene_destroy(saved);
+    scene_destroy(loaded);
 }
 
 Test(scene_save, save_on_invalid_params)

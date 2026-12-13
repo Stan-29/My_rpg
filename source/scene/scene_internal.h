@@ -15,6 +15,7 @@
     #include "map/map.h"
     #include "music/music.h"
     #include "player/player.h"
+    #include "save/save.h"
     #include "sound/sound.h"
     #include "text/text.h"
 
@@ -31,24 +32,28 @@ extern const image_tab_t image_save_tab[];
 extern const image_tab_t image_settings_tab[];
 extern const image_tab_t image_game_tab[];
 extern const image_tab_t image_pause_tab[];
+extern const image_tab_t image_inventory_tab[];
 
 extern const text_tab_t text_menu_tab[];
 extern const text_tab_t text_save_tab[];
 extern const text_tab_t text_settings_tab[];
 extern const text_tab_t text_game_tab[];
 extern const text_tab_t text_pause_tab[];
+extern const text_tab_t text_inventory_tab[];
 
 extern const music_tab_t music_menu_tab[];
 extern const music_tab_t music_save_tab[];
 extern const music_tab_t music_settings_tab[];
 extern const music_tab_t music_game_tab[];
 extern const music_tab_t music_pause_tab[];
+extern const music_tab_t music_inventory_tab[];
 
 extern const sound_tab_t sound_menu_tab[];
 extern const sound_tab_t sound_save_tab[];
 extern const sound_tab_t sound_settings_tab[];
 extern const sound_tab_t sound_game_tab[];
 extern const sound_tab_t sound_pause_tab[];
+extern const sound_tab_t sound_inventory_tab[];
 
 typedef struct scene_list_s {
     linked_list_t *ll_images;
@@ -61,6 +66,8 @@ typedef struct scene_game_s {
     map_t *map;
     player_t *player;
     unsigned int save_slot;
+    progress_save_t progress;
+    float play_timer;
 } scene_game_t;
 
 struct scene_s {
@@ -75,5 +82,6 @@ struct scene_s {
 scene_game_t *scene_game_create(void);
 void scene_game_draw(scene_game_t *game, sfRenderWindow *window);
 void *scene_game_destroy(scene_game_t *game);
+void scene_game_update_time(scene_game_t *game, float dt);
 
 #endif

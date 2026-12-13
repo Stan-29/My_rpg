@@ -1,0 +1,150 @@
+/*
+** EPITECH PROJECT, 2026
+** My RPG
+** File description:
+** tests_map_load
+*/
+#include <criterion/criterion.h>
+
+#include "defines.h"
+
+#include "map/map.h"
+#include "map/map_internal.h" // IWYU pragma: keep
+
+#include <stdio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+Test(map_load, basic_load)
+{
+    single_map_t map = {0};
+
+    cr_assert(map_load(&map, MAP_BEACH) == OK);
+    cr_assert_eq(map.nb_row, map_tab[MAP_BEACH].nb_row);
+    cr_assert_eq(map.nb_col, map_tab[MAP_BEACH].nb_col);
+    cr_assert(map.map_floors[0][0] < FLOOR_COUNT);
+    cr_assert(map.map_objects[0][0] < OBJECT_COUNT);
+}
+
+Test(map_load, missing_file)
+{
+    single_map_t map = {0};
+
+    chdir("./saves");
+    cr_assert(map_load(&map, MAP_BEACH) == ERROR);
+}
+
+Test(map_load, line_too_short)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_short", 0755);
+    chdir("./saves/tests_map_short");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "0 0 0\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_short");
+    cr_assert(result == ERROR);
+}
+
+Test(map_load, line_too_long)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_long", 0755);
+    chdir("./saves/tests_map_long");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ");
+    fprintf(file, "0\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_long");
+    cr_assert(result == ERROR);
+}
+
+Test(map_load, invalid_char_after_numbers)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_char", 0755);
+    chdir("./saves/tests_map_char");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ");
+    fprintf(file, "x\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_char");
+    cr_assert(result == ERROR);
+}
+
+Test(map_load, wrong_row_count)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_rows", 0755);
+    chdir("./saves/tests_map_rows");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ");
+    fprintf(file, "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_rows");
+    cr_assert(result == ERROR);
+}
+
+Test(map_load, negative_value)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_negative", 0755);
+    chdir("./saves/tests_map_negative");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "-1 0 0\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_negative");
+    cr_assert(result == ERROR);
+}

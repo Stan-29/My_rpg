@@ -22,6 +22,7 @@ scene_game_t *scene_game_create(void)
     if (!game)
         return NULL;
     game->save_slot = SAVE_COUNT;
+    game->progress = default_save.progress;
     game->map = map_create();
     player_stats_set_base(new_save_player.stats);
     game->player = player_create(&new_save_player);
@@ -54,4 +55,15 @@ void *scene_game_destroy(scene_game_t *game)
     player_destroy(game->player);
     garbage_collector_free(game);
     return NULL;
+}
+
+void scene_game_update_time(scene_game_t *game, float dt)
+{
+    if (!game || dt <= 0)
+        return;
+    game->play_timer += dt;
+    while (game->play_timer >= 1.0f) {
+        game->progress.play_time += 1;
+        game->play_timer -= 1.0f;
+    }
 }

@@ -70,8 +70,14 @@ const text_tab_t text_pause_tab[] = {
     {"ressource/fonts/vel/vel.ttf",
         "Pause Menu", 80, &sfBlack, {780, 220}},
     {"ressource/fonts/vel/vel.ttf",
-        "Exit", 50, &sfBlack, {700, 400}},
+        "Menu", 50, &sfBlack, {700, 400}},
     {"ressource/fonts/vel/vel.ttf",
         "Settings", 50, &sfBlack, {1140, 400}},
+    {NULL, NULL, 0, NULL, {0, 0}}
+};
+
+const text_tab_t text_inventory_tab[] = {
+    {"ressource/fonts/vel/vel.ttf",
+        "Inventory", 80, &sfBlack, {800, 220}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };

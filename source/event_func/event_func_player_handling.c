@@ -28,3 +28,12 @@ unsigned int event_func_attack(scene_manager_t *scene_manager,
     scene_set_player_attack(scene);
     return OK;
 }
+
+unsigned int event_func_switch_skin(scene_manager_t *scene_manager,
+    scene_t *scene, engine_t *engine)
+{
+    if (!scene_manager || !scene || !engine)
+        return ERROR;
+    scene_set_player_next_skin(scene);
+    return OK;
+}

@@ -18,6 +18,7 @@
 #include "garbage_collector/garbage_collector.h"
 
 #include "image_func/image_func.h"
+#include "save/save.h"
 
 #include <stdio.h>
 #include <sys/stat.h>
@@ -47,11 +48,13 @@ Test(image_func_start_save1, basic_change_in_scene)
     scene_manager_t *scene_manager = scene_manager_create();
     scene_t *scene = scene_manager_get_current(scene_manager);
 
+    save_path_tab[0] = "./saves/tests_start_save1.data";
     scene_manager->sub_scene = SCENE_SAVE;
     image_func_start_save1(scene_manager, scene, engine);
     cr_assert(scene_manager->sub_scene == SCENE_NONE);
     cr_assert(scene_manager->main_scene == SCENE_GAME);
     scene_manager_destroy(scene_manager);
+    unlink(save_path_tab[0]);
     engine_destroy(engine);
 }
 
@@ -66,11 +69,13 @@ Test(image_func_start_save2, basic_change_in_scene)
     scene_manager_t *scene_manager = scene_manager_create();
     scene_t *scene = scene_manager_get_current(scene_manager);
 
+    save_path_tab[1] = "./saves/tests_start_save2.data";
     scene_manager->sub_scene = SCENE_SAVE;
     image_func_start_save2(scene_manager, scene, engine);
     cr_assert(scene_manager->sub_scene == SCENE_NONE);
     cr_assert(scene_manager->main_scene == SCENE_GAME);
     scene_manager_destroy(scene_manager);
+    unlink(save_path_tab[1]);
     engine_destroy(engine);
 }
 
@@ -85,11 +90,13 @@ Test(image_func_start_save3, basic_change_in_scene)
     scene_manager_t *scene_manager = scene_manager_create();
     scene_t *scene = scene_manager_get_current(scene_manager);
 
+    save_path_tab[2] = "./saves/tests_start_save3.data";
     scene_manager->sub_scene = SCENE_SAVE;
     image_func_start_save3(scene_manager, scene, engine);
     cr_assert(scene_manager->sub_scene == SCENE_NONE);
     cr_assert(scene_manager->main_scene == SCENE_GAME);
     scene_manager_destroy(scene_manager);
+    unlink(save_path_tab[2]);
     engine_destroy(engine);
 }
 

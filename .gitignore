@@ -7,3 +7,4 @@ valgrind-out.txt
 .DS_Store
 .claude
 .deps
+saves/*

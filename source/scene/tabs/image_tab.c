@@ -82,3 +82,11 @@ const image_tab_t image_pause_tab[] = {
         {820, 850}, {0.6, 0.6}, {0, 0, 0, 0}, &image_func_exit_sub_scene},
     {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
 };
+
+const image_tab_t image_inventory_tab[] = {
+    {"./ressource/images/filter.png", {0, 0, 0, 0},
+        {0, 0}, {1920, 1080}, {0, 0, 0, 0}, NULL},
+    {"./ressource/images/wood_panel.png", {0, 0, 0, 0},
+        {100, -200}, {0.75, 0.75}, {0, 0, 0, 0}, NULL},
+    {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
+};

@@ -29,3 +29,7 @@ const music_tab_t music_game_tab[] = {
 const music_tab_t music_pause_tab[] = {
     {0, NULL, 0}
 };
+
+const music_tab_t music_inventory_tab[] = {
+    {0, NULL, 0}
+};

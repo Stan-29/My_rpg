@@ -23,6 +23,44 @@ Test(player_fill_save, basic_fill)
     player_destroy(player);
 }
 
+Test(player_fill_save, fill_skin_and_coins)
+{
+    player_t *player = player_create(&default_save.player);
+    player_save_t data = {0};
+
+    player_set_skin(player, SKIN_GIRL);
+    player->inventory.coins = 123;
+    player_fill_save(player, &data);
+    cr_assert_eq(data.skin, SKIN_GIRL);
+    cr_assert_eq(data.coins, 123);
+    player_destroy(player);
+}
+
+Test(player_load_save, load_skin_and_coins)
+{
+    player_t *player = player_create(&default_save.player);
+    player_save_t data = default_save.player;
+
+    data.skin = SKIN_GIRL;
+    data.coins = 42;
+    player_load_save(player, &data);
+    cr_assert_eq(player->skin.current_skin, SKIN_GIRL);
+    cr_assert_eq(player->inventory.coins, 42);
+    player_destroy(player);
+}
+
+Test(player_load_save, invalid_skin_falls_back_to_boy)
+{
+    player_t *player = player_create(&default_save.player);
+    player_save_t data = default_save.player;
+
+    player_set_skin(player, SKIN_GIRL);
+    data.skin = SKIN_COUNT;
+    player_load_save(player, &data);
+    cr_assert_eq(player->skin.current_skin, SKIN_BOY);
+    player_destroy(player);
+}
+
 Test(player_fill_save, fill_on_null)
 {
     player_t *player = player_create(&default_save.player);

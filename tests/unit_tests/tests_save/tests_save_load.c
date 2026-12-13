@@ -69,6 +69,28 @@ Test(save_load, valid_buffer)
     cr_assert_eq(save.player.stats[STAT_ATTACK], 10);
 }
 
+Test(save_load, progress_skin_and_coins)
+{
+    save_t save = {0};
+
+    save_load(&save, "Chapter : 3\nTime : 3600\nSkin : 1\nCoins : 250\n");
+    cr_assert_eq(save.progress.chapter, 3);
+    cr_assert_eq(save.progress.play_time, 3600);
+    cr_assert_eq(save.player.skin, SKIN_GIRL);
+    cr_assert_eq(save.player.coins, 250);
+}
+
+Test(save_load, default_progress)
+{
+    save_t save = {0};
+
+    save_load(&save, NULL);
+    cr_assert_eq(default_save.progress.chapter, STARTING_CHAPTER);
+    cr_assert_eq(save.progress.chapter, 1);
+    cr_assert_eq(save.progress.play_time, 0);
+    cr_assert_eq(save.player.coins, 0);
+}
+
 Test(save_load, invalid_values_keep_defaults)
 {
     save_t save = {0};

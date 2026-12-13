@@ -24,5 +24,9 @@ unsigned int event_func_attack(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine);
 unsigned int event_func_exit(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine);
+unsigned int event_func_switch_skin(scene_manager_t *scene_manager,
+    scene_t *scene, engine_t *engine);
+unsigned int event_func_inventory(scene_manager_t *scene_manager,
+    scene_t *scene, engine_t *engine);
 
 #endif

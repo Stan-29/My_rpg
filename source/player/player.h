@@ -44,6 +44,7 @@ typedef struct player_save_s {
     sfVector2f pos;
     unsigned int facing;
     skin_id_t skin;
+    unsigned int coins;
     int stats[STAT_COUNT];
 } player_save_t;
 
@@ -57,6 +58,9 @@ void player_fill_save(player_t *player, player_save_t *data);
 void player_load_save(player_t *player, const player_save_t *data);
 
 void player_stats_set_base(int player_stats[]);
+
+void player_set_skin(player_t *player, skin_id_t skin);
+void player_set_next_skin(player_t *player);
 
 void player_update(player_t *player, map_t *map, float dt);
 void player_update_pos(player_t *player, sfVector2f *new_pos);

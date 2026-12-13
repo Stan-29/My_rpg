@@ -30,14 +30,19 @@ const save_t default_save = {
         + TILE_H / 2.0f,
     .player.facing = DIR_DOWN,
     .player.skin = SKIN_BOY,
+    .progress.chapter = STARTING_CHAPTER,
     .map = STARTING_MAP
 };
 
 const save_field_t save_field_tab[] = {
     {"Map", offsetof(save_t, map), SAVE_TYPE_UINT},
+    {"Chapter", offsetof(save_t, progress.chapter), SAVE_TYPE_UINT},
+    {"Time", offsetof(save_t, progress.play_time), SAVE_TYPE_UINT},
     {"Pos x", offsetof(save_t, player.pos.x), SAVE_TYPE_FLOAT},
     {"Pos y", offsetof(save_t, player.pos.y), SAVE_TYPE_FLOAT},
     {"Facing", offsetof(save_t, player.facing), SAVE_TYPE_UINT},
+    {"Skin", offsetof(save_t, player.skin), SAVE_TYPE_UINT},
+    {"Coins", offsetof(save_t, player.coins), SAVE_TYPE_UINT},
     {"Hp", offsetof(save_t, player.stats[STAT_HP]), SAVE_TYPE_INT},
     {"Hp max", offsetof(save_t, player.stats[STAT_HP_MAX]), SAVE_TYPE_INT},
     {"Xp", offsetof(save_t, player.stats[STAT_XP]), SAVE_TYPE_INT},
