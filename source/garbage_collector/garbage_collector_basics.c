@@ -76,5 +76,4 @@ void garbage_collector_clean(void)
         free(garbage_collector);
         garbage_collector = temp;
     }
-    return;
 }

@@ -17,22 +17,36 @@
 #include <SFML/System/Clock.h>
 #include <SFML/Window/VideoMode.h>
 
+static sfRenderWindow *engine_open_window(bool is_full_screen)
+{
+    sfVideoMode windowed = {WINDOWED_WIDTH, WINDOWED_HEIGHT, WINDOW_BPP};
+    sfRenderWindow *window = NULL;
+
+    if (is_full_screen)
+        window = sfRenderWindow_create(sfVideoMode_getDesktopMode(),
+            WINDOW_TITLE, sfFullscreen, NULL);
+    else
+        window = sfRenderWindow_create(windowed, WINDOW_TITLE,
+            sfClose, NULL);
+    if (window)
+        sfRenderWindow_setFramerateLimit(window, FPS);
+    return window;
+}
+
 engine_t *engine_create(void)
 {
-    sfVideoMode mode = {WINDOWED_WIDTH, WINDOWED_HEIGHT, 32};
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
 
     if (!engine)
         return NULL;
     engine->is_full_screen = false;
-    engine->window = sfRenderWindow_create(mode, "My RPG", sfClose, NULL);
+    engine->window = engine_open_window(false);
     if (engine->window)
         engine->clock = sfClock_create();
     if (!engine->window || !engine->clock) {
         engine_destroy(engine);
         return NULL;
     }
-    sfRenderWindow_setFramerateLimit(engine->window, FPS);
     return engine;
 }
 
@@ -93,21 +107,14 @@ void engine_destroy(engine_t *engine)
 
 void engine_resize_window(engine_t *engine, bool is_full_screen)
 {
-    sfVideoMode windowed = {WINDOWED_WIDTH, WINDOWED_HEIGHT, 32};
     sfRenderWindow *new_window = NULL;
 
     if (!engine || engine->is_full_screen == is_full_screen)
         return;
-    if (is_full_screen)
-        new_window = sfRenderWindow_create(sfVideoMode_getDesktopMode(),
-            "My RPG", sfFullscreen, NULL);
-    else
-        new_window = sfRenderWindow_create(windowed, "My RPG",
-            sfClose, NULL);
+    new_window = engine_open_window(is_full_screen);
     if (!new_window)
         return;
     sfRenderWindow_destroy(engine->window);
     engine->window = new_window;
     engine->is_full_screen = is_full_screen;
-    sfRenderWindow_setFramerateLimit(engine->window, FPS);
 }

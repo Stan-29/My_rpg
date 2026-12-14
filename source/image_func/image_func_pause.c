@@ -12,8 +12,6 @@
 #include "scene/scene.h"
 #include "sound/sound.h"
 
-#include <SFML/Graphics/RenderWindow.h>
-
 unsigned int image_func_go_to_pause(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
 {

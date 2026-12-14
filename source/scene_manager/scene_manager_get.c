@@ -6,10 +6,10 @@
 */
 #include "scene/scene.h"
 #include "types.h"
-#include "garbage_collector/garbage_collector.h"
 #include "scene_manager/scene_manager.h"
 #include "scene_manager/scene_manager_internal.h" // IWYU pragma: keep
 
+#include <stddef.h>
 
 scene_t *scene_manager_get_current(scene_manager_t *scene_manager)
 {

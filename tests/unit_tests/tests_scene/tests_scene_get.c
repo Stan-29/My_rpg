@@ -98,6 +98,16 @@ Test(scene_get_texts, get_texts_on_null)
     cr_assert(list == NULL);
 }
 
+Test(scene_get_mouse_pos, null_window)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+    sfVector2f pos = scene_get_mouse_pos(scene, NULL);
+
+    cr_assert_float_eq(pos.x, 0, 0.001);
+    cr_assert_float_eq(pos.y, 0, 0.001);
+    scene_destroy(scene);
+}
+
 Test(scene_find_image_by_pos, null_params)
 {
     scene_t *scene = scene_create(SCENE_MENU);

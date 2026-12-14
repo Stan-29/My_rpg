@@ -4,9 +4,10 @@
 ** File description:
 ** linked_list_get
 */
-#include "garbage_collector/garbage_collector.h"
 #include "linked_list/linked_list.h"
 #include "linked_list/linked_list_internal.h" // IWYU pragma: keep
+
+#include <stddef.h>
 
 unsigned int linked_list_get_id(linked_list_t *node)
 {
@@ -34,4 +35,13 @@ linked_list_t *linked_list_get_prev(linked_list_t *node)
     if (node == NULL)
         return NULL;
     return node->prev;
+}
+
+linked_list_t *linked_list_get_last(linked_list_t *node)
+{
+    if (node == NULL)
+        return NULL;
+    while (node->next != NULL)
+        node = node->next;
+    return node;
 }

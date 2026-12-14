@@ -20,11 +20,13 @@ scene_manager_t *scene_manager_create(void)
         return NULL;
     scene_manager->main_scene = SCENE_MENU;
     scene_manager->sub_scene = SCENE_NONE;
-    for (unsigned int scene_id = SCENE_MENU; scene_id < SCENE_COUNT;
+    for (unsigned int scene_id = SCENE_NONE + 1; scene_id < SCENE_COUNT;
         scene_id++) {
         scene_manager->scene[scene_id] = scene_create(scene_id);
-        if (!scene_manager->scene[scene_id])
-            return scene_manager_destroy(scene_manager);
+        if (!scene_manager->scene[scene_id]) {
+            scene_manager_destroy(scene_manager);
+            return NULL;
+        }
     }
     scene_start(scene_manager->scene[SCENE_MENU]);
     return scene_manager;

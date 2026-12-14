@@ -7,11 +7,11 @@
 #include "defines.h"
 
 #include "garbage_collector/garbage_collector.h"
-#include "player/player.h"
 #include "save/save.h"
 #include "save/save_internal.h" // IWYU pragma: keep
 
 #include <stddef.h>
+#include <string.h>
 #include <unistd.h>
 #include <fcntl.h>
 
@@ -39,9 +39,12 @@ static unsigned int get_value_index(const char *line)
 {
     unsigned int index = 0;
 
-    while (line[index] != ':')
+    while (line[index] != '\0') {
+        if (strncmp(&line[index], SAVE_SEPARATOR, SAVE_SEPARATOR_LEN) == 0)
+            return index + SAVE_SEPARATOR_LEN;
         index += 1;
-    return index + 2;
+    }
+    return index;
 }
 
 static unsigned int read_digits(int *number, const char *str)

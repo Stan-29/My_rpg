@@ -10,8 +10,6 @@
 
     #include "linked_list/linked_list.h"
 
-    #include <stdlib.h>
-
 struct linked_list_s {
     unsigned int id;
     void *data;

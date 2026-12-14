@@ -10,14 +10,13 @@
 
 #include "scene_manager/scene_manager.h"
 #include "image_func/image_func.h"
+#include "image_func/image_func_internal.h"
 #include "linked_list/linked_list.h"
 #include "engine/engine.h"
 #include "text/text.h"
 #include "scene/scene.h"
 #include "save/save.h"
 #include "sound/sound.h"
-
-#include <stdlib.h>
 
 static unsigned int append_str(char *new_str, unsigned int new_ind,
     const char *src)

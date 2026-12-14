@@ -60,7 +60,7 @@ static unsigned int fill_row(int **map,
     return OK;
 }
 
-static unsigned int return_func(char *line, FILE *file,
+static unsigned int close_and_return(char *line, FILE *file,
     unsigned int return_value)
 {
     free(line);
@@ -83,13 +83,13 @@ static unsigned int fill_map_with_path(int **map, unsigned int map_id,
     while (len != -1) {
         if (row >= map_tab[map_id].nb_row ||
             fill_row(map, row, line, map_id) == ERROR)
-            return return_func(line, file, ERROR);
+            return close_and_return(line, file, ERROR);
         row += 1;
         len = getline(&line, &size, file);
     }
     if (row != map_tab[map_id].nb_row)
-        return return_func(line, file, ERROR);
-    return return_func(line, file, OK);
+        return close_and_return(line, file, ERROR);
+    return close_and_return(line, file, OK);
 }
 
 static unsigned int alloc_map(single_map_t *map)

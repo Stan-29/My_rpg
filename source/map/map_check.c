@@ -7,13 +7,12 @@
 #include "map/map.h"
 #include "map/map_internal.h" // IWYU pragma: keep
 
-#include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
 #include <stddef.h>
 #include <math.h>
 
-sfVector2i get_tab_pos_from_screen(const sfVector2f *pos)
+sfVector2i map_tile_from_world(const sfVector2f *pos)
 {
     sfVector2i tile = {-1, -1};
     float a = 0;
@@ -39,7 +38,7 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos)
 
     if (!map || !feet_pos)
         return true;
-    tile = get_tab_pos_from_screen(feet_pos);
+    tile = map_tile_from_world(feet_pos);
     current_map = &map->maps[map->current_map];
     if (tile.x < 0 || tile.x >= (int)current_map->nb_col ||
         tile.y < 0 || tile.y >= (int)current_map->nb_row)

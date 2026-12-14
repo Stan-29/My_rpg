@@ -17,29 +17,35 @@
 #include "linked_list/linked_list.h"
 #include "types.h"
 
-#include <SFML/Audio/Music.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/Graphics/View.h>
 
+static unsigned int scene_add_elem(linked_list_t **list, void *elem,
+    unsigned int index, void *(*destroy)(void *))
+{
+    linked_list_t *new_node = NULL;
+
+    if (!elem)
+        return ERROR;
+    new_node = linked_list_create_node(elem, index);
+    if (!new_node) {
+        destroy(elem);
+        return ERROR;
+    }
+    linked_list_add_end(list, new_node);
+    return OK;
+}
+
 static unsigned int scene_init_images(linked_list_t **ll_images,
     const image_tab_t *image_tab)
 {
-    image_t *new_elem = NULL;
-    linked_list_t *new_node = NULL;
-
     if (!image_tab)
         return OK;
     for (unsigned int index = 0; image_tab[index].filepath != NULL; index++) {
-        new_elem = image_create(&image_tab[index], index);
-        if (!new_elem)
+        if (scene_add_elem(ll_images, image_create(&image_tab[index], index),
+                index, &image_destroy) == ERROR)
             return ERROR;
-        new_node = linked_list_create_node(new_elem, index);
-        if (!new_node) {
-            image_destroy(new_elem);
-            return ERROR;
-        }
-        linked_list_add_end(ll_images, new_node);
     }
     return OK;
 }
@@ -47,21 +53,12 @@ static unsigned int scene_init_images(linked_list_t **ll_images,
 static unsigned int scene_init_texts(linked_list_t **ll_texts,
     const text_tab_t *text_tab)
 {
-    text_t *new_elem = NULL;
-    linked_list_t *new_node = NULL;
-
     if (!text_tab)
         return OK;
     for (unsigned int index = 0; text_tab[index].filepath != NULL; index++) {
-        new_elem = text_create(&text_tab[index], index);
-        if (!new_elem)
+        if (scene_add_elem(ll_texts, text_create(&text_tab[index], index),
+                index, &text_destroy) == ERROR)
             return ERROR;
-        new_node = linked_list_create_node(new_elem, index);
-        if (!new_node) {
-            text_destroy(new_elem);
-            return ERROR;
-        }
-        linked_list_add_end(ll_texts, new_node);
     }
     return OK;
 }
@@ -69,21 +66,12 @@ static unsigned int scene_init_texts(linked_list_t **ll_texts,
 static unsigned int scene_init_sounds(linked_list_t **ll_sounds,
     const sound_tab_t *sound_tab)
 {
-    sound_t *new_elem = NULL;
-    linked_list_t *new_node = NULL;
-
     if (!sound_tab)
         return OK;
     for (unsigned int index = 0; sound_tab[index].filepath != NULL; index++) {
-        new_elem = sound_create(&sound_tab[index]);
-        if (!new_elem)
+        if (scene_add_elem(ll_sounds, sound_create(&sound_tab[index]),
+                index, &sound_destroy) == ERROR)
             return ERROR;
-        new_node = linked_list_create_node(new_elem, index);
-        if (!new_node) {
-            sound_destroy(new_elem);
-            return ERROR;
-        }
-        linked_list_add_end(ll_sounds, new_node);
     }
     return OK;
 }
@@ -91,21 +79,12 @@ static unsigned int scene_init_sounds(linked_list_t **ll_sounds,
 static unsigned int scene_init_musics(linked_list_t **ll_musics,
     const music_tab_t *music_tab)
 {
-    music_t *new_elem = NULL;
-    linked_list_t *new_node = NULL;
-
     if (!music_tab)
         return OK;
     for (unsigned int index = 0; music_tab[index].filepath != NULL; index++) {
-        new_elem = music_create(&music_tab[index]);
-        if (!new_elem)
+        if (scene_add_elem(ll_musics, music_create(&music_tab[index]),
+                index, &music_destroy) == ERROR)
             return ERROR;
-        new_node = linked_list_create_node(new_elem, index);
-        if (!new_node) {
-            music_destroy(new_elem);
-            return ERROR;
-        }
-        linked_list_add_end(ll_musics, new_node);
     }
     return OK;
 }
@@ -172,7 +151,6 @@ void scene_draw(scene_t *scene, sfRenderWindow *window)
         text_draw(linked_list_get_data(temp), window);
         temp = linked_list_get_next(temp);
     }
-    return;
 }
 
 void *scene_destroy(scene_t *scene)

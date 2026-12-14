@@ -29,12 +29,10 @@ void linked_list_add_end(linked_list_t **head,
 
     if (!head || !new_node)
         return;
-    temp = *head;
-    if (*head == NULL) {
+    temp = linked_list_get_last(*head);
+    if (temp == NULL) {
         *head = new_node;
     } else {
-        while (temp->next != NULL)
-            temp = temp->next;
         temp->next = new_node;
         new_node->prev = temp;
     }
@@ -59,16 +57,11 @@ void linked_list_delete_end(linked_list_t **head)
 
     if (!head || *head == NULL)
         return;
-    temp = *head;
-    if (temp->next == NULL) {
+    temp = linked_list_get_last(*head);
+    if (temp->prev == NULL)
         *head = NULL;
-        garbage_collector_free(temp);
-        return;
-    }
-    while (temp->next != NULL) {
-        temp = temp->next;
-    }
-    temp->prev->next = NULL;
+    else
+        temp->prev->next = NULL;
     garbage_collector_free(temp);
 }
 

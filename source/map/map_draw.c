@@ -10,7 +10,6 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/Graphics/Texture.h>
-#include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
 static void map_draw_floor_tile(map_t *map, sfRenderWindow *window,
@@ -46,7 +45,7 @@ static sfVector2f map_get_object_base(int col, int row)
 {
     sfVector2f pos = {TILE_TO_WORLD_X(col, row), TILE_TO_WORLD_Y(col, row)};
 
-    pos.y += TILE_H / 1.5f;
+    pos.y += OBJECT_BASE_Y;
     return pos;
 }
 

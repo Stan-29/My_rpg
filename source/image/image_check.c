@@ -7,7 +7,7 @@
 #include "image/image_internal.h" // IWYU pragma: keep
 #include "image/image.h"
 
-#include <unistd.h>
+#include <stddef.h>
 
 bool image_is_clickable(image_t *image)
 {

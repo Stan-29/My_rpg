@@ -11,21 +11,21 @@
     #include "types.h"
 
     #include "engine/engine.h"
+    #include "event_func/event_func.h"
 
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Types.h>
+    #include <SFML/System/Vector2.h>
+
+    #include <stdbool.h>
 
     #define WINDOWED_WIDTH 1280
     #define WINDOWED_HEIGHT 720
+    #define WINDOW_BPP 32
+    #define WINDOW_TITLE "My RPG"
 
     #define FPS 60
     #define MAX_DELTA 0.05f
-
-typedef struct event_tab_s {
-    int key_id;
-    bool one_time;
-    unsigned int (* func)(scene_manager_t *, scene_t *, engine_t *);
-} event_tab_t;
 
 extern const event_tab_t event_tab[];
 

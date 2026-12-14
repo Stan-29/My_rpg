@@ -9,6 +9,15 @@
 
 #include <SFML/Graphics/Sprite.h>
 
+static float clamp(float value, float low, float high)
+{
+    if (value < low)
+        return low;
+    if (value > high)
+        return high;
+    return value;
+}
+
 void image_change_scale(image_t *image, sfVector2f *scale)
 {
     if (!image || !scale)
@@ -27,22 +36,12 @@ void image_change_base_pos(image_t *image, sfVector2f *pos)
 {
     if (!image || !pos)
         return;
-    if (image->movable_zone.width != 0) {
-        image->base_pos.x = pos->x;
-        if (pos->x < image->movable_zone.left)
-            image->base_pos.x = image->movable_zone.left;
-        if (pos->x > (image->movable_zone.left + image->movable_zone.width))
-            image->base_pos.x = image->movable_zone.left +
-                image->movable_zone.width;
-    }
-    if (image->movable_zone.height != 0) {
-        image->base_pos.y = pos->y;
-        if (pos->y < image->movable_zone.top)
-            image->base_pos.y = image->movable_zone.top;
-        if (pos->y > (image->movable_zone.top + image->movable_zone.height))
-            image->base_pos.y = image->movable_zone.top +
-                image->movable_zone.height;
-    }
+    if (image->movable_zone.width != 0)
+        image->base_pos.x = clamp(pos->x, image->movable_zone.left,
+            image->movable_zone.left + image->movable_zone.width);
+    if (image->movable_zone.height != 0)
+        image->base_pos.y = clamp(pos->y, image->movable_zone.top,
+            image->movable_zone.top + image->movable_zone.height);
 }
 
 void image_change_color(image_t *image, sfColor *color)

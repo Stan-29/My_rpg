@@ -37,7 +37,7 @@ void scene_manager_change_music_volume(scene_manager_t *scene_manager,
 {
     if (!scene_manager)
         return;
-    for (unsigned int scene_id = SCENE_MENU; scene_id < SCENE_COUNT;
+    for (unsigned int scene_id = SCENE_NONE + 1; scene_id < SCENE_COUNT;
         scene_id++)
         scene_change_music_volume(scene_manager->scene[scene_id], ratio);
 }
@@ -47,7 +47,7 @@ void scene_manager_change_sound_volume(scene_manager_t *scene_manager,
 {
     if (!scene_manager)
         return;
-    for (unsigned int scene_id = SCENE_MENU; scene_id < SCENE_COUNT;
+    for (unsigned int scene_id = SCENE_NONE + 1; scene_id < SCENE_COUNT;
         scene_id++)
         scene_change_sound_volume(scene_manager->scene[scene_id], ratio);
 }

@@ -10,10 +10,10 @@
 #include "scene/scene_internal.h" // IWYU pragma: keep
 #include "image/image.h"
 
-#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
-#include <SFML/Window/Mouse.h>
+
+#include <stddef.h>
 
 void scene_grab(scene_t *scene, image_t *image, sfVector2f *mouse_pos)
 {
@@ -39,9 +39,7 @@ void scene_handle_drag(scene_t *scene, sfRenderWindow *window)
 
     if (!scene || !scene->held)
         return;
-    if (window != NULL)
-        mouse_pos = sfRenderWindow_mapPixelToCoords(window,
-            sfMouse_getPositionRenderWindow(window), scene->view);
+    mouse_pos = scene_get_mouse_pos(scene, window);
     new_pos.x = mouse_pos.x - scene->offset.x;
     new_pos.y = mouse_pos.y - scene->offset.y;
     image_change_base_pos(scene->held, &new_pos);

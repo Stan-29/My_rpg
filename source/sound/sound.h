@@ -26,7 +26,7 @@ typedef enum sound_id_e {
 typedef struct sound_s sound_t;
 
 typedef struct sound_tab_s {
-    unsigned int id_sound;
+    unsigned int id;
     const char *filepath;
     float base_volume;
     bool resetable;

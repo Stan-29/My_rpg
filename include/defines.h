@@ -11,7 +11,6 @@
     #define OK 0
     #define ERROR 84
 
-
     #define INIT_RATIO 0.5f
 
 #endif

@@ -10,8 +10,6 @@
 
     #include "garbage_collector/garbage_collector.h"
 
-    #include <stddef.h>
-
 struct garbage_collector_s {
     void *data;
     garbage_collector_t *next;

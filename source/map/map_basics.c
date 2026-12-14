@@ -11,13 +11,10 @@
 #include "map/map_internal.h" // IWYU pragma: keep
 #include "engine/engine.h"
 
-#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/View.h>
-#include <SFML/System/Vector2.h>
 #include <SFML/Graphics/CircleShape.h>
-#include <SFML/Graphics/VertexArray.h>
 
 static unsigned int map_create_textures(map_t *map)
 {
@@ -46,7 +43,7 @@ map_t *map_create(void)
     map_t *map = garbage_collector_malloc(sizeof(map_t));
 
     if (!map)
-        return map_destroy(map);
+        return NULL;
     map->sprite = NULL;
     map->camera = sfView_createFromRect((sfFloatRect){0, 0,
             FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT});

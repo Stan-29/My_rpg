@@ -214,7 +214,7 @@ Test(player_update, sand_is_slower_than_grass)
 {
     player_t *player = player_create(&default_save.player);
     sfVector2f start = player->move.pos;
-    sfVector2i tile = get_tab_pos_from_screen(&start);
+    sfVector2i tile = map_tile_from_world(&start);
 
     map->maps[map->current_map].map_floors[tile.y][tile.x] = FLOOR_SAND;
     player_update_dir(player, &(sfVector2f){0, 1});

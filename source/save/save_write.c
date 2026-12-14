@@ -66,7 +66,7 @@ unsigned int save_write(unsigned int slot, const save_t *save)
     if (slot >= SAVE_COUNT || !save)
         return ERROR;
     file_descriptor = open(save_path_tab[slot],
-        O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        O_WRONLY | O_CREAT | O_TRUNC, SAVE_FILE_MODE);
     if (file_descriptor == -1)
         return ERROR;
     for (unsigned int field_id = 0; save_field_tab[field_id].key != NULL &&

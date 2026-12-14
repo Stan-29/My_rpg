@@ -61,5 +61,4 @@ void music_change_volume(music_t *music, float ratio)
     if (!music)
         return;
     sfMusic_setVolume(music->music, music->base_volume * ratio);
-    return;
 }

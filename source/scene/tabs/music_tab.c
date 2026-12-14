@@ -6,10 +6,12 @@
 */
 #include "music/music.h"
 
+#include "scene/tabs/scene_tabs.h"
+
 #include <stddef.h>
 
 const music_tab_t music_menu_tab[] = {
-    {MUSIC_MENU, "ressource/musics/music.wav", 5},
+    {MUSIC_MENU, "./ressource/musics/music.wav", MUSIC_VOLUME},
     {0, NULL, 0}
 };
 
@@ -22,7 +24,7 @@ const music_tab_t music_settings_tab[] = {
 };
 
 const music_tab_t music_game_tab[] = {
-    {MUSIC_GAME, "ressource/musics/music.wav", 5},
+    {MUSIC_GAME, "./ressource/musics/music.wav", MUSIC_VOLUME},
     {0, NULL, 0}
 };
 

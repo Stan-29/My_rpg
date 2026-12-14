@@ -8,6 +8,7 @@
 
 #include "scene/scene.h"
 #include "types.h"
+#include "defines.h"
 
 #include "scene_manager/scene_manager.h"
 #include "garbage_collector/garbage_collector.h"
@@ -18,7 +19,7 @@
 
 #include "event_func/event_func.h"
 
-Test(event_func_move_up, basic_move_up)
+Test(event_func_move, basic_move_up)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
     scene_manager_t *scene_manager = scene_manager_create();
@@ -32,7 +33,7 @@ Test(event_func_move_up, basic_move_up)
     engine_destroy(engine);
 }
 
-Test(event_func_move_down, basic_move_down)
+Test(event_func_move, basic_move_down)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
     scene_manager_t *scene_manager = scene_manager_create();
@@ -46,7 +47,7 @@ Test(event_func_move_down, basic_move_down)
     engine_destroy(engine);
 }
 
-Test(event_func_move_left, basic_move_left)
+Test(event_func_move, basic_move_left)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
     scene_manager_t *scene_manager = scene_manager_create();
@@ -60,7 +61,7 @@ Test(event_func_move_left, basic_move_left)
     engine_destroy(engine);
 }
 
-Test(event_func_move_right, basic_move_right)
+Test(event_func_move, basic_move_right)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
     scene_manager_t *scene_manager = scene_manager_create();

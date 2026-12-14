@@ -8,6 +8,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <string.h>
 
 static bool is_key_line(const char *buffer, unsigned int index,
     const char *key)
@@ -17,10 +18,7 @@ static bool is_key_line(const char *buffer, unsigned int index,
             return false;
         index += 1;
     }
-    if (buffer[index] == ' ' && buffer[index + 1] == ':' &&
-        buffer[index + 2] == ' ')
-        return true;
-    return false;
+    return strncmp(&buffer[index], SAVE_SEPARATOR, SAVE_SEPARATOR_LEN) == 0;
 }
 
 const char *save_find_line(const char *buffer, const char *key)

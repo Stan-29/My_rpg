@@ -22,36 +22,18 @@
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
 
-    #define RATIO_HOVER_POS 0.05
-    #define RATIO_HOVER_SCALE 1.1
 
-extern const image_tab_t image_menu_tab[];
-extern const image_tab_t image_save_tab[];
-extern const image_tab_t image_settings_tab[];
-extern const image_tab_t image_game_tab[];
-extern const image_tab_t image_pause_tab[];
-extern const image_tab_t image_inventory_tab[];
+    #include "scene/tabs/scene_tabs.h" // IWYU pragma: export
 
-extern const text_tab_t text_menu_tab[];
-extern const text_tab_t text_save_tab[];
-extern const text_tab_t text_settings_tab[];
-extern const text_tab_t text_game_tab[];
-extern const text_tab_t text_pause_tab[];
-extern const text_tab_t text_inventory_tab[];
+    #define RATIO_HOVER_POS 0.05f
+    #define RATIO_HOVER_SCALE 1.1f
+    #define CLICK_COLOR {180, 180, 180, 255}
+    #define PLAY_TIME_STEP 1.0f
 
-extern const music_tab_t music_menu_tab[];
-extern const music_tab_t music_save_tab[];
-extern const music_tab_t music_settings_tab[];
-extern const music_tab_t music_game_tab[];
-extern const music_tab_t music_pause_tab[];
-extern const music_tab_t music_inventory_tab[];
-
-extern const sound_tab_t sound_menu_tab[];
-extern const sound_tab_t sound_save_tab[];
-extern const sound_tab_t sound_settings_tab[];
-extern const sound_tab_t sound_game_tab[];
-extern const sound_tab_t sound_pause_tab[];
-extern const sound_tab_t sound_inventory_tab[];
+typedef enum hover_state_e {
+    HOVER_ACTIVE = 1,
+    HOVER_INACTIVE
+} hover_state_t;
 
 typedef struct scene_list_s {
     linked_list_t *ll_images;
@@ -81,5 +63,6 @@ scene_game_t *scene_game_create(void);
 void scene_game_draw(scene_game_t *game, sfRenderWindow *window);
 void *scene_game_destroy(scene_game_t *game);
 void scene_game_update_time(scene_game_t *game, float dt);
+sfVector2f scene_get_mouse_pos(scene_t *scene, sfRenderWindow *window);
 
 #endif

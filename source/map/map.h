@@ -57,7 +57,7 @@ bool map_collides(map_t *map, const sfVector2f *feet_pos);
 
 float map_get_floor_speed(map_t *map, const sfVector2f *player_pos);
 sound_id_t map_get_floor_sound(map_t *map, const sfVector2f *player_pos);
-unsigned int map_get_current(map_t *map);
+map_id_t map_get_current(map_t *map);
 void map_set_current(map_t *map, unsigned int map_id);
 
 #endif

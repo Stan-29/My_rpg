@@ -33,7 +33,6 @@ typedef enum scene_id_e {
 } scene_id_t;
 
 typedef struct scene_tab_s {
-    unsigned int id_scene;
     bool is_main;
     const image_tab_t *images;
     const text_tab_t *texts;

@@ -8,6 +8,8 @@
 
 #include <SFML/Graphics/Color.h>
 
+#include "scene/tabs/scene_tabs.h"
+
 #include <stddef.h>
 
 const text_tab_t text_menu_tab[] = {
@@ -15,49 +17,49 @@ const text_tab_t text_menu_tab[] = {
 };
 
 const text_tab_t text_save_tab[] = {
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Save 1", 65, &sfBlack, {485, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Chapter : -", 40, &sfBlack, {440, 500}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Level : -", 40, &sfBlack, {440, 570}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Coins : -", 40, &sfBlack, {440, 640}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Time : -", 40, &sfBlack, {440, 710}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Save 2", 65, &sfBlack, {875, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Chapter : -", 40, &sfBlack, {830, 500}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Level : -", 40, &sfBlack, {830, 570}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Coins : -", 40, &sfBlack, {830, 640}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Time : -", 40, &sfBlack, {830, 710}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Save 3", 65, &sfBlack, {1265, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Chapter : -", 40, &sfBlack, {1220, 500}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Level : -", 40, &sfBlack, {1220, 570}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Coins : -", 40, &sfBlack, {1220, 640}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Time : -", 40, &sfBlack, {1220, 710}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
 
 const text_tab_t text_settings_tab[] = {
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "--Settings--", 80, &sfBlack, {775, 220}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Windowed", 50, &sfBlack, {660, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Full screen", 50, &sfBlack, {1100, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Music volume", 40, &sfBlack, {850, 530}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Sounds volume", 40, &sfBlack, {850, 670}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
@@ -67,17 +69,17 @@ const text_tab_t text_game_tab[] = {
 };
 
 const text_tab_t text_pause_tab[] = {
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Pause Menu", 80, &sfBlack, {780, 220}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Menu", 50, &sfBlack, {700, 400}},
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Settings", 50, &sfBlack, {1140, 400}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };
 
 const text_tab_t text_inventory_tab[] = {
-    {"ressource/fonts/vel/vel.ttf",
+    {FONT_PATH,
         "Inventory", 80, &sfBlack, {800, 220}},
     {NULL, NULL, 0, NULL, {0, 0}}
 };

@@ -6,17 +6,18 @@
 */
 #include "image/image.h"
 #include "image_func/image_func.h"
+#include "scene/tabs/scene_tabs.h"
 
 #include <stddef.h>
 
 const image_tab_t image_menu_tab[] = {
-    {"./ressource/images/Background Menu.PNG", {0, 0, 0, 0},
+    {"./ressource/images/background_menu.png", {0, 0, 0, 0},
         {0, 0}, {1.15, 1.15}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/start button.png", {0, 0, 0, 0},
+    {"./ressource/images/start_button.png", {0, 0, 0, 0},
         {1450, 550}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_save},
-    {"./ressource/images/settings button.png", {0, 0, 0, 0},
+    {"./ressource/images/settings_button.png", {0, 0, 0, 0},
         {1450, 700}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_go_to_settings},
-    {"./ressource/images/exit button.png", {0, 0, 0, 0},
+    {"./ressource/images/exit_button.png", {0, 0, 0, 0},
         {1450, 850}, {0.3, 0.3}, {0, 0, 0, 0}, &image_func_exit_game},
     {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
 };
@@ -24,18 +25,18 @@ const image_tab_t image_menu_tab[] = {
 const image_tab_t image_save_tab[] = {
     {"./ressource/images/filter.png", {0, 0, 0, 0},
         {0, 0}, {1920, 1080}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/Save wood background.png", {0, 0, 0, 0},
-        {50, 40}, {0.95, 0.95}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/Saves title.png", {0, 0, 0, 0},
+    {"./ressource/images/save_wood_background.png", {0, 0, 0, 0},
+        SAVE_PANEL_POS, SAVE_PANEL_SCALE, {0, 0, 0, 0}, NULL},
+    {"./ressource/images/saves_title.png", {0, 0, 0, 0},
         {710, 130}, {0.25, 0.25}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/Save paper.png", {0, 0, 0, 0},
+    {"./ressource/images/save_paper.png", {0, 0, 0, 0},
         {380, 340}, {0.15, 0.15}, {0, 0, 0, 0}, &image_func_start_save1},
-    {"./ressource/images/Save paper.png", {0, 0, 0, 0},
+    {"./ressource/images/save_paper.png", {0, 0, 0, 0},
         {770, 340}, {0.15, 0.15}, {0, 0, 0, 0}, &image_func_start_save2},
-    {"./ressource/images/Save paper.png", {0, 0, 0, 0},
+    {"./ressource/images/save_paper.png", {0, 0, 0, 0},
         {1160, 340}, {0.15, 0.15}, {0, 0, 0, 0}, &image_func_start_save3},
-    {"./ressource/images/Save leaves.png", {0, 0, 0, 0},
-        {50, 40}, {0.95, 0.95}, {0, 0, 0, 0}, NULL},
+    {"./ressource/images/save_leaves.png", {0, 0, 0, 0},
+        SAVE_PANEL_POS, SAVE_PANEL_SCALE, {0, 0, 0, 0}, NULL},
     {"./ressource/images/exit_settings_button.png", {0, 0, 0, 0},
         {840, 850}, {0.6, 0.6}, {0, 0, 0, 0}, &image_func_exit_sub_scene},
     {NULL, {0, 0, 0, 0}, {0, 0}, {0, 0}, {0, 0, 0, 0}, NULL}
@@ -52,13 +53,13 @@ const image_tab_t image_settings_tab[] = {
         {1050, 350}, {0.5, 0.5}, {0, 0, 0, 0}, &image_func_full_screen},
     {"./ressource/images/settings_elem.png", {0, 1050, 1220, 330},
         {530, 620}, {0.7, 0.07}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/settings_elem.png", {1800, 0, 360, 350}, {913, 595},
-        {0.2, 0.2}, {530, 0, (1220 * 0.7) - 60, 0},
+    {"./ressource/images/settings_elem.png", {1800, 0, 360, 350},
+        {SLIDER_KNOB_X, 595}, {0.2, 0.2}, {SLIDER_LEFT, 0, SLIDER_WIDTH, 0},
         &image_func_music_volume},
     {"./ressource/images/settings_elem.png", {0, 1050, 1220, 330},
         {530, 750}, {0.7, 0.07}, {0, 0, 0, 0}, NULL},
-    {"./ressource/images/settings_elem.png", {1800, 0, 360, 350}, {913, 725},
-        {0.2, 0.2}, {530, 0, (1220 * 0.7) - 60, 0},
+    {"./ressource/images/settings_elem.png", {1800, 0, 360, 350},
+        {SLIDER_KNOB_X, 725}, {0.2, 0.2}, {SLIDER_LEFT, 0, SLIDER_WIDTH, 0},
         &image_func_sound_volume},
     {"./ressource/images/exit_settings_button.png", {0, 0, 0, 0},
         {820, 850}, {0.6, 0.6}, {0, 0, 0, 0}, &image_func_exit_sub_scene},

@@ -20,8 +20,14 @@
 
     #define FRAME_W 128
     #define FRAME_H 128
-    #define FRAME_FEET_Y (FRAME_H * 0.95f)
+    #define FEET_RATIO 0.95f
+    #define FRAME_FEET_Y (FRAME_H * FEET_RATIO)
     #define PLAYER_SCALE 1.0f
+    #define FRAME_COUNT 5
+
+    #define SPEED_FACTOR_NONE 0.0f
+    #define SPEED_FACTOR_WALK 1.0f
+    #define SPEED_FACTOR_RUN 2.0f
 
     #define ANIM_DELAY_IDLE 0.2f
     #define ANIM_DELAY_WALK 0.12f

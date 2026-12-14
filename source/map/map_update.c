@@ -80,7 +80,7 @@ void map_set_current(map_t *map, unsigned int map_id)
 
 static int map_get_tp_id(map_t *map, const sfVector2f *feet_pos)
 {
-    sfVector2i tile = get_tab_pos_from_screen(feet_pos);
+    sfVector2i tile = map_tile_from_world(feet_pos);
 
     for (unsigned int id = 0; tp_infos[id].original_map != MAP_NONE; id++) {
         if (tp_infos[id].original_map != map->current_map)

@@ -11,7 +11,9 @@
 #include "image/image.h"
 #include "linked_list/linked_list.h"
 
+#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
+#include <SFML/Window/Mouse.h>
 
 #include <stddef.h>
 
@@ -22,6 +24,14 @@ sfView *scene_get_view(scene_t *scene)
     return scene->view;
 }
 
+sfVector2f scene_get_mouse_pos(scene_t *scene, sfRenderWindow *window)
+{
+    if (!scene || !window)
+        return (sfVector2f){0, 0};
+    return sfRenderWindow_mapPixelToCoords(window,
+        sfMouse_getPositionRenderWindow(window), scene->view);
+}
+
 image_t *scene_find_image_by_pos(scene_t *scene, sfVector2f *pos)
 {
     linked_list_t *temp = NULL;
@@ -30,9 +40,7 @@ image_t *scene_find_image_by_pos(scene_t *scene, sfVector2f *pos)
 
     if (!scene || !scene->lists || !pos)
         return NULL;
-    temp = scene->lists->ll_images;
-    while (linked_list_get_next(temp) != NULL)
-        temp = linked_list_get_next(temp);
+    temp = linked_list_get_last(scene->lists->ll_images);
     while (temp != NULL) {
         data = linked_list_get_data(temp);
         image_bounds = sfSprite_getGlobalBounds(image_get_sprite(data));

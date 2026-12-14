@@ -8,12 +8,13 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
-    #include "map/map.h"
-
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
 
-    #include <stdbool.h>
+    #define PLAYER_SPAWN_COL 26
+    #define PLAYER_SPAWN_ROW 26
+
+typedef struct map_s map_t;
 
 typedef enum skin_id_e {
     SKIN_BOY = 0,

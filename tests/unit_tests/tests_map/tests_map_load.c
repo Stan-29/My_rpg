@@ -12,6 +12,7 @@
 #include "map/map_internal.h" // IWYU pragma: keep
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -165,18 +166,19 @@ Test(map_load, negative_value)
 Test(map_load, value_overflowing_int)
 {
     single_map_t map = {0};
-    FILE *file = NULL;
     unsigned int result = OK;
 
     mkdir("./saves/tests_map_overflow", 0755);
     chdir("./saves/tests_map_overflow");
     mkdir("./ressource", 0755);
     mkdir("./ressource/maps", 0755);
-    file = fopen("./ressource/maps/beach_floor.data", "w");
-    fprintf(file, "99999999999 0 0\n");
-    fclose(file);
+    system("sed -E '1s/^[0-9]+/4294967297/' ../../ressource/maps/"
+        "beach_floor.data > ./ressource/maps/beach_floor.data");
+    symlink("../../../../ressource/maps/beach_object.data",
+        "./ressource/maps/beach_object.data");
     result = map_load(&map, MAP_BEACH);
     unlink("./ressource/maps/beach_floor.data");
+    unlink("./ressource/maps/beach_object.data");
     rmdir("./ressource/maps");
     rmdir("./ressource");
     chdir("../..");

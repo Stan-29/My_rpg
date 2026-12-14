@@ -14,10 +14,9 @@
     #define MAX_SAVE_INFOS 4
     #define SAVE_BUFFER_SIZE 1024
     #define SAVE_SEPARATOR " : "
-    #define SAVE_MISSING_VALUE " : -"
+    #define SAVE_SEPARATOR_LEN (sizeof(SAVE_SEPARATOR) - 1)
+    #define SAVE_FILE_MODE 0644
 
-    #define PLAYER_SPAWN_COL 26
-    #define PLAYER_SPAWN_ROW 26
     #define STARTING_CHAPTER 1
 
 typedef struct progress_save_s {

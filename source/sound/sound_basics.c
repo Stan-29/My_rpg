@@ -19,7 +19,7 @@ sound_t *sound_create(const sound_tab_t *sound_infos)
 
     if (!sound || sound_infos == NULL || sound_infos->filepath == NULL)
         return sound_destroy(sound);
-    sound->id = sound_infos->id_sound;
+    sound->id = sound_infos->id;
     sound->base_volume = sound_infos->base_volume;
     sound->resetable = sound_infos->resetable;
     sound->sound_buffer = sfSoundBuffer_createFromFile(sound_infos->filepath);
@@ -54,7 +54,6 @@ void sound_play(sound_t *sound)
     if (sfSound_getStatus(sound->sound) != sfPlaying ||
         sound->resetable == true)
         sfSound_play(sound->sound);
-    return;
 }
 
 void sound_change_volume(sound_t *sound, float ratio)
@@ -62,7 +61,6 @@ void sound_change_volume(sound_t *sound, float ratio)
     if (!sound)
         return;
     sfSound_setVolume(sound->sound, sound->base_volume * ratio);
-    return;
 }
 
 unsigned int sound_get_id(sound_t *sound)

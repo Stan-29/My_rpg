@@ -16,12 +16,12 @@
 #include <SFML/System/Vector2.h>
 
 static void get_new_pos_and_scale(image_t *data,
-    sfVector2f *new_scale, sfVector2f *new_pos, unsigned int hover)
+    sfVector2f *new_scale, sfVector2f *new_pos, hover_state_t hover)
 {
     sfFloatRect local = {0};
     sfVector2f ratio = {0};
 
-    if (hover == 2) {
+    if (hover == HOVER_INACTIVE) {
         *new_scale = image_get_scale(data);
         *new_pos = image_get_pos(data);
         return;
@@ -44,21 +44,13 @@ static void manage_image_state(image_t *data, sfVector2f *pos,
     if (sfFloatRect_contains(&image_bounds, pos->x, pos->y) &&
         image_is_clickable(data)) {
         if (sfMouse_isButtonPressed(sfMouseLeft)) {
-            image_change_color(data, &(sfColor){180, 180, 180, 255});
-            get_new_pos_and_scale(data, new_scale, new_pos, 2);
+            image_change_color(data, &(sfColor)CLICK_COLOR);
+            get_new_pos_and_scale(data, new_scale, new_pos, HOVER_INACTIVE);
         } else {
-            get_new_pos_and_scale(data, new_scale, new_pos, 1);
+            get_new_pos_and_scale(data, new_scale, new_pos, HOVER_ACTIVE);
         }
     } else
-        get_new_pos_and_scale(data, new_scale, new_pos, 2);
-}
-
-static sfVector2f get_mouse_pos(scene_t *scene, sfRenderWindow *window)
-{
-    if (!window)
-        return (sfVector2f){0, 0};
-    return sfRenderWindow_mapPixelToCoords(window,
-        sfMouse_getPositionRenderWindow(window), scene->view);
+        get_new_pos_and_scale(data, new_scale, new_pos, HOVER_INACTIVE);
 }
 
 void scene_handle_hover(scene_t *scene, sfRenderWindow *window)
@@ -71,10 +63,8 @@ void scene_handle_hover(scene_t *scene, sfRenderWindow *window)
 
     if (!scene || !scene->lists)
         return;
-    temp = scene->lists->ll_images;
-    pos = get_mouse_pos(scene, window);
-    while (linked_list_get_next(temp) != NULL)
-        temp = linked_list_get_next(temp);
+    temp = linked_list_get_last(scene->lists->ll_images);
+    pos = scene_get_mouse_pos(scene, window);
     while (temp != NULL) {
         data = linked_list_get_data(temp);
         image_change_color(data, &sfWhite);

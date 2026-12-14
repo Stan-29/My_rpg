@@ -62,8 +62,8 @@ void scene_game_update_time(scene_game_t *game, float dt)
     if (!game || dt <= 0)
         return;
     game->play_timer += dt;
-    while (game->play_timer >= 1.0f) {
+    while (game->play_timer >= PLAY_TIME_STEP) {
         game->progress.play_time += 1;
-        game->play_timer -= 1.0f;
+        game->play_timer -= PLAY_TIME_STEP;
     }
 }

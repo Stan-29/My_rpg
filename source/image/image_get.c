@@ -7,7 +7,7 @@
 #include "image/image_internal.h" // IWYU pragma: keep
 #include "image/image.h"
 
-#include <unistd.h>
+#include <stddef.h>
 
 sfSprite *image_get_sprite(image_t *image)
 {

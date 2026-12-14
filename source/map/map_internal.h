@@ -24,8 +24,10 @@
     #define MINI_MAP_X 0.78f
     #define MINI_MAP_Y 0.03f
     #define MINI_MAP_W 0.2f
-    #define MINI_MAP_H 0.1778f
+    #define MINI_MAP_H (0.1f * 16.0f / 9.0f)
     #define MINI_MAP_PLAYER_RADIUS 120.0f
+
+    #define OBJECT_BASE_Y (TILE_H / 1.5f)
 
 typedef struct map_tab_s {
     const char *floor_filepath;
@@ -113,6 +115,7 @@ unsigned int mini_map_create(single_map_t *map);
 void mini_map_destroy(single_map_t *map);
 sfCircleShape *mini_map_create_player(void);
 
-sfVector2i get_tab_pos_from_screen(const sfVector2f *pos);
+sfVector2i map_tile_from_world(const sfVector2f *pos);
+int map_get_floor_id(map_t *map, const sfVector2f *player_pos);
 
 #endif

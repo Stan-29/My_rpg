@@ -96,3 +96,34 @@ Test(linked_list_get_prev, get_prev_on_null)
 
     cr_assert(linked_list_get_prev(list) == NULL);
 }
+
+Test(linked_list_get_last, get_last_on_null)
+{
+    linked_list_t *list = NULL;
+
+    cr_assert(linked_list_get_last(list) == NULL);
+}
+
+Test(linked_list_get_last, get_last_single_node)
+{
+    linked_list_t *new_node = linked_list_create_node(NULL, 1);
+    linked_list_t *list = NULL;
+
+    linked_list_add_end(&list, new_node);
+    cr_assert(linked_list_get_last(list) == new_node);
+    linked_list_destroy(&list, NULL);
+}
+
+Test(linked_list_get_last, get_last_several_nodes)
+{
+    linked_list_t *new_node1 = linked_list_create_node(NULL, 1);
+    linked_list_t *new_node2 = linked_list_create_node(NULL, 2);
+    linked_list_t *new_node3 = linked_list_create_node(NULL, 3);
+    linked_list_t *list = NULL;
+
+    linked_list_add_end(&list, new_node1);
+    linked_list_add_end(&list, new_node2);
+    linked_list_add_end(&list, new_node3);
+    cr_assert(linked_list_get_last(list)->id == 3);
+    linked_list_destroy(&list, NULL);
+}

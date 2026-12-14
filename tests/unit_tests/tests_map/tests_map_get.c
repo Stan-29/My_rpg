@@ -111,6 +111,14 @@ Test(map_get_floor_sound, null_params)
     map_destroy(map);
 }
 
+Test(map_get_floor_id, outside_map)
+{
+    map_t *map = map_create();
+
+    cr_assert_eq(map_get_floor_id(map, &(sfVector2f){-5000, -5000}), -1);
+    map_destroy(map);
+}
+
 Test(map_get_current, null_map)
 {
     cr_assert_eq(map_get_current(NULL), MAP_NONE);

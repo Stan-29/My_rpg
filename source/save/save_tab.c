@@ -27,7 +27,7 @@ const char *const save_preview_keys[MAX_SAVE_INFOS] = {
 const save_t default_save = {
     .player.pos.x = TILE_TO_WORLD_X(PLAYER_SPAWN_COL, PLAYER_SPAWN_ROW),
     .player.pos.y = TILE_TO_WORLD_Y(PLAYER_SPAWN_COL, PLAYER_SPAWN_ROW)
-        + TILE_H / 2.0f,
+        + HALF_TILE_H,
     .player.facing = DIR_DOWN,
     .player.skin = SKIN_BOY,
     .progress.chapter = STARTING_CHAPTER,
