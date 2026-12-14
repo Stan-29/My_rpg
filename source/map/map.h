@@ -8,7 +8,6 @@
 #ifndef MAP_H_
     #define MAP_H_
 
-    #include "engine/engine.h"
     #include "sound/sound.h"
 
     #include <SFML/Graphics/Types.h>
@@ -21,11 +20,12 @@
     #define HALF_TILE_W (TILE_W / 2.0f)
     #define HALF_TILE_H (TILE_H / 2.0f)
 
-    #define MAP_OFFSET_X (FULL_SCREEN_WIDTH / 2.0f)
+    #define MAP_OFFSET_X 0.0f
     #define MAP_OFFSET_Y 100.0f
 
-    #define TILE_TO_WORLD_X(c, r) (((c) - (r)) * HALF_TILE_W + MAP_OFFSET_X)
-    #define TILE_TO_WORLD_Y(c, r) (((c) + (r)) * HALF_TILE_H + MAP_OFFSET_Y)
+    #define ROW_SHIFT_X(r) (((r) & 1) * HALF_TILE_W)
+    #define TILE_TO_WORLD_X(c, r) ((c) * TILE_W + ROW_SHIFT_X(r) + MAP_OFFSET_X)
+    #define TILE_TO_WORLD_Y(c, r) ((r) * HALF_TILE_H + MAP_OFFSET_Y)
 
 typedef enum map_id_e {
     MAP_NONE = 0,

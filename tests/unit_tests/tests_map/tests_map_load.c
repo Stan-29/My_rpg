@@ -26,6 +26,19 @@ Test(map_load, basic_load)
     cr_assert(map.map_objects[0][0] < OBJECT_COUNT);
 }
 
+Test(map_load, every_map_is_52_by_103)
+{
+    map_t *map = map_create();
+
+    cr_assert(map->maps[MAP_BEACH].nb_col == 52 &&
+        map->maps[MAP_VILLAGE].nb_col == 52 &&
+        map->maps[MAP_FOREST].nb_col == 52);
+    cr_assert(map->maps[MAP_BEACH].nb_row == 103 &&
+        map->maps[MAP_VILLAGE].nb_row == 103 &&
+        map->maps[MAP_FOREST].nb_row == 103);
+    map_destroy(map);
+}
+
 Test(map_load, missing_file)
 {
     single_map_t map = {0};

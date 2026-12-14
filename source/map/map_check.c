@@ -18,13 +18,17 @@ sfVector2i get_tab_pos_from_screen(const sfVector2f *pos)
     sfVector2i tile = {-1, -1};
     float a = 0;
     float b = 0;
+    int u = 0;
+    int v = 0;
 
     if (!pos)
         return tile;
     a = (pos->x - MAP_OFFSET_X) / HALF_TILE_W;
     b = (pos->y - MAP_OFFSET_Y) / HALF_TILE_H;
-    tile.x = (int)floorf((a + b) / 2.0f);
-    tile.y = (int)floorf((b - a) / 2.0f);
+    u = (int)floorf((a + b) / 2.0f);
+    v = (int)floorf((b - a) / 2.0f);
+    tile.x = (int)floorf((u - v) / 2.0f);
+    tile.y = u + v;
     return tile;
 }
 

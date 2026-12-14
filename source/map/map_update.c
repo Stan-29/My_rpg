@@ -10,29 +10,34 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
-static float clamp_axis(float value, float start, float length, float view)
-{
-    float half = view / 2.0f;
+#include <stddef.h>
 
-    if (length <= view)
-        return start + length / 2.0f;
-    if (value < start + half)
-        return start + half;
-    if (value > start + length - half)
-        return start + length - half;
+static float clamp_axis(float value, float low, float high)
+{
+    if (low > high)
+        return (low + high) / 2.0f;
+    if (value < low)
+        return low;
+    if (value > high)
+        return high;
     return value;
 }
 
 static void clamp_center(map_t *map, sfVector2f *center)
 {
     single_map_t *current = &map->maps[map->current_map];
-    sfVector2f size = sfView_getSize(map->camera);
-    float left = MAP_OFFSET_X - current->nb_row * HALF_TILE_W;
-    float span = current->nb_col + current->nb_row;
+    sfVector2f half = sfView_getSize(map->camera);
+    int last_col = (int)current->nb_col - 2;
+    int last_row = (int)current->nb_row - 2;
+    float left = TILE_TO_WORLD_X(1, 1) - HALF_TILE_W;
+    float right = TILE_TO_WORLD_X(last_col, 0) + HALF_TILE_W;
+    float top = TILE_TO_WORLD_Y(0, 2);
+    float bottom = TILE_TO_WORLD_Y(0, last_row) + HALF_TILE_H;
 
-    center->x = clamp_axis(center->x, left, span * HALF_TILE_W, size.x);
-    center->y = clamp_axis(center->y, MAP_OFFSET_Y,
-        span * HALF_TILE_H, size.y);
+    half.x /= 2.0f;
+    half.y /= 2.0f;
+    center->x = clamp_axis(center->x, left + half.x, right - half.x);
+    center->y = clamp_axis(center->y, top + half.y, bottom - half.y);
 }
 
 void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
@@ -49,17 +54,21 @@ void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
     target.x = pos->x + dir->x * CAMERA_LOOKAHEAD;
     target.y = pos->y + dir->y * CAMERA_LOOKAHEAD;
     center = sfView_getCenter(map->camera);
-    center.x = center.x + (target.x - center.x) * factor;
-    center.y = center.y + (target.y - center.y) * factor;
+    center.x += (target.x - center.x) * factor;
+    center.y += (target.y - center.y) * factor;
     clamp_center(map, &center);
     sfView_setCenter(map->camera, center);
 }
 
 void map_set_center(map_t *map, const sfVector2f *pos)
 {
+    sfVector2f center = {0};
+
     if (!map || !pos)
         return;
-    sfView_setCenter(map->camera, *pos);
+    center = *pos;
+    clamp_center(map, &center);
+    sfView_setCenter(map->camera, center);
 }
 
 void map_set_current(map_t *map, unsigned int map_id)

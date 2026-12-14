@@ -28,10 +28,10 @@ static unsigned int create_view(single_map_t *map)
     sfFloatRect viewport =
     {MINI_MAP_X, MINI_MAP_Y, MINI_MAP_W, MINI_MAP_H};
 
-    rect.left = MAP_OFFSET_X - (map->nb_row * HALF_TILE_W);
-    rect.top = MAP_OFFSET_Y;
-    rect.width = (map->nb_col + map->nb_row) * HALF_TILE_W;
-    rect.height = (map->nb_col + map->nb_row) * HALF_TILE_H;
+    rect.left = MAP_OFFSET_X;
+    rect.top = MAP_OFFSET_Y + HALF_TILE_H;
+    rect.width = (map->nb_col - 1) * TILE_W + HALF_TILE_W;
+    rect.height = (map->nb_row - 1) * HALF_TILE_H;
     map->mini_map_view = sfView_createFromRect(rect);
     if (!map->mini_map_view)
         return ERROR;

@@ -13,15 +13,6 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
-static sfVector2f get_screen_pos_from_tab(int col, int row)
-{
-    sfVector2f pos = {0};
-
-    pos.x = TILE_TO_WORLD_X(col, row);
-    pos.y = TILE_TO_WORLD_Y(col, row);
-    return pos;
-}
-
 static void map_draw_floor_tile(map_t *map, sfRenderWindow *window,
     int row, int col)
 {
@@ -29,11 +20,12 @@ static void map_draw_floor_tile(map_t *map, sfRenderWindow *window,
     sfTexture *texture = map->floor_textures[current_map->map_floors[row][col]];
     sfVector2u size = sfTexture_getSize(texture);
     float scale = (float)TILE_W / size.x;
+    sfVector2f pos = {TILE_TO_WORLD_X(col, row), TILE_TO_WORLD_Y(col, row)};
 
     sfSprite_setTexture(map->sprite, texture, sfTrue);
     sfSprite_setScale(map->sprite, (sfVector2f){scale, scale});
     sfSprite_setOrigin(map->sprite, (sfVector2f){size.x / 2.0f, 0});
-    sfSprite_setPosition(map->sprite, get_screen_pos_from_tab(col, row));
+    sfSprite_setPosition(map->sprite, pos);
     sfRenderWindow_drawSprite(window, map->sprite, NULL);
 }
 
@@ -52,7 +44,7 @@ void map_draw_floor(map_t *map, sfRenderWindow *window)
 
 static sfVector2f map_get_object_base(int col, int row)
 {
-    sfVector2f pos = get_screen_pos_from_tab(col, row);
+    sfVector2f pos = {TILE_TO_WORLD_X(col, row), TILE_TO_WORLD_Y(col, row)};
 
     pos.y += TILE_H / 1.5f;
     return pos;

@@ -54,18 +54,28 @@ Test(mini_map_create, first_tile_of_second_row)
     sfVertex *point = sfVertexArray_getVertex(beach->mini_map_tiles,
         beach->nb_col * 4);
 
-    cr_assert_float_eq(point->position.x, MAP_OFFSET_X - HALF_TILE_W, 0.01);
+    cr_assert_float_eq(point->position.x, MAP_OFFSET_X + HALF_TILE_W, 0.01);
     cr_assert_float_eq(point->position.y, MAP_OFFSET_Y + HALF_TILE_H, 0.01);
     map_destroy(map);
 }
 
-Test(mini_map_create, view_sees_all_map)
+Test(mini_map_create, view_cuts_saw_teeth)
 {
     map_t *map = map_create();
     sfView *view = map->maps[MAP_BEACH].mini_map_view;
 
-    cr_assert_float_eq(sfView_getSize(view).x, 9600, 0.01);
-    cr_assert_float_eq(sfView_getSize(view).y, 4800, 0.01);
+    cr_assert_float_eq(sfView_getSize(view).x, 9888, 0.01);
+    cr_assert_float_eq(sfView_getSize(view).y, 4896, 0.01);
+    map_destroy(map);
+}
+
+Test(mini_map_create, view_starts_at_map_offset)
+{
+    map_t *map = map_create();
+    sfView *view = map->maps[MAP_BEACH].mini_map_view;
+
+    cr_assert_float_eq(sfView_getCenter(view).x, 4944, 0.01);
+    cr_assert_float_eq(sfView_getCenter(view).y, 2596, 0.01);
     map_destroy(map);
 }
 
