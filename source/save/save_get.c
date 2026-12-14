@@ -39,3 +39,11 @@ const char *save_find_line(const char *buffer, const char *key)
     }
     return NULL;
 }
+
+void save_set_default(save_t *save)
+{
+    if (!save)
+        return;
+    *save = default_save;
+    player_stats_set_base(save->player.stats);
+}

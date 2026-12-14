@@ -17,7 +17,7 @@
 
 void scene_grab(scene_t *scene, image_t *image, sfVector2f *mouse_pos)
 {
-    if (!scene)
+    if (!scene || !image || !mouse_pos)
         return;
     scene->held = image;
     scene->offset.x = mouse_pos->x - image_get_pos(image).x;

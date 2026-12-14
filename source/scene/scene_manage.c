@@ -4,6 +4,7 @@
 ** File description:
 ** scene_manage
 */
+#include "defines.h"
 #include "linked_list/linked_list.h"
 #include "scene/scene.h"
 #include "scene/scene_internal.h" // IWYU pragma: keep
@@ -26,12 +27,14 @@ void scene_start(scene_t *scene)
     music_play(linked_list_get_data(scene->lists->ll_musics));
 }
 
-void scene_stop(scene_t *scene)
+unsigned int scene_stop(scene_t *scene)
 {
     if (!scene || !scene->lists)
-        return;
+        return ERROR;
     music_stop(linked_list_get_data(scene->lists->ll_musics));
-    scene_save(scene);
+    if (!scene->game)
+        return OK;
+    return scene_save(scene);
 }
 
 void scene_change_sound_volume(scene_t *scene, float ratio)

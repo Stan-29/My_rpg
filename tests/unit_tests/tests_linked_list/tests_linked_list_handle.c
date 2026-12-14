@@ -38,3 +38,11 @@ Test(linked_list_destroy, destroy_empty)
     linked_list_destroy(&list, NULL);
     cr_assert(list == NULL);
 }
+
+Test(linked_list_destroy, null_head)
+{
+    linked_list_t **head = NULL;
+
+    linked_list_destroy(head, NULL);
+    cr_assert(head == NULL);
+}

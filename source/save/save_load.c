@@ -96,8 +96,7 @@ void save_load(save_t *save, const char *buffer)
 {
     if (!save)
         return;
-    *save = default_save;
-    player_stats_set_base(save->player.stats);
+    save_set_default(save);
     if (buffer != NULL)
         load_fields(save, buffer);
 }

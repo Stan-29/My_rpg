@@ -60,10 +60,16 @@ Test(scene_play_sound, sound_play_no_button)
 
 Test(scene_handle_hover, null_scene)
 {
-    scene_handle_hover(NULL, NULL);
+    scene_t *scene = NULL;
+
+    scene_handle_hover(scene, NULL);
+    cr_assert(scene == NULL);
 }
 
 Test(scene_play_sound, null_scene)
 {
-    scene_play_sound(NULL, SOUND_CLICK);
+    scene_t *scene = NULL;
+
+    scene_play_sound(scene, SOUND_CLICK);
+    cr_assert(scene == NULL);
 }

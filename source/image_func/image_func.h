@@ -11,6 +11,7 @@
     #include "types.h"
 
     #define NEW_STR_SIZE 128
+    #define SAVE_PREVIEW_TEXTS (MAX_SAVE_INFOS + 1)
 
 unsigned int image_func_go_to_pause(scene_manager_t *,
     scene_t *, engine_t *);

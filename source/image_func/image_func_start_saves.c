@@ -48,49 +48,43 @@ static char *get_preview_str(const char *buffer, const char *key)
     return new_str;
 }
 
-static void set_new_str(linked_list_t *temp, char *buffer)
+static text_t *find_text_by_id(linked_list_t *texts, unsigned int id)
+{
+    text_t *data = NULL;
+
+    while (texts != NULL) {
+        data = linked_list_get_data(texts);
+        if (text_get_id(data) == id)
+            return data;
+        texts = linked_list_get_next(texts);
+    }
+    return NULL;
+}
+
+static void update_save_infos(scene_t *scene, char *buffer,
+    unsigned int slot)
 {
     text_t *data = NULL;
     char *new_str = NULL;
+    unsigned int text_tab_index = slot * SAVE_PREVIEW_TEXTS + 1;
 
     for (unsigned int index = 0; index < MAX_SAVE_INFOS; index++) {
+        data = find_text_by_id(scene_get_texts(scene),
+            text_tab_index + index);
         new_str = get_preview_str(buffer, save_preview_keys[index]);
-        data = linked_list_get_data(temp);
         if (new_str != NULL)
             text_change_str(data, new_str);
         else
             text_change_str(data, save_preview_keys[index]);
         garbage_collector_free(new_str);
-        temp = linked_list_get_next(temp);
     }
 }
 
-static void update_save_infos(scene_t *scene, char *buffer,
-    unsigned int index_save)
+static void manage_save_infos(scene_t *scene, unsigned int slot)
 {
-    linked_list_t *temp = scene_get_texts(scene);
-    text_t *data = NULL;
-    unsigned int actual_index = 0;
+    char *buffer = save_read_file(save_path_tab[slot]);
 
-    while (temp != NULL) {
-        if (actual_index == index_save)
-            break;
-        data = linked_list_get_data(temp);
-        if (text_contains(data, "Save"))
-            actual_index += 1;
-        temp = linked_list_get_next(temp);
-    }
-    if (temp != NULL)
-        set_new_str(temp, buffer);
-    return;
-}
-
-static void manage_save_infos(scene_t *scene, const char *save_path,
-    unsigned int index_save)
-{
-    char *buffer = save_read_file(save_path);
-
-    update_save_infos(scene, buffer, index_save);
+    update_save_infos(scene, buffer, slot);
     if (buffer != NULL)
         garbage_collector_free(buffer);
 }
@@ -119,9 +113,8 @@ unsigned int image_func_go_to_save(scene_manager_t *scene_manager,
     scene_play_sound(scene, SOUND_CLICK);
     scene_manager_set_scene(scene_manager, SCENE_SAVE);
     scene = scene_manager_get_current(scene_manager);
-    manage_save_infos(scene, save_path_tab[0], 1);
-    manage_save_infos(scene, save_path_tab[1], 2);
-    manage_save_infos(scene, save_path_tab[2], 3);
+    for (unsigned int slot = 0; slot < SAVE_COUNT; slot++)
+        manage_save_infos(scene, slot);
     return OK;
 }
 

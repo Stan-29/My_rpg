@@ -19,6 +19,8 @@
 
 #include "image_func/image_func.h"
 #include "save/save.h"
+#include "linked_list/linked_list.h"
+#include "text/text.h"
 
 #include <stdio.h>
 #include <sys/stat.h>
@@ -112,20 +114,19 @@ Test(image_func_go_to_save, broken_save_files)
     scene_t *scene = scene_manager_get_current(scene_manager);
     FILE *file = NULL;
 
-    rename("./saves/save2.data", "./saves/save2.data.bak");
-    cr_assert(mkdir("./saves/save2.data", 0755) == 0);
+    save_path_tab[1] = "./saves/tests_broken_save2.data";
+    cr_assert(mkdir(save_path_tab[1], 0755) == 0);
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
-    rmdir("./saves/save2.data");
-    file = fopen("./saves/save2.data", "wx");
+    rmdir(save_path_tab[1]);
+    file = fopen(save_path_tab[1], "wx");
     cr_assert(file != NULL);
     fclose(file);
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
-    file = fopen("./saves/save2.data", "w");
+    file = fopen(save_path_tab[1], "w");
     fprintf(file, "%0300d", 0);
     fclose(file);
     cr_assert(image_func_go_to_save(scene_manager, scene, engine) == OK);
-    unlink("./saves/save2.data");
-    rename("./saves/save2.data.bak", "./saves/save2.data");
+    unlink(save_path_tab[1]);
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }
@@ -142,6 +143,28 @@ Test(image_func_start_save1, load_failure_goes_back_to_saves)
     cr_assert(image_func_start_save1(scene_manager, scene, engine) == OK);
     cr_assert(scene_manager->main_scene == SCENE_MENU);
     cr_assert(scene_manager->sub_scene == SCENE_SAVE);
+    scene_manager_destroy(scene_manager);
+    engine_destroy(engine);
+}
+
+Test(image_func_go_to_save, preview_text_found_by_id)
+{
+    engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
+    scene_manager_t *scene_manager = scene_manager_create();
+    scene_t *scene = scene_manager_get_current(scene_manager);
+    FILE *file = NULL;
+    linked_list_t *texts = NULL;
+
+    save_path_tab[0] = "./saves/tests_preview_save1.data";
+    file = fopen(save_path_tab[0], "w");
+    fprintf(file, "Chapter : 4\n");
+    fclose(file);
+    image_func_go_to_save(scene_manager, scene, engine);
+    unlink(save_path_tab[0]);
+    texts = scene_get_texts(scene_manager_get_current(scene_manager));
+    texts = linked_list_get_next(texts);
+    cr_assert(text_get_id(linked_list_get_data(texts)) == 1);
+    cr_assert(text_contains(linked_list_get_data(texts), "Chapter : 4"));
     scene_manager_destroy(scene_manager);
     engine_destroy(engine);
 }

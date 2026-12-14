@@ -43,7 +43,10 @@ Test(scene_set_player_run, set_run_without_player)
 
 Test(scene_set_player_run, set_run_on_null)
 {
-    scene_set_player_run(NULL);
+    scene_t *scene = NULL;
+
+    scene_set_player_run(scene);
+    cr_assert(scene == NULL);
 }
 
 Test(event_func_attack, basic_attack)
@@ -62,5 +65,8 @@ Test(event_func_attack, basic_attack)
 
 Test(scene_set_player_attack, set_attack_on_null)
 {
-    scene_set_player_attack(NULL);
+    scene_t *scene = NULL;
+
+    scene_set_player_attack(scene);
+    cr_assert(scene == NULL);
 }

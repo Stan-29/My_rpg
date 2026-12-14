@@ -95,7 +95,7 @@ else
     DEPS_LIBS = -L$(BREW_PREFIX)/lib
 endif
 
-CSFML_LIB = $(DEPS_LIBS) -l csfml-window -l csfml-audio -l csfml-graphics -l csfml-system -l csfml-network -lm
+CSFML_LIB = $(DEPS_LIBS) -l csfml-window -l csfml-audio -l csfml-graphics -l csfml-system -lm
 
 INCLUDES = -I./include -I./source $(DEPS_INCLUDES)
 
@@ -132,6 +132,8 @@ clean:
 	rm -f $(MAIN_OBJ)
 	rm -f *.gcno
 	rm -f *.gcda
+	rm -f *.gcov
+	rm -f valgrind-out.txt
 	rm -f $(TEST_NAME)
 
 fclean:	clean
@@ -148,7 +150,7 @@ tests_run:
 	$(TEST_SRC) $(SRC) $(INCLUDES) $(CSFML_LIB) -lcriterion
 	./$(TEST_NAME)
 
-gcovrex:	all
+gcovrex:
 	$(MAKE) tests_run
 	gcovr --gcov-executable "llvm-cov gcov" \
 		--exclude "tests/.*"

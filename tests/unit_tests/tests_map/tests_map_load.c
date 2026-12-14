@@ -148,3 +148,25 @@ Test(map_load, negative_value)
     rmdir("./saves/tests_map_negative");
     cr_assert(result == ERROR);
 }
+
+Test(map_load, value_overflowing_int)
+{
+    single_map_t map = {0};
+    FILE *file = NULL;
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_overflow", 0755);
+    chdir("./saves/tests_map_overflow");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    file = fopen("./ressource/maps/beach_floor.data", "w");
+    fprintf(file, "99999999999 0 0\n");
+    fclose(file);
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_overflow");
+    cr_assert(result == ERROR);
+}

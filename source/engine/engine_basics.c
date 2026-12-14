@@ -50,6 +50,8 @@ static unsigned int engine_run_frame(engine_t *engine,
 {
     sfRenderWindow_clear(engine->window, sfBlack);
     engine->delta = sfTime_asSeconds(sfClock_restart(engine->clock));
+    if (engine->delta > MAX_DELTA)
+        engine->delta = MAX_DELTA;
     if (engine_events_handler(engine, scene_manager) == ERROR)
         return ERROR;
     engine_scenes_handler(engine, scene_manager);

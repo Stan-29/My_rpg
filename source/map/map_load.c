@@ -9,6 +9,7 @@
 #include "garbage_collector/garbage_collector.h"
 #include "map/map_internal.h" // IWYU pragma: keep
 
+#include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,13 +43,13 @@ static unsigned int fill_row(int **map,
 {
     char *ptr = line;
     char *end = NULL;
-    int nb = 0;
+    long nb = 0;
     unsigned int col = 0;
 
     nb = strtol(ptr, &end, 10);
     while (end != ptr) {
         ptr = end;
-        if (nb < 0 || col >= map_tab[map_id].nb_col)
+        if (nb < 0 || nb > INT_MAX || col >= map_tab[map_id].nb_col)
             return ERROR;
         map[row][col] = nb;
         col += 1;

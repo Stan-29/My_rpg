@@ -6,6 +6,7 @@
 */
 #include <criterion/criterion.h>
 
+#include "defines.h"
 #include "types.h"
 
 #include "linked_list/linked_list.h"
@@ -16,10 +17,13 @@
 #include "music/music.h"
 #include "music/music_internal.h" // IWYU pragma: keep
 #include "map/map_internal.h" // IWYU pragma: keep
+#include "save/save.h"
 
 #include <SFML/Audio/Music.h>
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 Test(scene_start, basic_scene_start)
 {
@@ -86,5 +90,25 @@ Test(scene_change_music_volume, change_volume_on_null)
 
 Test(scene_stop, scene_stop_on_null)
 {
-    scene_stop(NULL);
+    cr_assert(scene_stop(NULL) == ERROR);
+}
+
+Test(scene_stop, stop_menu_scene)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+
+    cr_assert(scene_stop(scene) == OK);
+    scene_destroy(scene);
+}
+
+Test(scene_stop, save_failure_returns_error)
+{
+    scene_t *scene = scene_create(SCENE_GAME);
+
+    save_path_tab[1] = "./saves/tests_stop_dir.data";
+    cr_assert(mkdir(save_path_tab[1], 0755) == 0);
+    scene->game->save_slot = 1;
+    cr_assert(scene_stop(scene) == ERROR);
+    rmdir(save_path_tab[1]);
+    scene_destroy(scene);
 }

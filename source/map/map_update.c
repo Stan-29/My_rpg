@@ -10,6 +10,31 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
+static float clamp_axis(float value, float start, float length, float view)
+{
+    float half = view / 2.0f;
+
+    if (length <= view)
+        return start + length / 2.0f;
+    if (value < start + half)
+        return start + half;
+    if (value > start + length - half)
+        return start + length - half;
+    return value;
+}
+
+static void clamp_center(map_t *map, sfVector2f *center)
+{
+    single_map_t *current = &map->maps[map->current_map];
+    sfVector2f size = sfView_getSize(map->camera);
+    float left = MAP_OFFSET_X - current->nb_row * HALF_TILE_W;
+    float span = current->nb_col + current->nb_row;
+
+    center->x = clamp_axis(center->x, left, span * HALF_TILE_W, size.x);
+    center->y = clamp_axis(center->y, MAP_OFFSET_Y,
+        span * HALF_TILE_H, size.y);
+}
+
 void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
     float dt)
 {
@@ -26,6 +51,7 @@ void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
     center = sfView_getCenter(map->camera);
     center.x = center.x + (target.x - center.x) * factor;
     center.y = center.y + (target.y - center.y) * factor;
+    clamp_center(map, &center);
     sfView_setCenter(map->camera, center);
 }
 

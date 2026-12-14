@@ -48,7 +48,7 @@ void scene_draw(scene_t *scene, sfRenderWindow *window);
 void *scene_destroy(scene_t *scene);
 
 void scene_start(scene_t *scene);
-void scene_stop(scene_t *scene);
+unsigned int scene_stop(scene_t *scene);
 
 void scene_handle_hover(scene_t *scene, sfRenderWindow *window);
 void scene_play_sound(scene_t *scene, unsigned int sound_id);

@@ -50,6 +50,16 @@ Test(player_update_dir, update_dir_on_null)
     player_update_dir(NULL, &(sfVector2f){0, 1});
 }
 
+Test(player_update_dir, null_dir)
+{
+    player_t *player = player_create(&default_save.player);
+
+    player_update_dir(player, NULL);
+    cr_assert_float_eq(player->move.movement.x, 0, 0.01);
+    cr_assert_float_eq(player->move.movement.y, 0, 0.01);
+    player_destroy(player);
+}
+
 Test(player_reset_inputs, inputs_are_reset)
 {
     player_t *player = player_create(&default_save.player);
@@ -319,5 +329,8 @@ Test(player_update, rect_on_running_up_row)
 
 Test(player_set_run, set_run_on_null)
 {
-    player_set_run(NULL);
+    player_t *player = NULL;
+
+    player_set_run(player);
+    cr_assert(player == NULL);
 }

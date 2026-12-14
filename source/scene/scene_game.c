@@ -16,16 +16,16 @@
 scene_game_t *scene_game_create(void)
 {
     scene_game_t *game = garbage_collector_malloc(sizeof(scene_game_t));
-    player_save_t new_save_player = default_save.player;
+    save_t save = {0};
     sfVector2f pos = {0};
 
     if (!game)
         return NULL;
     game->save_slot = SAVE_COUNT;
-    game->progress = default_save.progress;
+    save_set_default(&save);
+    game->progress = save.progress;
     game->map = map_create();
-    player_stats_set_base(new_save_player.stats);
-    game->player = player_create(&new_save_player);
+    game->player = player_create(&save.player);
     if (!game->map || !game->player)
         return scene_game_destroy(game);
     pos = player_get_pos(game->player);

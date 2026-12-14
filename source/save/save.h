@@ -39,6 +39,7 @@ extern const char *const save_preview_keys[];
 const char *save_find_line(const char *buffer, const char *key);
 char *save_read_file(const char *save_path);
 void save_load(save_t *save, const char *buffer);
+void save_set_default(save_t *save);
 unsigned int save_write(unsigned int slot, const save_t *save);
 
 #endif

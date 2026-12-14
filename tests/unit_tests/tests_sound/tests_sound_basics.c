@@ -35,6 +35,14 @@ Test(sound_create, create_with_wrong_path)
     cr_assert(sound == NULL);
 }
 
+Test(sound_create, create_with_null_path)
+{
+    sound_tab_t infos = {0, NULL, 50};
+    sound_t *sound = sound_create(&infos);
+
+    cr_assert(sound == NULL);
+}
+
 Test(sound_destroy, basic_destroy)
 {
     sound_t *sound = sound_create(&sound_menu_tab[0]);

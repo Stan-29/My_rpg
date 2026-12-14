@@ -19,6 +19,7 @@
     #define WINDOWED_HEIGHT 720
 
     #define FPS 60
+    #define MAX_DELTA 0.05f
 
 typedef struct event_tab_s {
     int key_id;

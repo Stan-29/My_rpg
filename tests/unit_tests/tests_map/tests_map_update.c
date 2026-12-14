@@ -40,5 +40,8 @@ Test(map_set_current, out_of_bounds_is_ignored)
 
 Test(map_set_current, set_current_on_null)
 {
-    map_set_current(NULL, MAP_BEACH);
+    map_t *map = NULL;
+
+    map_set_current(map, MAP_BEACH);
+    cr_assert(map == NULL);
 }

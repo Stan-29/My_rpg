@@ -45,10 +45,32 @@ Test(map_update_view, big_dt_lands_on_target)
     map_t *map = map_create();
 
     map_set_center(map, &(sfVector2f){0, 0});
-    map_update_view(map, &(sfVector2f){50, 20}, &(sfVector2f){0, 1}, 10);
+    map_update_view(map, &(sfVector2f){50, 1000}, &(sfVector2f){0, 1}, 10);
     cr_assert_float_eq(sfView_getCenter(map->camera).x, 50, 0.01);
     cr_assert_float_eq(sfView_getCenter(map->camera).y,
-        20 + CAMERA_LOOKAHEAD, 0.01);
+        1000 + CAMERA_LOOKAHEAD, 0.01);
+    map_destroy(map);
+}
+
+Test(map_update_view, clamped_on_left_border)
+{
+    map_t *map = map_create();
+
+    map_set_center(map, &(sfVector2f){0, 2000});
+    map_update_view(map, &(sfVector2f){-10000, 2000},
+        &(sfVector2f){0, 0}, 10);
+    cr_assert_float_eq(sfView_getCenter(map->camera).x, -2880, 0.01);
+    cr_assert_float_eq(sfView_getCenter(map->camera).y, 2000, 0.01);
+    map_destroy(map);
+}
+
+Test(map_update_view, clamped_on_bottom_border)
+{
+    map_t *map = map_create();
+
+    map_set_center(map, &(sfVector2f){0, 2000});
+    map_update_view(map, &(sfVector2f){0, 10000}, &(sfVector2f){0, 1}, 10);
+    cr_assert_float_eq(sfView_getCenter(map->camera).y, 4360, 0.01);
     map_destroy(map);
 }
 

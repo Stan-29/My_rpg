@@ -20,10 +20,3 @@ sfRenderWindow *engine_get_window(engine_t *engine)
         return NULL;
     return engine->window;
 }
-
-float engine_get_delta(engine_t *engine)
-{
-    if (!engine)
-        return 0;
-    return engine->delta;
-}

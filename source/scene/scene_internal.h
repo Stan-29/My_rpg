@@ -24,8 +24,6 @@
 
     #define RATIO_HOVER_POS 0.05
     #define RATIO_HOVER_SCALE 1.1
-    #define RATIO_CLICK_POS -0.05
-    #define RATIO_CLICK_SCALE 0.9
 
 extern const image_tab_t image_menu_tab[];
 extern const image_tab_t image_save_tab[];

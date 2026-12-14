@@ -21,6 +21,8 @@ linked_list_t *linked_list_create_node(void *data, unsigned int id)
 
 void linked_list_destroy(linked_list_t **head, void *(*destroy)(void *))
 {
+    if (!head)
+        return;
     while (*head != NULL) {
         if (destroy != NULL)
             destroy(linked_list_get_data(*head));

@@ -45,6 +45,23 @@ Test(save_read_number, invalid_chars)
     cr_assert(save_read_number(&number, "") == ERROR);
 }
 
+Test(save_set_default, stats_come_from_stat_tab)
+{
+    save_t save = {0};
+
+    save_set_default(&save);
+    cr_assert_eq(save.player.stats[STAT_HP], 100);
+    cr_assert_eq(save.player.stats[STAT_LEVEL], 1);
+}
+
+Test(save_set_default, null_save)
+{
+    save_t *save = NULL;
+
+    save_set_default(save);
+    cr_assert(save == NULL);
+}
+
 Test(save_load, null_buffer_gives_default_save)
 {
     save_t save = {0};

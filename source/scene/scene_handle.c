@@ -25,10 +25,8 @@ static void get_new_pos_and_scale(image_t *data,
         *new_scale = image_get_scale(data);
         *new_pos = image_get_pos(data);
         return;
-    } else if (hover == 1)
-        ratio = (sfVector2f){RATIO_HOVER_POS, RATIO_HOVER_SCALE};
-    else
-        ratio = (sfVector2f){RATIO_CLICK_POS, RATIO_CLICK_SCALE};
+    }
+    ratio = (sfVector2f){RATIO_HOVER_POS, RATIO_HOVER_SCALE};
     *new_scale = image_get_scale(data);
     *new_pos = image_get_pos(data);
     local = sfSprite_getLocalBounds(image_get_sprite(data));

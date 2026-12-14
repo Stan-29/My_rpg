@@ -12,7 +12,7 @@
 
 void player_update_dir(player_t *player, sfVector2f *dir)
 {
-    if (!player)
+    if (!player || !dir)
         return;
     player->move.movement.x += dir->x;
     player->move.movement.y += dir->y;

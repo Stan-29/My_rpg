@@ -35,6 +35,26 @@ Test(scene_grab, grab_on_null)
     cr_assert(scene == NULL);
 }
 
+Test(scene_grab, grab_null_image)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+
+    scene_grab(scene, NULL, &(sfVector2f){0, 0});
+    cr_assert(scene->held == NULL);
+    scene_destroy(scene);
+}
+
+Test(scene_grab, grab_null_mouse_pos)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+    image_t *image = image_create(&image_menu_tab[0], 0);
+
+    scene_grab(scene, image, NULL);
+    cr_assert(scene->held == NULL);
+    image_destroy(image);
+    scene_destroy(scene);
+}
+
 Test(scene_release, basic_release)
 {
     scene_t *scene = scene_create(SCENE_MENU);

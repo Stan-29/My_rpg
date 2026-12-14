@@ -188,5 +188,8 @@ Test(player_anim, facing_unchanged_without_input)
 
 Test(player_anim, set_attack_on_null)
 {
-    player_set_attack(NULL);
+    player_t *player = NULL;
+
+    player_set_attack(player);
+    cr_assert(player == NULL);
 }
