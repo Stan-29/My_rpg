@@ -111,6 +111,27 @@ Test(map_get_floor_sound, null_params)
     map_destroy(map);
 }
 
+Test(map_get_floor_id, basic_get_floor_id)
+{
+    map_t *map = map_create();
+    sfVector2f pos = {TILE_TO_WORLD_X(0, 0),
+        TILE_TO_WORLD_Y(0, 0) + HALF_TILE_H};
+
+    map->current_map = MAP_BEACH;
+    map->maps[MAP_BEACH].map_floors[0][0] = FLOOR_COBBLE;
+    cr_assert_eq(map_get_floor_id(map, &pos), FLOOR_COBBLE);
+    map_destroy(map);
+}
+
+Test(map_get_floor_id, get_floor_id_on_null)
+{
+    map_t *map = map_create();
+
+    cr_assert_eq(map_get_floor_id(NULL, &(sfVector2f){0, 0}), -1);
+    cr_assert_eq(map_get_floor_id(map, NULL), -1);
+    map_destroy(map);
+}
+
 Test(map_get_floor_id, outside_map)
 {
     map_t *map = map_create();

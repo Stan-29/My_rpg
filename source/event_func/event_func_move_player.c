@@ -8,7 +8,6 @@
 #include "types.h"
 
 #include "scene_manager/scene_manager.h" // IWYU pragma: keep
-#include "engine/engine.h"
 #include "scene/scene.h"
 
 #include <SFML/System/Vector2.h>

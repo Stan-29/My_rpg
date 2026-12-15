@@ -92,3 +92,22 @@ Test(scene_update, update_on_null)
 {
     scene_update(NULL, 1);
 }
+
+Test(scene_set_player_run, set_run_without_player)
+{
+    scene_t *scene = scene_create(SCENE_MENU);
+
+    scene_set_player_run(scene);
+    cr_assert(scene->game == NULL);
+    scene_destroy(scene);
+}
+
+Test(scene_set_player_run, set_run_on_null)
+{
+    scene_set_player_run(NULL);
+}
+
+Test(scene_set_player_attack, set_attack_on_null)
+{
+    scene_set_player_attack(NULL);
+}

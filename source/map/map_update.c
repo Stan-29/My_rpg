@@ -10,8 +10,6 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 
-#include <stddef.h>
-
 static float clamp_axis(float value, float low, float high)
 {
     if (low > high)
@@ -40,8 +38,8 @@ static void clamp_center(map_t *map, sfVector2f *center)
     center->y = clamp_axis(center->y, top + half.y, bottom - half.y);
 }
 
-void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
-    float dt)
+void map_update_view(map_t *map, const sfVector2f *pos,
+    const sfVector2f *dir, float dt)
 {
     sfVector2f target = {0};
     float factor = CAMERA_SMOOTH * dt;

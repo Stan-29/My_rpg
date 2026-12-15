@@ -15,7 +15,6 @@
 
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Types.h>
-    #include <SFML/System/Vector2.h>
 
     #include <stdbool.h>
 
@@ -25,7 +24,6 @@
     #define WINDOW_TITLE "My RPG"
 
     #define FPS 60
-    #define MAX_DELTA 0.05f
 
 extern const event_tab_t event_tab[];
 

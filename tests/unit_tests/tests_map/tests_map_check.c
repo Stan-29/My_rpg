@@ -33,6 +33,34 @@ Test(tile_to_world, even_row_is_not_shifted)
     cr_assert_float_eq(TILE_TO_WORLD_Y(3, 4), 292, 0.01);
 }
 
+Test(tile_to_world, odd_row_with_col_3)
+{
+    cr_assert_float_eq(TILE_TO_WORLD_X(3, 5), 672, 0.01);
+    cr_assert_float_eq(TILE_TO_WORLD_Y(3, 5), 340, 0.01);
+}
+
+Test(tile_to_world, last_tile)
+{
+    cr_assert_float_eq(TILE_TO_WORLD_X(51, 102), 9792, 0.01);
+    cr_assert_float_eq(TILE_TO_WORLD_Y(51, 102), 4996, 0.01);
+}
+
+Test(map_tile_from_world, center_of_col_3_row_5)
+{
+    sfVector2i tile = map_tile_from_world(&(sfVector2f){672, 388});
+
+    cr_assert_eq(tile.x, 3);
+    cr_assert_eq(tile.y, 5);
+}
+
+Test(map_tile_from_world, center_of_last_tile)
+{
+    sfVector2i tile = map_tile_from_world(&(sfVector2f){9792, 5044});
+
+    cr_assert_eq(tile.x, 51);
+    cr_assert_eq(tile.y, 102);
+}
+
 Test(map_tile_from_world, round_trip_second_col)
 {
     sfVector2f pos = {TILE_TO_WORLD_X(1, 0),

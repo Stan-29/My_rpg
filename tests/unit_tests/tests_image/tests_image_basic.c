@@ -83,7 +83,6 @@ Test(image_create, create_with_wrong_path)
 Test(image_draw, draw_null_image)
 {
     image_draw(NULL, NULL);
-    // ne doit pas crasher
 }
 
 Test(image_start_func, start_func_with_func)

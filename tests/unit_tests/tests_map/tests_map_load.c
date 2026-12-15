@@ -185,3 +185,49 @@ Test(map_load, value_overflowing_int)
     rmdir("./saves/tests_map_overflow");
     cr_assert(result == ERROR);
 }
+
+Test(map_load, floor_id_too_big)
+{
+    single_map_t map = {0};
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_floor_id", 0755);
+    chdir("./saves/tests_map_floor_id");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    system("sed -E '1s/^[0-9]+/7/' ../../ressource/maps/"
+        "beach_floor.data > ./ressource/maps/beach_floor.data");
+    symlink("../../../../ressource/maps/beach_object.data",
+        "./ressource/maps/beach_object.data");
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    unlink("./ressource/maps/beach_object.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_floor_id");
+    cr_assert(result == ERROR);
+}
+
+Test(map_load, object_id_too_big)
+{
+    single_map_t map = {0};
+    unsigned int result = OK;
+
+    mkdir("./saves/tests_map_object_id", 0755);
+    chdir("./saves/tests_map_object_id");
+    mkdir("./ressource", 0755);
+    mkdir("./ressource/maps", 0755);
+    symlink("../../../../ressource/maps/beach_floor.data",
+        "./ressource/maps/beach_floor.data");
+    system("sed -E '1s/^[0-9]+/10/' ../../ressource/maps/"
+        "beach_object.data > ./ressource/maps/beach_object.data");
+    result = map_load(&map, MAP_BEACH);
+    unlink("./ressource/maps/beach_floor.data");
+    unlink("./ressource/maps/beach_object.data");
+    rmdir("./ressource/maps");
+    rmdir("./ressource");
+    chdir("../..");
+    rmdir("./saves/tests_map_object_id");
+    cr_assert(result == ERROR);
+}

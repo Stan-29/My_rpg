@@ -8,7 +8,6 @@
 #include "types.h"
 
 #include "scene_manager/scene_manager.h"
-#include "engine/engine.h"
 #include "scene/scene.h"
 #include "sound/sound.h"
 

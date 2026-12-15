@@ -22,10 +22,7 @@ Test(map_draw_floor, draw_floor_null_window)
 
 Test(map_draw_floor, draw_floor_null_map)
 {
-    map_t *map = NULL;
-
-    map_draw_floor(map, NULL);
-    cr_assert(map == NULL);
+    map_draw_floor(NULL, NULL);
 }
 
 Test(map_draw_objects, draw_objects_null_window)
@@ -40,9 +37,6 @@ Test(map_draw_objects, draw_objects_null_window)
 
 Test(map_draw_objects, draw_objects_null_map)
 {
-    map_t *map = NULL;
-
-    map_draw_objects(map, NULL, 0, false);
-    map_draw_objects(map, NULL, 0, true);
-    cr_assert(map == NULL);
+    map_draw_objects(NULL, NULL, 0, false);
+    map_draw_objects(NULL, NULL, 0, true);
 }

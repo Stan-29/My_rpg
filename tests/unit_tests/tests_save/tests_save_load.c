@@ -56,10 +56,7 @@ Test(save_set_default, stats_come_from_stat_tab)
 
 Test(save_set_default, null_save)
 {
-    save_t *save = NULL;
-
-    save_set_default(save);
-    cr_assert(save == NULL);
+    save_set_default(NULL);
 }
 
 Test(save_load, null_buffer_gives_default_save)

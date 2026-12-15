@@ -27,7 +27,7 @@ Test(player_create, basic_create)
 
 Test(player_destroy, destroy_null_player)
 {
-    player_destroy(NULL);
+    cr_assert_null(player_destroy(NULL));
 }
 
 Test(player_draw, draw_null_window)

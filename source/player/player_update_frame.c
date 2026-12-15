@@ -13,7 +13,7 @@
 
 #include <math.h>
 
-static void player_get_next_pos(player_t *player)
+static void player_normalize_movement(player_t *player)
 {
     float len = 0;
 
@@ -36,7 +36,7 @@ static void player_update_movement(player_t *player, map_t *map, float dt)
     if (dt > MAX_DELTA)
         dt = MAX_DELTA;
     speed *= dt;
-    player_get_next_pos(player);
+    player_normalize_movement(player);
     next = (sfVector2f){player->move.pos.x + player->move.movement.x * speed,
         player->move.pos.y};
     if (!map_collides(map, &next))

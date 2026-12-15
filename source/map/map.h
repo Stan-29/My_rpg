@@ -48,8 +48,8 @@ void map_draw_objects(map_t *map, sfRenderWindow *window,
 void map_draw_mini_map(map_t *map, sfRenderWindow *window,
     const sfVector2f *pos);
 
-void map_update_view(map_t *map, const sfVector2f *pos, sfVector2f *dir,
-    float dt);
+void map_update_view(map_t *map, const sfVector2f *pos,
+    const sfVector2f *dir, float dt);
 void map_set_center(map_t *map, const sfVector2f *pos);
 bool map_teleport(map_t *map, sfVector2f *feet_pos);
 

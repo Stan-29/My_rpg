@@ -14,6 +14,7 @@
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Window/Mouse.h>
 
 static void get_new_pos_and_scale(image_t *data,
     sfVector2f *new_scale, sfVector2f *new_pos, hover_state_t hover)
@@ -21,14 +22,11 @@ static void get_new_pos_and_scale(image_t *data,
     sfFloatRect local = {0};
     sfVector2f ratio = {0};
 
-    if (hover == HOVER_INACTIVE) {
-        *new_scale = image_get_scale(data);
-        *new_pos = image_get_pos(data);
-        return;
-    }
-    ratio = (sfVector2f){RATIO_HOVER_POS, RATIO_HOVER_SCALE};
     *new_scale = image_get_scale(data);
     *new_pos = image_get_pos(data);
+    if (hover == HOVER_INACTIVE)
+        return;
+    ratio = (sfVector2f){RATIO_HOVER_POS, RATIO_HOVER_SCALE};
     local = sfSprite_getLocalBounds(image_get_sprite(data));
     new_pos->x -= local.width * new_scale->x * ratio.x;
     new_pos->y -= local.height * new_scale->y * ratio.x;

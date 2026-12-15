@@ -4,7 +4,6 @@
 ** File description:
 ** skin_tab
 */
-#include "player/player.h"
 #include "player/player_internal.h"
 
 const skin_tab_t skin_tab[] = {

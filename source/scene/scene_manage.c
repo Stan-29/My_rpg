@@ -12,8 +12,7 @@
 #include "sound/sound.h"
 #include "music/music.h"
 
-#include <SFML/Audio/Music.h>
-#include <SFML/Graphics/Types.h>
+#include <stddef.h>
 
 void scene_start(scene_t *scene)
 {

@@ -38,6 +38,6 @@ Test(scene_manager_draw, basic_draw)
     scene_manager_t *scene_manager = scene_manager_create();
 
     scene_manager_draw(scene_manager, NULL);
-    cr_assert(scene_manager != NULL);
+    cr_assert_eq(scene_manager_get_main_id(scene_manager), SCENE_MENU);
     scene_manager_destroy(scene_manager);
 }

@@ -23,7 +23,9 @@
     #define SAVE_PANEL_SCALE {0.95, 0.95}
 
     #define SLIDER_LEFT 530
-    #define SLIDER_WIDTH ((1220 * 0.7) - 60)
+    #define SLIDER_BAR_W 1220
+    #define SLIDER_BAR_SCALE 0.7
+    #define SLIDER_WIDTH ((SLIDER_BAR_W * SLIDER_BAR_SCALE) - 60)
     #define SLIDER_KNOB_X (SLIDER_LEFT + SLIDER_WIDTH * INIT_RATIO)
 
 extern const image_tab_t image_menu_tab[];

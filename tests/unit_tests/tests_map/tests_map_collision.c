@@ -8,6 +8,7 @@
 
 #include "map/map.h"
 #include "map/map_internal.h" // IWYU pragma: keep
+#include "save/save.h"
 
 #include <SFML/System/Vector2.h>
 
@@ -59,6 +60,22 @@ Test(map_collides, outside_map_collides)
     sfVector2f pos = {-5000, -5000};
 
     cr_assert(map_collides(map, &pos));
+}
+
+Test(map_collides, tile_after_last_col_collides)
+{
+    sfVector2f pos = tile_center(map->maps[MAP_BEACH].nb_col, 0);
+
+    cr_assert(map_collides(map, &pos));
+}
+
+Test(map_collides, default_spawn_does_not_collide)
+{
+    map_t *start_map = map_create();
+
+    start_map->current_map = STARTING_MAP;
+    cr_assert_not(map_collides(start_map, &default_save.player.pos));
+    map_destroy(start_map);
 }
 
 Test(map_collides, last_tile_is_inside_map)

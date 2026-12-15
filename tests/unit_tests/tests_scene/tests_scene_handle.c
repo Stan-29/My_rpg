@@ -13,6 +13,7 @@
 #include "image/image_internal.h" // IWYU pragma: keep
 #include "linked_list/linked_list.h"
 #include "sound/sound.h"
+#include "sound/sound_internal.h" // IWYU pragma: keep
 
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/System/Vector2.h>
@@ -20,9 +21,12 @@
 Test(scene_handle_hover, basic_handle_hover)
 {
     scene_t *scene = scene_create(SCENE_MENU);
+    image_t *button = linked_list_get_data(
+        linked_list_get_next(scene->lists->ll_images));
 
     scene_handle_hover(scene, NULL);
-    cr_assert(scene != NULL);
+    cr_assert_float_eq(sfSprite_getScale(button->sprite).x,
+        button->base_scale.x, 0.01);
     scene_destroy(scene);
 }
 
@@ -43,33 +47,29 @@ Test(scene_handle_hover, hover_clickable_image)
 Test(scene_play_sound, basic_sound_play)
 {
     scene_t *scene = scene_create(SCENE_MENU);
+    sound_t *click = linked_list_get_data(scene->lists->ll_sounds);
 
     scene_play_sound(scene, SOUND_CLICK);
-    cr_assert(scene != NULL);
+    cr_assert(sfSound_getStatus(click->sound) == sfPlaying);
     scene_destroy(scene);
 }
 
 Test(scene_play_sound, sound_play_no_button)
 {
     scene_t *scene = scene_create(SCENE_MENU);
+    sound_t *click = linked_list_get_data(scene->lists->ll_sounds);
 
     scene_play_sound(scene, SOUND_NONE);
-    cr_assert(scene != NULL);
+    cr_assert(sfSound_getStatus(click->sound) != sfPlaying);
     scene_destroy(scene);
 }
 
 Test(scene_handle_hover, null_scene)
 {
-    scene_t *scene = NULL;
-
-    scene_handle_hover(scene, NULL);
-    cr_assert(scene == NULL);
+    scene_handle_hover(NULL, NULL);
 }
 
 Test(scene_play_sound, null_scene)
 {
-    scene_t *scene = NULL;
-
-    scene_play_sound(scene, SOUND_CLICK);
-    cr_assert(scene == NULL);
+    scene_play_sound(NULL, SOUND_CLICK);
 }

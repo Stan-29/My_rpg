@@ -127,7 +127,7 @@ Test(image_func_music_volume, change_music_volume_to_max)
     engine_destroy(engine);
 }
 
-Test(image_func_music_volume, change_music_volume_to_0)
+Test(image_func_music_volume, change_music_volume_below_min)
 {
     engine_t *engine = garbage_collector_malloc(sizeof(engine_t));
     scene_manager_t *scene_manager = scene_manager_create();
