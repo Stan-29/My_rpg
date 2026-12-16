@@ -35,6 +35,7 @@ SRC = source/engine/engine_basics.c                            	\
 	source/map/map_load.c                                  		\
 	source/map/map_mini_map.c									\
 	source/map/map_update.c                                		\
+	source/maths/maths_basics.c                            		\
 	source/music/music_basics.c                            		\
 	source/player/player_basics.c                          		\
 	source/player/player_get.c                             		\
@@ -109,6 +110,7 @@ TEST_SRC = tests/unit_tests/tests_engine/*.c \
 	tests/unit_tests/tests_image_func/*.c \
 	tests/unit_tests/tests_linked_list/*.c \
 	tests/unit_tests/tests_map/*.c \
+	tests/unit_tests/tests_maths/*.c \
 	tests/unit_tests/tests_music/*.c \
 	tests/unit_tests/tests_player/*.c	\
 	tests/unit_tests/tests_save/*.c \

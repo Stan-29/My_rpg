@@ -6,17 +6,9 @@
 */
 #include "image/image_internal.h" // IWYU pragma: keep
 #include "image/image.h"
+#include "maths/maths.h"
 
 #include <SFML/Graphics/Sprite.h>
-
-static float clamp(float value, float low, float high)
-{
-    if (value < low)
-        return low;
-    if (value > high)
-        return high;
-    return value;
-}
 
 void image_change_scale(image_t *image, sfVector2f *scale)
 {
@@ -37,10 +29,10 @@ void image_change_base_pos(image_t *image, sfVector2f *pos)
     if (!image || !pos)
         return;
     if (image->movable_zone.width != 0)
-        image->base_pos.x = clamp(pos->x, image->movable_zone.left,
+        image->base_pos.x = clamp_value(pos->x, image->movable_zone.left,
             image->movable_zone.left + image->movable_zone.width);
     if (image->movable_zone.height != 0)
-        image->base_pos.y = clamp(pos->y, image->movable_zone.top,
+        image->base_pos.y = clamp_value(pos->y, image->movable_zone.top,
             image->movable_zone.top + image->movable_zone.height);
 }
 

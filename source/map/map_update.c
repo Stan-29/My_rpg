@@ -6,20 +6,10 @@
 */
 #include "map/map.h"
 #include "map/map_internal.h" // IWYU pragma: keep
+#include "maths/maths.h"
 
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
-
-static float clamp_axis(float value, float low, float high)
-{
-    if (low > high)
-        return (low + high) / 2.0f;
-    if (value < low)
-        return low;
-    if (value > high)
-        return high;
-    return value;
-}
 
 static void clamp_center(map_t *map, sfVector2f *center)
 {
@@ -34,26 +24,24 @@ static void clamp_center(map_t *map, sfVector2f *center)
 
     half.x /= 2.0f;
     half.y /= 2.0f;
-    center->x = clamp_axis(center->x, left + half.x, right - half.x);
-    center->y = clamp_axis(center->y, top + half.y, bottom - half.y);
+    center->x = clamp_value(center->x, left + half.x, right - half.x);
+    center->y = clamp_value(center->y, top + half.y, bottom - half.y);
 }
 
 void map_update_view(map_t *map, const sfVector2f *pos,
     const sfVector2f *dir, float dt)
 {
     sfVector2f target = {0};
-    float factor = CAMERA_SMOOTH * dt;
+    float factor = clamp_value(CAMERA_SMOOTH * dt, 0, 1);
     sfVector2f center = {0};
 
     if (!map || !pos || !dir)
         return;
-    if (factor > 1)
-        factor = 1;
     target.x = pos->x + dir->x * CAMERA_LOOKAHEAD;
     target.y = pos->y + dir->y * CAMERA_LOOKAHEAD;
     center = sfView_getCenter(map->camera);
-    center.x += (target.x - center.x) * factor;
-    center.y += (target.y - center.y) * factor;
+    center.x = lerp_value(center.x, target.x, factor);
+    center.y = lerp_value(center.y, target.y, factor);
     clamp_center(map, &center);
     sfView_setCenter(map->camera, center);
 }

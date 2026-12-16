@@ -12,6 +12,7 @@
 #include "engine/engine.h"
 #include "scene_manager/scene_manager.h"
 #include "sound/sound.h"
+#include "maths/maths.h"
 
 unsigned int image_func_go_to_settings(scene_manager_t *scene_manager,
     scene_t *scene, engine_t *engine)
@@ -50,11 +51,8 @@ static unsigned int get_ratio_slider(scene_t *scene, float *ratio)
 
     if (!held || zone.width == 0)
         return ERROR;
-    *ratio = (image_get_pos(held).x - zone.left) / zone.width;
-    if (*ratio < 0)
-        *ratio = 0;
-    if (*ratio > 1)
-        *ratio = 1;
+    *ratio = clamp_value((image_get_pos(held).x - zone.left) / zone.width,
+        0, 1);
     return OK;
 }
 

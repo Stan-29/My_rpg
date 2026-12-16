@@ -6,6 +6,7 @@
 */
 #include "player/player.h"
 #include "player/player_internal.h" // IWYU pragma: keep
+#include "maths/maths.h"
 
 #include <SFML/System/Vector2.h>
 
@@ -22,20 +23,11 @@ void player_fill_save(player_t *player, player_save_t *data)
     }
 }
 
-static int get_valid_stat(int value, stat_id_t stat_id)
-{
-    if (value < stat_tab[stat_id].min)
-        return stat_tab[stat_id].min;
-    if (value > stat_tab[stat_id].max)
-        return stat_tab[stat_id].max;
-    return value;
-}
-
 static void player_load_stats(player_t *player, const player_save_t *data)
 {
     for (unsigned int stat_id = 0; stat_id < STAT_COUNT; stat_id++) {
-        player->stats.values[stat_id] =
-            get_valid_stat(data->stats[stat_id], stat_id);
+        player->stats.values[stat_id] = clamp_value(data->stats[stat_id],
+            stat_tab[stat_id].min, stat_tab[stat_id].max);
     }
     if (player->stats.values[STAT_HP] > player->stats.values[STAT_HP_MAX])
         player->stats.values[STAT_HP] = player->stats.values[STAT_HP_MAX];

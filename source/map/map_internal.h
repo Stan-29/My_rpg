@@ -21,6 +21,10 @@
     #define CAMERA_LOOKAHEAD 300
     #define CAMERA_SMOOTH 2
 
+    #define VIEW_MARGIN_COLS 1
+    #define VIEW_MARGIN_TOP_ROWS 2
+    #define VIEW_MARGIN_BOTTOM_ROWS 4
+
     #define MINI_MAP_X 0.78f
     #define MINI_MAP_Y 0.03f
     #define MINI_MAP_W 0.2f
@@ -90,6 +94,12 @@ typedef struct tp_infos_s {
 
 extern const tp_infos_t tp_infos[];
 
+
+typedef struct tile_range_s {
+    sfVector2i first;
+    sfVector2i last;
+} tile_range_t;
+
 typedef struct single_map_s {
     int **map_floors;
     int **map_objects;
@@ -108,6 +118,8 @@ struct map_s {
     sfView *camera;
     sfCircleShape *player_shape;
 };
+
+tile_range_t map_get_view_borders(map_t *map);
 
 unsigned int map_load(single_map_t *map, unsigned int map_id);
 

@@ -144,3 +144,59 @@ Test(map_get_current, null_map)
 {
     cr_assert_eq(map_get_current(NULL), MAP_NONE);
 }
+
+Test(map_get_view_borders, view_borders_on_null)
+{
+    tile_range_t range = map_get_view_borders(NULL);
+
+    cr_assert_eq(range.first.x, 0);
+    cr_assert_eq(range.last.y, 0);
+}
+
+Test(map_get_view_borders, top_left_margins_are_clamped)
+{
+    map_t *map = map_create();
+    tile_range_t range = {0};
+
+    map_set_center(map, &(sfVector2f){0, 0});
+    range = map_get_view_borders(map);
+    cr_assert_eq(range.first.x, 0);
+    cr_assert_eq(range.first.y, 0);
+    map_destroy(map);
+}
+
+Test(map_get_view_borders, top_left_last_tile_has_margins)
+{
+    map_t *map = map_create();
+    tile_range_t range = {0};
+
+    map_set_center(map, &(sfVector2f){0, 0});
+    range = map_get_view_borders(map);
+    cr_assert_eq(range.last.x, 12);
+    cr_assert_eq(range.last.y, 28);
+    map_destroy(map);
+}
+
+Test(map_get_view_borders, bottom_right_is_clamped_to_map)
+{
+    map_t *map = map_create();
+    tile_range_t range = {0};
+
+    map_set_center(map, &(sfVector2f){100000, 100000});
+    range = map_get_view_borders(map);
+    cr_assert_eq(range.last.x, 51);
+    cr_assert_eq(range.last.y, 102);
+    map_destroy(map);
+}
+
+Test(map_get_view_borders, view_is_smaller_than_map)
+{
+    map_t *map = map_create();
+    tile_range_t range = {0};
+
+    map_set_center(map, &(sfVector2f){5000, 2500});
+    range = map_get_view_borders(map);
+    cr_assert(range.first.y > 0);
+    cr_assert(range.last.y < 102);
+    map_destroy(map);
+}

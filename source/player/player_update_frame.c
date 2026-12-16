@@ -15,10 +15,8 @@
 
 static void player_normalize_movement(player_t *player)
 {
-    float len = 0;
+    float len = hypotf(player->move.movement.x, player->move.movement.y);
 
-    len = sqrtf(player->move.movement.x * player->move.movement.x
-        + player->move.movement.y * player->move.movement.y);
     if (len > 0) {
         player->move.movement.x /= len;
         player->move.movement.y /= len;

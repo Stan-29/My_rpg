@@ -30,14 +30,14 @@ static void map_draw_floor_tile(map_t *map, sfRenderWindow *window,
 
 void map_draw_floor(map_t *map, sfRenderWindow *window)
 {
-    single_map_t *current_map = NULL;
+    tile_range_t range = {0};
 
     if (map == NULL || window == NULL)
         return;
-    current_map = &map->maps[map->current_map];
     sfRenderWindow_setView(window, map->camera);
-    for (unsigned int row = 0; row < current_map->nb_row; row++)
-        for (unsigned int col = 0; col < current_map->nb_col; col++)
+    range = map_get_view_borders(map);
+    for (int row = range.first.y; row <= range.last.y; row++)
+        for (int col = range.first.x; col <= range.last.x; col++)
             map_draw_floor_tile(map, window, row, col);
 }
 
@@ -71,25 +71,30 @@ static void map_draw_object(map_t *map, sfRenderWindow *window,
     sfRenderWindow_drawSprite(window, map->sprite, NULL);
 }
 
+static void update_object_range(tile_range_t *range, float feet_y,
+    bool front)
+{
+    if (front) {
+        while (range->first.y <= range->last.y &&
+            map_get_object_base(0, range->first.y).y < feet_y)
+            range->first.y++;
+    } else {
+        while (range->last.y >= range->first.y &&
+            map_get_object_base(0, range->last.y).y >= feet_y)
+            range->last.y--;
+    }
+}
+
 void map_draw_objects(map_t *map, sfRenderWindow *window,
     float feet_y, bool front)
 {
-    single_map_t *current_map = NULL;
-    sfVector2f base = {0};
-    bool in_front = false;
-    int row = 0;
-    int col = 0;
+    tile_range_t range = {0};
 
     if (map == NULL || window == NULL)
         return;
-    current_map = &map->maps[map->current_map];
-    for (unsigned int i = 0;
-        i < current_map->nb_col * current_map->nb_row; i++) {
-        row = i / current_map->nb_col;
-        col = i % current_map->nb_col;
-        base = map_get_object_base(col, row);
-        in_front = base.y >= feet_y;
-        if (in_front == front)
+    range = map_get_view_borders(map);
+    update_object_range(&range, feet_y, front);
+    for (int row = range.first.y; row <= range.last.y; row++)
+        for (int col = range.first.x; col <= range.last.x; col++)
             map_draw_object(map, window, row, col);
-    }
 }
